@@ -12,4 +12,6 @@ cd "$(dirname "$0")"                       # run from the site folder
 BUNDLE=~/.rbenv/versions/3.3.11/bin/bundle # the pinned Ruby's bundler
 export LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 # read characters like "—"
 $BUNDLE install --quiet                    # only installs if something is missing
-$BUNDLE exec jekyll serve --livereload     # build + serve, refreshes on save
+# --unpublished: also show drafts (files with "published: false"),
+# which are never built on the live site.
+$BUNDLE exec jekyll serve --livereload --unpublished   # build + serve, refreshes on save

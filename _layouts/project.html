@@ -32,13 +32,13 @@ layout: default
   <div class="item__body">
     {% if page.summary %}<p class="item__lead">{{ page.summary }}</p>{% endif %}
 
-    {% if page.collaborators or places or page.partners %}
-    <dl class="facts item__facts">
-      {% if page.collaborators %}<dt>Collaborators</dt><dd>{{ page.collaborators }}</dd>{% endif %}
-      {% if places %}<dt>Institutions</dt><dd>{{ places | strip }}</dd>{% endif %}
-      {% if page.partners %}<dt>Partners</dt><dd>{{ page.partners }}</dd>{% endif %}
-    </dl>
-    {% endif %}
+    {% comment %} Each fact is shown only if it has text ("" = leave out). {% endcomment %}
+    {% capture facts %}
+      {% if page.collaborators and page.collaborators != "" %}<dt>Collaborators</dt><dd>{{ page.collaborators }}</dd>{% endif %}
+      {% if places and places != "" %}<dt>Institutions</dt><dd>{{ places | strip }}</dd>{% endif %}
+      {% if page.partners and page.partners != "" %}<dt>Partners</dt><dd>{{ page.partners }}</dd>{% endif %}
+    {% endcapture %}
+    {% if facts != "" and facts contains "<dt>" %}<dl class="facts item__facts">{{ facts }}</dl>{% endif %}
 
     <details class="more">
       <summary class="more__summary">Read more about the project</summary>
