@@ -45,7 +45,7 @@ layout: default
         {% comment %} Alt text: cover_alt if set, else the matching gallery photo's alt. {% endcomment %}
         {% assign hero_alt = page.cover_alt %}
         {% unless hero_alt %}{% assign match = page.photos | where: "src", hero | first %}{% assign hero_alt = match.alt %}{% endunless %}
-        <img src="{{ hero | relative_url }}" alt="{{ hero_alt | default: '' }}">
+        <img src="{{ hero | relative_url }}" fetchpriority="high" alt="{{ hero_alt | default: '' }}">
       {% else %}
         <div class="tile__placeholder" aria-hidden="true">{% if dev %}<span class="dev-note">Photo to choose</span>{% endif %}</div>
       {% endif %}
@@ -108,7 +108,7 @@ layout: default
        Nothing moves on its own. -->
   {% if page.photos and page.photos.size > 0 %}
   <section class="gallery" aria-label="Photos from this workshop" data-gallery>
-    <div class="gallery__track" tabindex="0">
+    <div class="gallery__track" tabindex="0" role="region" aria-label="Photo strip: swipe, or use the left and right arrow keys">
       {% for p in page.photos %}
         <figure class="gallery__slide">
           <img src="{{ p.src | relative_url }}" alt="{{ p.alt }}" loading="lazy">

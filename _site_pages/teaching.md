@@ -9,7 +9,6 @@
 # ============================================================
 layout: teaching
 title: "Teaching & talks"
-new_design: true
 # Old address /events/ keeps working: it forwards here.
 redirect_from: /events/
 # Used by search engines and link previews (≈150 characters).

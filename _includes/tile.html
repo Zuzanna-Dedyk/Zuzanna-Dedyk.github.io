@@ -15,6 +15,9 @@
   tag   = optional text above the title; if left out, the item's
           categories are used, e.g. "Science + Coffee"
   large = optional: a bigger title (used for the Home facets)
+  level = optional heading level of the title (default 3). Use 2 when
+          the tiles come straight after the page's h1 (Home, Writing),
+          so screen-reader users never meet a skipped level.
 
   Picture: item.cover_image, else the first of item.photos, else
   item.image. If none exists, a plain light square is shown (no fake art).
@@ -23,6 +26,7 @@
   filter buttons can show/hide the tile. Tiles do not move or animate.
 {% endcomment %}
 {% assign item = include.item %}
+{% assign h = include.level | default: 3 %}
 {% assign pic = item.cover_image %}
 {% if pic == nil or pic == "" %}{% assign pic = item.photos[0].src | default: item.image %}{% endif %}
 
@@ -46,7 +50,7 @@
       {% endif %}
     </div>
     {% if tag != "" %}<p class="tile__tag">{{ tag | strip }}</p>{% endif %}
-    <h3 class="tile__title">{{ item.title }}</h3>
+    <h{{ h }} class="tile__title">{{ item.title }}</h{{ h }}>
     {% if item.caption %}<p class="tile__caption">{{ item.caption }}
       {% if item.to_confirm and jekyll.environment == "development" %}<span class="dev-note">to confirm</span>{% endif %}</p>{% endif %}
   </a>

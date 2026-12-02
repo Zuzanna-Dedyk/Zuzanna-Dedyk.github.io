@@ -4,17 +4,14 @@
   layouts pull it in with {% include header.html %}, so the header is
   written once and appears everywhere.)
 
-  Pages not yet redesigned still get the old header (header-old.html).
-
   NEW HEADER: name on the left; four sections plus one "Invite me" button.
   - The current section is marked with aria-current="page" so the CSS
     can underline it in lapis and screen readers announce "current page".
   - "section" matching: a workshop page (/teaching/some-workshop/) counts
     as being inside Teaching, so Teaching stays highlighted there.
   - On narrow screens the list collapses behind a "Menu" button;
-    assets/js/main.js opens and closes it (ids nav-toggle / site-nav).
+    assets/js/site.js opens and closes it (ids nav-toggle / site-nav).
 {% endcomment %}
-{% if page.new_design %}
 <header class="header">
   <div class="header__inner">
     <a class="header__name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
@@ -46,6 +43,3 @@
     </nav>
   </div>
 </header>
-{% else %}
-  {% include header-old.html %}
-{% endif %}

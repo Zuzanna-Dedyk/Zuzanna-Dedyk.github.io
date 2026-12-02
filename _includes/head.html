@@ -1,36 +1,72 @@
-<!--
+{% comment %}
   _includes/head.html
-  Everything inside <head> on every page: character encoding, responsive
-  viewport, SEO tags, fonts and stylesheets.
-
-  DESIGN SWITCH (redesign, Dec 2026)
-  Every page now gets  new_design: true  from _config.yml defaults, so it
-  loads the new fonts, tokens.css and site.css. The old stylesheet below
-  ("else") is no longer used and can be deleted in a later clean-up.
--->
+  Everything inside <head> on every page: the parts visitors never see
+  directly but browsers, search engines and social networks read.
+    1. Encoding and responsive viewport
+    2. SEO: title, description, link previews (jekyll-seo-tag plugin)
+    3. A link-preview picture for pages that have no "image" field
+    4. schema.org "Person" data on the home page
+    5. Favicon, fonts, stylesheets
+{% endcomment %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- jekyll-seo-tag writes the <title>, description and social-preview
-     (Open Graph) tags from each page's front matter and _config.yml. -->
+{% comment %} 2. jekyll-seo-tag writes <title>, the meta description,
+   canonical URL and Open Graph / Twitter tags, from each page's
+   "title" and "description" and from _config.yml. {% endcomment %}
 {% seo %}
 
+{% comment %} 3. LINK-PREVIEW PICTURE (og:image) when the page has no "image":
+   use the page's own photo if it has one (cover photo, first gallery
+   photo, talk photo), else the default portrait from _config.yml.
+   absolute_url turns "assets/x.jpg" into the full https:// address
+   that social networks need. {% endcomment %}
+{% if page.image == nil or page.image == "" %}
+  {% assign og = page.cover_image | default: page.photos[0].src | default: page.feature_image | default: page.photo %}
+  {% if og == nil or og == "" %}{% assign og = site.og_default_image %}{% endif %}
+  {% unless og contains "://" %}{% assign og = "/" | append: og | replace: "//", "/" %}{% endunless %}
+<meta property="og:image" content="{{ og | absolute_url }}">
+<meta name="twitter:image" content="{{ og | absolute_url }}">
+{% endif %}
+
+{% comment %} 4. schema.org PERSON: structured facts about you that search
+   engines read (name, role, affiliations, profiles, topics). It helps
+   a search for your name show this site with the right details.
+   Built from _config.yml, index.md and about.md, so nothing is typed
+   twice. {% endcomment %}
+{% if page.url == "/" %}
+  {% assign about = site.site_pages | where: "title", "About" | first %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.author.name | jsonify }},
+  "url": {{ site.url | append: "/" | jsonify }},
+  "image": {{ page.portrait | absolute_url | jsonify }},
+  "jobTitle": "PhD Researcher in Cognitive Neuroscience",
+  "description": {{ site.description | jsonify }},
+  "affiliation": [
+    {% for a in about.affiliations %}{ "@type": "Organization", "name": {{ a.name | jsonify }}, "url": {{ a.url | jsonify }} }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "knowsAbout": [{% for i in page.research_interests %}{{ i.title | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "sameAs": [
+    {{ site.author.google_scholar | jsonify }},
+    {{ site.author.orcid | jsonify }},
+    {{ site.author.linkedin | jsonify }}
+  ]
+}
+</script>
+{% endif %}
+
+{% comment %} 5. Favicon (the small icon in the browser tab), fonts, CSS.
+   Fonts: Newsreader (headlines) + Instrument Sans (body). "display=swap"
+   shows a fallback font at once, so text is never invisible while the
+   web font downloads. "?v=<build time>" makes browsers fetch the newest
+   CSS after every change instead of an old saved copy. {% endcomment %}
+<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-{% if page.new_design %}
-<!-- NEW DESIGN: Newsreader (headlines) + Instrument Sans (body).
-     "display=swap" shows a fallback font immediately, so text is never
-     invisible while the web font downloads. -->
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
-<!-- tokens.css = the design system values; site.css = layouts using them.
-     "?v=<build time>" changes on every rebuild, so browsers fetch the
-     new file instead of an old cached copy. -->
 <link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-{% else %}
-<!-- OLD DESIGN (pages not redesigned yet) -->
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-<link rel="stylesheet" href="{{ '/assets/css/item-pages.css' | relative_url }}">
-{% endif %}

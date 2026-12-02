@@ -1,5 +1,7 @@
 ---
 title: "Sensory Evaluation in Specialty Coffee - When Coffee Becomes a Research Tool"
+# Short summary for search engines and link previews (from "abstract").
+description: "An interactive workshop inviting olfaction researchers to evaluate specialty coffee using professional judging protocols — surfacing the vocabulary gap between…"
 # --- Structured event fields (Dec 2026): used for the dated list
 # "Where I have taught and spoken" on the Teaching page. ---
 event_type: "Invited research seminar"

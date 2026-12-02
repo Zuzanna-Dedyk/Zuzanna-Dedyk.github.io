@@ -1,5 +1,7 @@
 ---
 title: "Coffee Tasting: A Guided Sensory Exploration"
+# Short summary for search engines and link previews (from "abstract").
+description: "Led an invited closing workshop of the GDR O3 Annual Meeting, bridging sensory neuroscience and professional coffee tasting through an interactive exploration…"
 # --- Structured event fields (Dec 2026): used for the dated list
 # "Where I have taught and spoken" on the Teaching page. ---
 event_type: "Invited closing workshop"

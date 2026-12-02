@@ -1,5 +1,7 @@
 ---
 title: "Sensory Symphony: Exploring the Language of Flavours and Aromas"
+# Short summary for search engines and link previews (from "abstract").
+description: "An invited interdisciplinary seminar examining the cognitive and linguistic mechanisms underlying flavour perception and sensory expertise."
 # --- Structured event fields (Dec 2026): used for the dated list
 # "Where I have taught and spoken" on the Teaching page. ---
 event_type: "Invited research seminar"

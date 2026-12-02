@@ -11,7 +11,9 @@
 # ============================================================
 
 layout: home
-title: Home
+# Same as the site title, so search results show
+# "Zuzanna Dedyk | <tagline from _config.yml>" for the home page.
+title: "Zuzanna Dedyk"
 
 # One short line describing your role. Shown just below your name.
 hero_subtitle: "PhD Researcher in Cognitive Neuroscience | Sensory Science | Flavour Perception"

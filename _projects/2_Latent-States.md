@@ -1,5 +1,7 @@
 ---
 title: "Latent States Project"
+# Short summary for search engines and link previews (from "summary").
+description: "Investigating how the brain constructs perceptual reality by studying the interaction between sensory evidence, mental imagery, and internal states."
 # Web address of this project page, and its old address (still works).
 permalink: /research/latent-states/
 redirect_from: /projects/2_Latent-States/
@@ -11,7 +13,7 @@ partners: "Waking Life Festival, Kosmicare"
 institutuion: "Champalimaud Foundation, Lisbon"
 
 ---
-# Exploring how the brain constructs perceptual reality through flavour, imagery, and altered states
+## Exploring how the brain constructs perceptual reality through flavour, imagery, and altered states
 
 How does the brain decide what is real? Perception is not a passive recording of the external world — it emerges from a dynamic interaction between sensory input, prior knowledge, expectations, and internal representations. The Latent States Project investigates how these hidden cognitive processes shape conscious experience, using flavour perception as a unique window into the construction of reality.
 

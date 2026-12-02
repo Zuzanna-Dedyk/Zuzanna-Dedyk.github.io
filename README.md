@@ -7,13 +7,19 @@ Live site: https://zuzanna-dedyk.github.io
 
 ## How the content is organised
 
-- `_pages/` — standalone pages (Home, Research, CV, Contact, etc.)
-- `_projects/` — one Markdown file per research project
-- `_publications/` — one Markdown file per publication
-- `_talks/` — one Markdown file per talk
-- `_workshops/` — one Markdown file per workshop
-- `assets/` — CSS, JavaScript, images, icons
-- `_layouts/` and `_includes/` — reusable page templates (rarely edited)
+- `index.md`: Home page text (bio, research interests, facet tiles)
+- `_site_pages/`: About, Research, Teaching, Writing (and Contact, which
+  now forwards to About)
+- `_workshops/`: one file per workshop offering
+- `_talks/`: one file per past talk or session
+- `_projects/`: one file per research project
+- `_publications/`: one file per publication
+- `_writing/`: one file per article or essay
+- `assets/css/tokens.css`: all colours, fonts and spacing (see `DESIGN-SYSTEM.md`)
+- `assets/css/site.css`, `assets/js/site.js`: styles and the small scripts
+- `_layouts/` and `_includes/`: page templates and reusable pieces
+- Private working files (briefs, drafts, photo library) live in
+  `_private/` and `CLAUDE.md`, which are never uploaded (see `.gitignore`).
 
 ## Adding new content
 

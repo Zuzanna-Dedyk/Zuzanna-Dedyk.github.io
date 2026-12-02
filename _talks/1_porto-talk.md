@@ -1,5 +1,7 @@
 ---
 title: "The Neurophysiology of Wine Tasting"
+# Short summary for search engines and link previews (from "abstract").
+description: "An industry seminar on neuroenology, exploring how the brain constructs wine flavour and how sensory neuroscience can inform professional tasting, evaluation…"
 # --- Structured event fields (Dec 2026): used for the dated list
 # "Where I have taught and spoken" on the Teaching page. ---
 event_type: "Invited industry seminar"

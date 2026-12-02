@@ -19,6 +19,8 @@
 # The text BELOW the second "---" is the essay ("Read more").
 # ============================================================
 title: "Comparative Sensory Analysis: Coffee & Wine"
+# Short summary for search engines and link previews (from "lead").
+description: "Coffee and wine each built a rigorous system for judging flavour, and the two systems differ."
 permalink: /teaching/comparative-sensory-analysis-coffee-wine/
 redirect_from: /workshops/4_comparative-coffee-wine/
 order: 4

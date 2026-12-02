@@ -19,6 +19,8 @@
 # The text BELOW the second "---" is the essay ("Read more").
 # ============================================================
 title: "Introduction to Flavour Perception"
+# Short summary for search engines and link previews (from "lead").
+description: "What we call flavour is built by the brain, not simply received. This session shows how, using coffee as an everyday example, and ends with a guided tasting."
 permalink: /teaching/introduction-to-flavour-perception/
 redirect_from: /workshops/1_intro_flavour_workshop/
 order: 1

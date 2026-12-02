@@ -19,6 +19,8 @@
 # The text BELOW the second "---" is the essay ("Read more").
 # ============================================================
 title: "Sensory Neuroscience for Wine Professionals"
+# Short summary for search engines and link previews (from "lead").
+description: "Tasting wine is not passive detection. It is a physiological process with built-in limits, and a trained taster is one who has learned to build a different…"
 permalink: /teaching/sensory-neuroscience-for-wine-professionals/
 redirect_from: /workshops/2_wine_workshop/
 order: 2

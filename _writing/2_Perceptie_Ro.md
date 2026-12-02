@@ -1,5 +1,7 @@
 ---
 title: "Science & Coffee: Perception"
+# Short summary for search engines and link previews (from "abstract").
+description: "An exploration of how science reveals the hidden complexity of coffee perception and sensory experience."
 # Web address of this page, and its old address (still works).
 permalink: /writing/science-and-coffee-perception/
 redirect_from: /science-communication/2_Perceptie_Ro/

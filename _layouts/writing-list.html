@@ -16,7 +16,7 @@ layout: default
     <ul class="tile-grid">
       {% for w in site.writing %}
         {% capture tag %}{{ w.outlet }}{% if w.year != "" %}, {{ w.year }}{% endif %}{% endcapture %}
-        {% include tile.html item=w tag=tag %}
+        {% include tile.html item=w tag=tag level=2 %}
       {% endfor %}
     </ul>
   </section>

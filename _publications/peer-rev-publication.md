@@ -1,5 +1,7 @@
 ---
 title: "Contradictory or Complementary? Stakeholders' Perceptions of a Circular Economy for Single-Use Plastics"
+# Short summary for search engines and link previews (from "abstract").
+description: "Single-use plastics (SUPs) represent one of the largest and rapidly growing segments of the plastics industry."
 authors: "Małgorzata Grodzińska-Jurczak, Aleksandra Krawczyk, Arash Akhshik, Zuzanna Dedyk, Marianna Strzelecka"
 journal: "Waste Management"
 year: 2022

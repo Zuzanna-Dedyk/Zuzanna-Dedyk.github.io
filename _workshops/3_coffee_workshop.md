@@ -19,6 +19,8 @@
 # The text BELOW the second "---" is the essay ("Read more").
 # ============================================================
 title: "Sensory Neuroscience for Coffee Professionals"
+# Short summary for search engines and link previews (from "lead").
+description: "The slurp at a cupping is precise instrumentation, not theatre. This session explains the neuroscience behind professional cupping and ends with guided cupping."
 permalink: /teaching/sensory-neuroscience-for-coffee-professionals/
 redirect_from: /workshops/3_coffee_workshop/
 order: 3

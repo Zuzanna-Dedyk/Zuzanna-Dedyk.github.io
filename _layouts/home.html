@@ -20,7 +20,7 @@ layout: default
   <!-- 1. WHO I AM ----------------------------------------------------- -->
   <section class="home-hero">
     <div class="home-hero__media">
-      <img src="{{ page.portrait | relative_url }}" alt="Zuzanna Dedyk holding a glass of red wine, wearing a lapis lazuli pendant and ring">
+      <img src="{{ page.portrait | relative_url }}" fetchpriority="high" alt="Zuzanna Dedyk holding a glass of red wine, wearing a lapis lazuli pendant and ring">
     </div>
     <div class="home-hero__text">
       <h1 class="home-hero__name">{{ site.author.name }}</h1>
@@ -28,7 +28,7 @@ layout: default
       <div class="home-hero__bio">{{ content }}</div>
       {% if page.research_interests %}
       <div class="home-hero__interests">
-        <h2 class="home-hero__label">Research interests</h2>
+        <p class="home-hero__label">Research interests</p>
         {% comment %} Plain text on purpose: these are not links. {% endcomment %}
         <p>{% for i in page.research_interests %}{{ i.title }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
       </div>
@@ -40,7 +40,7 @@ layout: default
   <!-- 2. FACETS (the band) --------------------------------------------- -->
   <section class="band" aria-label="Research, teaching, writing and about">
     <ul class="tile-grid">
-      {% for f in page.facets %}{% include tile.html item=f tag="" large=true %}{% endfor %}
+      {% for f in page.facets %}{% include tile.html item=f tag="" large=true level=2 %}{% endfor %}
     </ul>
   </section>
 

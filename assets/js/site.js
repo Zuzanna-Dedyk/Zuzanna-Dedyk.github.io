@@ -1,6 +1,7 @@
 /*
-  assets/js/site.js: small interactive parts of the redesigned pages.
-  Plain JavaScript, no libraries. Two features:
+  assets/js/site.js: the site's only script. Plain JavaScript, no
+  libraries. Three features:
+    0. Mobile menu button
     1. Filter buttons (All / Coffee / Wine / Science)
     2. Photo gallery arrows (swiping works without this file)
   Without JavaScript the page still works: everything is shown and the
@@ -9,6 +10,29 @@
 (function () {
   // Tell the CSS that JavaScript is running, so .js-only buttons appear.
   document.documentElement.classList.add('js');
+
+  // --------------------------------------------------------------------
+  // 0. MOBILE MENU
+  // On narrow screens the navigation hides behind a "Menu" button.
+  // Pressing it adds/removes the class "is-open" (site.css shows the
+  // list when it is there) and updates aria-expanded for screen readers.
+  // --------------------------------------------------------------------
+  var toggle = document.getElementById('nav-toggle');
+  var nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // Close it again with the Escape key and return focus to the button.
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.focus();
+      }
+    });
+  }
 
   // --------------------------------------------------------------------
   // 1. FILTERS

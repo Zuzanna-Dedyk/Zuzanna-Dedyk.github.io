@@ -1,5 +1,7 @@
 ---
 title: "Lizbona na kieliszki"
+# Short summary for search engines and link previews (from "abstract").
+description: "An essay exploring Lisbon through its wine bars, combining local culture with reflections on tasting, place and sensory experience."
 # Web address of this page, and its old address (still works).
 permalink: /writing/lizbona-na-kieliszki/
 redirect_from: /science-communication/1_Lizbona-na-kieliszki/

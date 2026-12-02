@@ -7,7 +7,20 @@
 
 # --- Basic site information ---
 title: "Zuzanna Dedyk"
-description: "Academic website of Zuzanna Dedyk — research, publications, talks, and projects."
+# Shown after your name in the home page's title in search results:
+# "Zuzanna Dedyk | Cognitive neuroscientist and sensory coffee judge".
+# Wording from the CONTENT.md section 1 draft [CONFIRM].
+tagline: "Cognitive neuroscientist and sensory coffee judge"
+# Shown by search engines and link previews when a page has no
+# description of its own (e.g. the home page). Draft from CONTENT.md
+# section 1, marked [CONFIRM] there.
+description: "Zuzanna Dedyk is a cognitive neuroscientist and international sensory coffee judge. Research on flavour perception, plus workshops and talks on coffee, wine and the science of the senses."
+# Link-preview picture for pages without a photo of their own
+# (1200 x 630 px, the size social platforms expect).
+og_default_image: "/assets/images/og/zuzanna-dedyk-og.jpg"
+# Large picture previews on X/Twitter and similar sites.
+twitter:
+  card: summary_large_image
 url: "https://zuzanna-dedyk.github.io"
 baseurl: ""
 
@@ -111,9 +124,6 @@ defaults:
       path: ""
     values:
       layout: "default"
-      # Every page uses the new design (tokens.css + site.css). The old
-      # stylesheet is only loaded if a page sets new_design: false.
-      new_design: true
 
 # --- Plugins ---
 # These are all on GitHub Pages' approved safe list, so they work with
