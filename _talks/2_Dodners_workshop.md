@@ -1,5 +1,12 @@
 ---
 title: "Sensory Evaluation in Specialty Coffee - When Coffee Becomes a Research Tool"
+# --- Structured event fields (Dec 2026): used for the dated list
+# "Where I have taught and spoken" on the Teaching page. ---
+event_type: "Invited research seminar"
+host: "Donders Focus Group on Olfaction in Cognition, Brain, and Behaviour, Radboud University"
+city: "Nijmegen"
+country: "the Netherlands"
+categories: [coffee, science]
 conference: "Invited Research Seminar"
 organiser: "Donders Focus Group on Olfaction in Cognition, Brain, and Behaviour — Radboud University"
 role: "Workshop Lead"

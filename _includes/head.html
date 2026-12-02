@@ -1,29 +1,38 @@
 <!--
   _includes/head.html
-  Everything that goes inside <head> on every page: character encoding,
-  responsive viewport, page title, fonts, and the main stylesheet.
-  jekyll-seo-tag (a plugin) automatically adds extra meta tags for
-  search engines and social media previews based on _config.yml.
+  Everything inside <head> on every page: character encoding, responsive
+  viewport, SEO tags, fonts and stylesheets.
+
+  TRANSITION NOTE (redesign, Dec 2026)
+  Pages are being moved to the new "stone and wine" design one at a time.
+  A page that has  new_design: true  in its front matter (or gets it from
+  _config.yml defaults) loads the NEW fonts and CSS. Every other page
+  still loads the old main.css, so nothing breaks while we work.
+  When all pages are moved, the old branch of this "if" gets deleted.
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
-
-<!-- Automatic SEO meta tags (description, Open Graph, Twitter cards) -->
+<!-- jekyll-seo-tag writes the <title>, description and social-preview
+     (Open Graph) tags from each page's front matter and _config.yml. -->
 {% seo %}
 
-<!-- Fonts: Fraunces (headlines), Inter (body text), IBM Plex Mono (labels/meta) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link
-  href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swa[...]"
-  rel="stylesheet">
 
-<!-- Site favicon -->
-<link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}">
-
-<!-- Main stylesheet -->
+{% if page.new_design %}
+<!-- NEW DESIGN: Newsreader (headlines) + Instrument Sans (body).
+     "display=swap" shows a fallback font immediately, so text is never
+     invisible while the web font downloads. -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<!-- tokens.css = the design system values; site.css = layouts using them.
+     "?v=<build time>" changes on every rebuild, so browsers fetch the
+     new file instead of an old cached copy. -->
+<link rel="stylesheet" href="{{ '/assets/css/tokens.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{% else %}
+<!-- OLD DESIGN (pages not redesigned yet) -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-<!-- Extra item-pages stylesheet for split layout -->
-<link rel="stylesheet" href="{{ '/assets/css/item-pages.css' | relative_url }}"> 
+<link rel="stylesheet" href="{{ '/assets/css/item-pages.css' | relative_url }}">
+{% endif %}

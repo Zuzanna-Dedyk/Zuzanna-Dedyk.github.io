@@ -1,0 +1,93 @@
+/*
+  assets/js/site.js: small interactive parts of the redesigned pages.
+  Plain JavaScript, no libraries. Two features:
+    1. Filter buttons (All / Coffee / Wine / Science)
+    2. Photo gallery arrows (swiping works without this file)
+  Without JavaScript the page still works: everything is shown and the
+  buttons stay hidden (see .js-only in site.css).
+*/
+(function () {
+  // Tell the CSS that JavaScript is running, so .js-only buttons appear.
+  document.documentElement.classList.add('js');
+
+  // --------------------------------------------------------------------
+  // 1. FILTERS
+  // Each tile/row has data-categories="coffee wine". Pressing a filter
+  // hides every item inside a [data-filterable] list that does not
+  // contain that category. "All" shows everything again.
+  // --------------------------------------------------------------------
+  var buttons = document.querySelectorAll('.filters__btn');
+  var items = document.querySelectorAll('[data-filterable] > [data-categories]');
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var filter = btn.getAttribute('data-filter');
+
+      // Mark only the pressed button as active (for CSS and screen readers).
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+
+      items.forEach(function (item) {
+        var cats = item.getAttribute('data-categories').split(' ');
+        item.hidden = !(filter === 'all' || cats.indexOf(filter) !== -1);
+      });
+    });
+  });
+
+  // --------------------------------------------------------------------
+  // 2. GALLERY
+  // The strip scrolls sideways (swipe/trackpad). The arrows scroll it by
+  // one photo; the counter shows which photo is at the left edge.
+  // --------------------------------------------------------------------
+  document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+    var track = gallery.querySelector('.gallery__track');
+    var slides = gallery.querySelectorAll('.gallery__slide');
+    var count = gallery.querySelector('.gallery__count');
+    var prev = gallery.querySelector('[data-dir="-1"]');
+    var next = gallery.querySelector('[data-dir="1"]');
+    if (!track || !count) return;
+
+    // Which slide is closest to the left edge of the strip right now?
+    function currentIndex() {
+      var left = track.scrollLeft, best = 0, bestDist = Infinity;
+      slides.forEach(function (s, i) {
+        var d = Math.abs(s.offsetLeft - track.offsetLeft - left);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      return best;
+    }
+
+    // Update the "2 / 5" counter and grey out arrows at either end.
+    function update() {
+      var i = currentIndex();
+      var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      count.textContent = (atEnd ? slides.length : i + 1) + ' / ' + slides.length;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = atEnd;
+    }
+
+    function go(dir) {
+      var target = slides[Math.min(Math.max(currentIndex() + dir, 0), slides.length - 1)];
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Never ask for more than the strip can actually scroll.
+      var max = track.scrollWidth - track.clientWidth;
+      var left = Math.min(target.offsetLeft - track.offsetLeft, max);
+      track.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+    }
+
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    // Left/right arrow keys work when the strip has keyboard focus.
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    // Photos load lazily and have no width until they arrive, so measure
+    // again each time one finishes loading.
+    gallery.querySelectorAll('img').forEach(function (img) {
+      if (!img.complete) img.addEventListener('load', update);
+    });
+    update();
+  });
+})();

@@ -1,37 +1,43 @@
-<!--
+{% comment %}
   _includes/header.html
-  The navigation bar at the top of every page. It highlights the
-  current page automatically by comparing page.url to each link's URL.
-  The nav collapses into a hamburger menu on narrow (mobile) screens;
-  assets/js/main.js handles opening and closing it.
--->
-<header class="site-header">
-  <div class="site-header__inner">
-    <a href="{{ '/' | relative_url }}" class="site-header__brand">
-      {{ site.author.name }}
-    </a>
+  The top bar of every page. (An "include" is a reusable snippet of HTML:
+  layouts pull it in with {% include header.html %}, so the header is
+  written once and appears everywhere.)
 
-    <button
-      class="nav-toggle"
-      id="nav-toggle"
-      aria-expanded="false"
-      aria-controls="site-nav"
-      aria-label="Open navigation menu"
-    >
-      <span class="nav-toggle__bar"></span>
-      <span class="nav-toggle__bar"></span>
-      <span class="nav-toggle__bar"></span>
-    </button>
+  Pages not yet redesigned still get the old header (header-old.html).
 
-    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <ul class="site-nav__list">
-        <li><a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a></li>
-        <li><a href="{{ '/about/' | relative_url }}" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a></li>
-        <li><a href="{{ '/research/' | relative_url }}" {% if page.url == '/research/' %}aria-current="page"{% endif %}>Research</a></li>
-        <li><a href="{{ '/publications/' | relative_url }}" {% if page.url == '/publications/' %}aria-current="page"{% endif %}>Publications</a></li>
-        <li><a href="{{ '/events/' | relative_url }}" {% if page.url == '/events/' %}aria-current="page"{% endif %}>Events</a></li>
-        <li><a href="{{ '/contact/' | relative_url }}" {% if page.url == '/contact/' %}aria-current="page"{% endif %}>Contact</a></li>
+  NEW HEADER: name on the left; four sections plus one "Invite me" button.
+  - The current section is marked with aria-current="page" so the CSS
+    can underline it in lapis and screen readers announce "current page".
+  - "section" matching: a workshop page (/teaching/some-workshop/) counts
+    as being inside Teaching, so Teaching stays highlighted there.
+  - On narrow screens the list collapses behind a "Menu" button;
+    assets/js/main.js opens and closes it (ids nav-toggle / site-nav).
+{% endcomment %}
+{% if page.new_design %}
+<header class="header">
+  <div class="header__inner">
+    <a class="header__name" href="{{ '/' | relative_url }}">{{ site.author.name }}</a>
+
+    <button class="header__menu-btn" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+    <nav class="header__nav" id="site-nav" aria-label="Main navigation">
+      <ul>
+        {% assign sections = "Research:/research/,Teaching:/teaching/,Writing:/writing/,About:/about/" | split: "," %}
+        {% for s in sections %}
+          {% assign parts = s | split: ":" %}
+          {% assign label = parts[0] %}
+          {% assign url = parts[1] %}
+          <li>
+            <a href="{{ url | relative_url }}"
+               {% if page.url contains url %}aria-current="page"{% endif %}>{{ label }}</a>
+          </li>
+        {% endfor %}
       </ul>
+      <a class="button button--small" href="{{ site.author.invite_url | relative_url }}">Invite me</a>
     </nav>
   </div>
 </header>
+{% else %}
+  {% include header-old.html %}
+{% endif %}

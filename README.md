@@ -24,9 +24,15 @@ minute or two of pushing to GitHub — no other steps required.
 
 ## Local preview (optional)
 
+Quickest: run `./preview.sh` in Terminal from this folder.
+
+Needs Ruby 3.3 (installed with rbenv; the version is pinned in
+`.ruby-version`). Gems install into `vendor/bundle`, which is not uploaded.
+
 ```
-bundle install
-bundle exec jekyll serve
+~/.rbenv/versions/3.3.11/bin/bundle install
+LANG=en_US.UTF-8 ~/.rbenv/versions/3.3.11/bin/bundle exec jekyll serve
 ```
 
-Then open http://localhost:4000 in your browser.
+Then open http://localhost:4000 in your browser. `LANG=en_US.UTF-8`
+lets Jekyll read typographic characters such as "—" and "é".

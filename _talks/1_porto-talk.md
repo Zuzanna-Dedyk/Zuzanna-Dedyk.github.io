@@ -1,5 +1,13 @@
 ---
 title: "The Neurophysiology of Wine Tasting"
+# --- Structured event fields (Dec 2026): used for the dated list
+# "Where I have taught and spoken" on the Teaching page. ---
+event_type: "Invited industry seminar"
+host: "Sogrape Wines"
+city: "Porto"
+country: "Portugal"
+categories: [wine]
+workshop: "/teaching/sensory-neuroscience-for-wine-professionals/"
 conference: "Sogrape Wines – Invited Industry Seminar"
 location: "Porto, Portugal"
 date: 2025-05-10

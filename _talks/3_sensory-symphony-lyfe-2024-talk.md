@@ -1,5 +1,12 @@
 ---
 title: "Sensory Symphony: Exploring the Language of Flavours and Aromas"
+# --- Structured event fields (Dec 2026): used for the dated list
+# "Where I have taught and spoken" on the Teaching page. ---
+event_type: "Invited research seminar"
+host: "Institut Lyfe Research & Innovation Center, with Dr Ilja Croijmans"
+city: "Lyon"
+country: "France"
+categories: [science]
 conference: "Invited Research Seminar"
 location: "Institut Lyfe Research & Innovation Center, Lyon, France"
 date: 2024-04-18

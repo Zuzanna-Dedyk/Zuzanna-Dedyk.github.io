@@ -1,52 +1,154 @@
 ---
 layout: default
 ---
-<article class="page item-page">
-  <a class="back-link" href="{{ '/events/' | relative_url }}">&larr; Back to Events</a>
+{% comment %}
+  _layouts/workshop.html: one page per workshop offering.
+  Every file in _workshops/ uses this automatically (_config.yml).
 
-  <header class="page__header">
-    <h1 class="page__title">{{ page.title }}</h1>
-    <p class="page__subtitle">
-      {% if page.role %}{{ page.role }}{% endif %}
-      {% if page.organiser %} — {{ page.organiser }}{% endif %}
-      {% if page.location %} · {{ page.location }}{% endif %}
-    </p>
+  LAYERS (short first, depth one click away):
+    1. Always visible: tag, title, headline question, lead, Invite button,
+       one photo
+    2. At a glance (who it's for, length, practical details) and
+       What you take away (3 points)
+    3. What happens (optional plain description)
+    4. Read more: the essay (collapsed)
+    5. Outline (collapsed)
+    6. Photo gallery: arrows + swipe, never moves by itself
+    7. Where I have taught this
+    8. Invite me for this workshop
+
+  Anything still waiting for your check (listed in "to_confirm") gets a
+  small "to confirm" note in LOCAL previews only (jekyll.environment is
+  "development" on your computer and "production" on GitHub Pages).
+{% endcomment %}
+{% assign dev = false %}{% if jekyll.environment == "development" %}{% assign dev = true %}{% endif %}
+{% capture tag %}{% for c in page.categories %}{{ c | capitalize }}{% unless forloop.last %} + {% endunless %}{% endfor %}{% endcapture %}
+{% assign hero = page.cover_image %}
+{% if hero == nil or hero == "" %}{% assign hero = page.photos[0].src %}{% endif %}
+{% capture invite %}mailto:{{ site.author.email }}?subject={{ 'Workshop invitation: ' | append: page.title | url_encode | replace: '+', '%20' }}{% endcapture %}
+
+<article class="page workshop">
+
+  <a class="back" href="{{ '/teaching/' | relative_url }}">All workshops and talks</a>
+
+  <!-- 1. ALWAYS VISIBLE -------------------------------------------- -->
+  <header class="workshop__hero">
+    <div class="workshop__hero-text">
+      <p class="tag">{{ tag | strip }}</p>
+      <h1 class="workshop__title">{{ page.title }}</h1>
+      {% if page.headline %}<p class="workshop__question">{{ page.headline }}</p>{% endif %}
+      {% if page.lead %}<p class="workshop__lead">{{ page.lead }}</p>{% endif %}
+      <a class="button" href="{{ invite }}">Invite me for this workshop</a>
+    </div>
+    <div class="workshop__hero-media">
+      {% if hero and hero != "" %}
+        {% comment %} Alt text: cover_alt if set, else the matching gallery photo's alt. {% endcomment %}
+        {% assign hero_alt = page.cover_alt %}
+        {% unless hero_alt %}{% assign match = page.photos | where: "src", hero | first %}{% assign hero_alt = match.alt %}{% endunless %}
+        <img src="{{ hero | relative_url }}" alt="{{ hero_alt | default: '' }}">
+      {% else %}
+        <div class="tile__placeholder" aria-hidden="true">{% if dev %}<span class="dev-note">Photo to choose</span>{% endif %}</div>
+      {% endif %}
+    </div>
   </header>
 
-  <div class="item-page__split">
-    <!-- Left Column: Photo Carousel or Single Image -->
-    <div class="item-page__media-col">
-      {% if page.photos and page.photos.size > 0 %}
-      <div class="workshop-carousel">
-        <div class="workshop-carousel__track">
-          {% for photo in page.photos %}
-          <div class="workshop-carousel__slide">
-            <img src="{{ photo | relative_url }}" alt="{{ page.title }} photo {{ forloop.index }}" loading="lazy" />
-          </div>
-          {% endfor %}
-        </div>
-        {% if page.photos.size > 1 %}
-        <p class="workshop-carousel__hint">&larr; Swipe photos &rarr;</p>
-        {% endif %}
-      </div>
-      {% elsif page.image %}
-      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" class="workshop-single-img" />
-      {% else %}
-      {% include item-media.html %}
-      {% endif %}
-    </div>
-
-    <!-- Right Column: Workshop Text Content -->
-    <div class="item-page__body">
-      {% if page.audience %}
-      <div class="item-page__meta">
-        <p><strong>Audience:</strong> {{ page.audience }}</p>
-      </div>
-      {% endif %}
-
-      <div class="page__content">
-        {{ content }}
-      </div>
-    </div>
+  <!-- 2. AT A GLANCE + TAKEAWAYS ------------------------------------ -->
+  <!-- The band (darker stretch) sits behind the key facts a host needs. -->
+  <div class="workshop__facts band">
+    <section aria-labelledby="glance">
+      <h2 id="glance" class="workshop__h2">At a glance</h2>
+      <dl class="facts">
+        {% if page.audience %}<dt>Who it is for</dt><dd>{{ page.audience }}</dd>{% endif %}
+        {% if page.length %}<dt>Length</dt><dd>{{ page.length }}</dd>{% endif %}
+        {% if dev %}<dt>Group size, language, what the host provides</dt><dd><span class="dev-note">to fill (CONTENT.md 6.4)</span></dd>{% endif %}
+      </dl>
+    </section>
+    {% if page.takeaways %}
+    <section aria-labelledby="takeaways">
+      <h2 id="takeaways" class="workshop__h2">What you take away
+        {% if dev and page.to_confirm contains "takeaways" %}<span class="dev-note">to confirm</span>{% endif %}</h2>
+      <ul class="takeaways">
+        {% for t in page.takeaways %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
   </div>
+
+  <div class="workshop__body">
+    <!-- 3. WHAT HAPPENS ---------------------------------------------- -->
+    {% if page.what_happens and page.what_happens != "" %}
+    <section aria-labelledby="happens">
+      <h2 id="happens" class="workshop__h2">What happens</h2>
+      <p>{{ page.what_happens }}</p>
+    </section>
+    {% endif %}
+
+    <!-- 4 + 5. COLLAPSED SECTIONS (<details> opens on click, no JS) -->
+    {% if content != "" %}
+    <details class="more">
+      <summary class="more__summary">Read more: the ideas behind the session</summary>
+      <div class="prose">{{ content }}</div>
+    </details>
+    {% endif %}
+
+    {% if page.outline %}
+    <details class="more">
+      <summary class="more__summary">Outline
+        {% if dev and page.to_confirm contains "outline" %}<span class="dev-note">to confirm</span>{% endif %}</summary>
+      <ol class="outline">
+        {% for s in page.outline %}<li><span>{{ s.step }}</span><span class="outline__min">{{ s.minutes }} min</span></li>{% endfor %}
+      </ol>
+    </details>
+    {% endif %}
+  </div>
+
+  <!-- 6. GALLERY ----------------------------------------------------
+       A horizontal strip that snaps to each photo. Swipe on touch
+       screens; the arrow buttons (site.js) step one photo at a time.
+       Nothing moves on its own. -->
+  {% if page.photos and page.photos.size > 0 %}
+  <section class="gallery" aria-label="Photos from this workshop" data-gallery>
+    <div class="gallery__track" tabindex="0">
+      {% for p in page.photos %}
+        <figure class="gallery__slide">
+          <img src="{{ p.src | relative_url }}" alt="{{ p.alt }}" loading="lazy">
+        </figure>
+      {% endfor %}
+    </div>
+    {% if page.photos.size > 1 %}
+    <div class="gallery__controls js-only">
+      <button type="button" class="gallery__btn" data-dir="-1" aria-label="Previous photo">‹</button>
+      <span class="gallery__count" aria-live="polite">1 / {{ page.photos.size }}</span>
+      <button type="button" class="gallery__btn" data-dir="1" aria-label="Next photo">›</button>
+    </div>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <!-- 7. WHERE I HAVE TAUGHT THIS -----------------------------------
+       From this file's "delivered" list plus any talk that links to this
+       workshop (talk front matter: workshop: <this page's address>). -->
+  {% assign linked_talks = site.talks | where: "workshop", page.url %}
+  {% if page.delivered.size > 0 or linked_talks.size > 0 %}
+  <section class="taught" aria-labelledby="taught">
+    <h2 id="taught" class="workshop__h2">Where I have taught this
+      {% if dev and page.to_confirm contains "delivered" %}<span class="dev-note">to confirm</span>{% endif %}</h2>
+    <ul class="taught__list">
+      {% for d in page.delivered %}
+        <li>{% if d.venue != "" %}{{ d.venue }}, {% endif %}{{ d.city }}, {{ d.country }}{% if d.year != "" %} ({{ d.year }}){% elsif dev %} <span class="dev-note">year?</span>{% endif %}</li>
+      {% endfor %}
+      {% for t in linked_talks %}
+        <li><a href="{{ t.url | relative_url }}">{{ t.host }}, {{ t.city }}, {{ t.country }}</a> ({{ t.date | date: "%Y" }})</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% elsif dev %}
+  <p class="taught"><span class="dev-note">No past deliveries listed yet</span></p>
+  {% endif %}
+
+  <!-- 8. INVITE ---------------------------------------------------- -->
+  <section class="invite" aria-label="Invite">
+    <a class="button" href="{{ invite }}">Invite me for this workshop</a>
+  </section>
+
 </article>

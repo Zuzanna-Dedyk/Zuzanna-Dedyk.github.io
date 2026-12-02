@@ -1,5 +1,12 @@
 ---
 title: "Coffee Tasting: A Guided Sensory Exploration"
+# --- Structured event fields (Dec 2026): used for the dated list
+# "Where I have taught and spoken" on the Teaching page. ---
+event_type: "Invited closing workshop"
+host: "GDR O3 (Odorant, Odour, Olfaction) Annual Meeting"
+city: "Lyon"
+country: "France"
+categories: [coffee, science]
 conference: "GDR O3 (Odorant, Odour, Olfaction) Annual Meeting"
 location: "Lyon, France"
 date: 2025-10-03

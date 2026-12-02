@@ -1,1 +1,27 @@
+# macOS folder-view files (they reveal file names, so keep them out)
 .DS_Store
+
+# ------------------------------------------------------------
+# PRIVATE FILES: never uploaded to GitHub.
+# .gitignore lists files git should pretend don't exist, so they
+# stay on your computer only. The repo is public, so anything
+# personal (briefs, drafts, original photos) belongs here.
+# Note: comments must be on their own line in this file.
+# ------------------------------------------------------------
+
+# Handoff docs, CONTENT.md, mockups and the full photo library
+_private/
+
+# Claude's brief (must sit in the root so Claude reads it automatically)
+CLAUDE.md
+CLAUDE.local.md
+
+# Tools for local previews: installed gems and the built site
+.bundle/
+vendor/
+Gemfile.lock
+_site/
+.jekyll-cache/
+
+# Claude Code local settings and preview config
+.claude/

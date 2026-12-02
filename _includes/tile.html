@@ -1,0 +1,47 @@
+{% comment %}
+  _includes/tile.html
+  THE TILE: one square picture + a small tag line + a title, linking to
+  that item's own page. Built once and reused for Teaching (workshops),
+  and later Research (projects) and Writing (articles).
+
+  How to use it (the values after "include" are its "parameters"):
+    {% include tile.html item=workshop %}
+    {% include tile.html item=project tag=project.timeline %}
+
+  item  = the collection item (workshop, project, article)
+  tag   = optional text above the title; if left out, the item's
+          categories are used, e.g. "Science + Coffee"
+
+  Picture: item.cover_image, else the first of item.photos, else
+  item.image. If none exists, a plain stone square is shown (no fake art).
+
+  data-categories="coffee wine" is read by assets/js/site.js so the
+  filter buttons can show/hide the tile. Tiles do not move or animate.
+{% endcomment %}
+{% assign item = include.item %}
+{% assign pic = item.cover_image %}
+{% if pic == nil or pic == "" %}{% assign pic = item.photos[0].src | default: item.image %}{% endif %}
+
+{% if include.tag %}
+  {% assign tag = include.tag %}
+{% else %}
+  {% capture tag %}{% for c in item.categories %}{{ c | capitalize }}{% unless forloop.last %} + {% endunless %}{% endfor %}{% endcapture %}
+{% endif %}
+
+<li class="tile" data-categories="{{ item.categories | join: ' ' }}">
+  <a class="tile__link" href="{{ item.url | relative_url }}">
+    <div class="tile__media">
+      {% if pic and pic != "" %}
+        {% comment %} alt="" because the title below already names the tile;
+           screen readers would otherwise read the same thing twice. {% endcomment %}
+        <img src="{{ pic | relative_url }}" alt="" loading="lazy">
+      {% else %}
+        <div class="tile__placeholder" aria-hidden="true">
+          {% if jekyll.environment == "development" %}<span class="dev-note">Photo to choose</span>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+    {% if tag != "" %}<p class="tile__tag">{{ tag | strip }}</p>{% endif %}
+    <h3 class="tile__title">{{ item.title }}</h3>
+  </a>
+</li>

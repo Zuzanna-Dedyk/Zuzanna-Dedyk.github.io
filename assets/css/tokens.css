@@ -1,0 +1,122 @@
+/* ==========================================================================
+   assets/css/tokens.css
+   THE DESIGN SYSTEM IN ONE FILE: "C: stone and wine"
+
+   What is this file?
+   Every colour, font, size, spacing and corner radius used on the site is
+   defined here ONCE, as a "CSS variable" (also called a custom property).
+   A CSS variable is a named value, written like  --color-wine: #7A1F3D;
+   Anywhere else in the CSS you then write  color: var(--color-wine);
+   instead of the raw hex code. Change the value here, and it changes
+   everywhere on the site at once. It's the same idea as defining a
+   constant at the top of a Python script instead of retyping a number.
+
+   Why ":root"?
+   ":root" means "the whole page", so these variables are available to
+   every element on every page.
+
+   Reuse: this file has no site-specific layout in it, so it can be copied
+   into your online-study pages (or used as a reference for Instagram
+   templates) to keep one visual language everywhere.
+   See DESIGN-SYSTEM.md for a plain-language summary.
+   ========================================================================== */
+
+:root {
+
+  /* ------------------------------------------------------------------------
+     1. COLOUR: the neutral base
+     Mostly neutral stone + ink. Wine and lapis are used sparingly on top.
+     Contrast ratios are measured against the white background. 4.5 is the
+     accessibility minimum for normal text; 3 for large text and icons.
+     ------------------------------------------------------------------------ */
+  /* "Gallery white + band" (chosen Dec 2026): a bright base, and ONE
+     darker band per page behind the most important section, so the page
+     has light and shade instead of a single flat colour.               */
+  --color-bg:          #F5F3F0;  /* gallery white: page background         */
+  --color-band:        #E8E2DC;  /* warm stone band: one section per page  */
+  --color-surface:     #FBFAF8;  /* lightest: photo placeholders, panels   */
+  --color-text:        #2A1A22;  /* deep aubergine-black: body text (14.9) */
+  --color-text-muted:  #675D62;  /* captions; 5.7 on white, 4.9 on band    */
+  --color-line:        #CFCBC6;  /* hairline dividers and borders          */
+
+  /* ------------------------------------------------------------------------
+     2. COLOUR: accents
+     Wine  = the primary accent: buttons, the "Invite me" call to action.
+     Olive = an earth tone for large shapes/backgrounds only (contrast ~4,
+             too low for small text).
+     ------------------------------------------------------------------------ */
+  --color-wine:        #7A1F3D;  /* primary accent (9.1)                   */
+  --color-wine-dark:   #5E1730;  /* hover/pressed state of wine buttons    */
+  --color-olive:       #6F7355;  /* secondary earth tone, use sparingly    */
+  --color-on-accent:   #FFFFFF;  /* text placed ON wine or lapis           */
+
+  /* ------------------------------------------------------------------------
+     3. COLOUR: lapis lazuli, the signature detail
+     "Deep lapis": sampled from the shadowed side of the lapis pendant in
+     the home portrait (assets/images/8.jpg). Chosen Dec 2026.
+     Used ONLY for small details: links, focus outline, active nav item,
+     tags, highlights. Never for large areas.
+     ------------------------------------------------------------------------ */
+  --color-lapis:       #1A2C6E;  /* links, active nav, tags (contrast 11.6) */
+  --color-lapis-dark:  #121D4A;  /* link hover                              */
+  --color-lapis-light: #4A66AC;  /* focus ring, thin highlights (4.5)       */
+
+  /* ------------------------------------------------------------------------
+     4. TYPE: fonts
+     --font-display: an elegant serif for headlines.
+     --font-body:    a clean sans-serif for reading text and UI.
+     Each list ends in "fallbacks": fonts the browser uses if the first one
+     hasn't loaded (or fails), so text is never invisible.
+     Chosen Dec 2026: Newsreader (headlines) + Instrument Sans (body),
+     a modern editorial pairing. Both are free Google Fonts.
+     ------------------------------------------------------------------------ */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body:    'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+
+  /* ------------------------------------------------------------------------
+     5. TYPE: sizes
+     clamp(min, preferred, max) makes a size FLUID: it grows with the
+     window width (the "vw" part) but never goes below min or above max.
+     This is one of the tools that keeps the site responsive.
+     ------------------------------------------------------------------------ */
+  --text-sm:    0.875rem;                          /* tags, captions, footer */
+  --text-base:  1.0625rem;                         /* body text (17px)       */
+  --text-lg:    1.25rem;                           /* lead paragraphs        */
+  --text-h3:    clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);   /* tile titles     */
+  --text-h2:    clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);   /* section heads   */
+  --text-h1:    clamp(2.75rem, 1.8rem + 4vw, 5.5rem);     /* page titles     */
+
+  --leading-tight: 1.15;   /* line height for headlines                    */
+  --leading-body:  1.6;    /* line height for reading text                 */
+  --measure:       68ch;   /* max line length for body text (~68 characters,
+                              "ch" = width of one character)               */
+
+  /* ------------------------------------------------------------------------
+     6. SPACING
+     One scale, used for all gaps and padding, so rhythm stays consistent.
+     1rem = the browser's base font size, normally 16px.
+     ------------------------------------------------------------------------ */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 1rem;     /* 16px */
+  --space-4: 1.5rem;   /* 24px */
+  --space-5: 2.5rem;   /* 40px */
+  --space-6: 4rem;     /* 64px */
+  --space-7: 6rem;     /* 96px: between major page sections */
+
+  --page-max:    1280px;                          /* widest the content gets */
+  --page-gutter: clamp(1rem, 0.5rem + 3vw, 5rem); /* side margins, fluid     */
+
+  /* ------------------------------------------------------------------------
+     7. SHAPE & MOTION
+     Square corners and no shadows: editorial, not "app-like".
+     Motion is kept short and is switched off entirely for people who ask
+     their device to reduce motion (handled in main.css).
+     ------------------------------------------------------------------------ */
+  --radius:       0;        /* tiles, images, panels                       */
+  --radius-btn:   2px;      /* buttons: a hint of softness only            */
+  --border:       1px solid var(--color-line);
+  --focus-ring:   2px solid var(--color-lapis-light);
+  --ease:         cubic-bezier(0.4, 0, 0.2, 1);
+  --duration:     200ms;
+}
