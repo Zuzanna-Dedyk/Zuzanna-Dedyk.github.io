@@ -135,7 +135,7 @@ layout: default
       {% if dev and page.to_confirm contains "delivered" %}<span class="dev-note">to confirm</span>{% endif %}</h2>
     <ul class="taught__list">
       {% for d in page.delivered %}
-        <li>{% if d.venue != "" %}{{ d.venue }}, {% endif %}{{ d.city }}, {{ d.country }}{% if d.year != "" %} ({{ d.year }}){% elsif dev %} <span class="dev-note">year?</span>{% endif %}</li>
+        <li>{% if d.venue != "" %}{{ d.venue }}, {% endif %}{{ d.city }}, {{ d.country }}{% if d.year != "" %} ({{ d.year }}){% elsif dev %} <span class="dev-note">year?</span>{% endif %}{% if d.note and d.note != "" %}: {{ d.note }}{% endif %}</li>
       {% endfor %}
       {% for t in linked_talks %}
         <li><a href="{{ t.url | relative_url }}">{{ t.host }}, {{ t.city }}, {{ t.country }}</a> ({{ t.date | date: "%Y" }})</li>

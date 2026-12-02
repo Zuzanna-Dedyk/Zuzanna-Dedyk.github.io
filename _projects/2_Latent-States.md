@@ -27,5 +27,4 @@ This research provides new insights into the mechanisms underlying perception, r
 
 **Collaborators:** Systems Neuroscience Lab, Champalimaud Foundation; Latent States programme.
 
-### Visit Latent States Website 
 [Visit Latent States Website  →](https://latentstates.org/lsc/index.html)

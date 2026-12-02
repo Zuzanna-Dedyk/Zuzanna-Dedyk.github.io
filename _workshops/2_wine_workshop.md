@@ -43,9 +43,9 @@ outline:
 cover_image: ""
 photos: []
 delivered:
-  - { venue: "Institut Lyfe Research Center", city: "Lyon", country: "France", year: "", audience: "Graduate wine students, using coffee as a controlled sensory model" }
+  - { venue: "Institut Lyfe Research Center", city: "Lyon", country: "France", year: "2025", audience: "Graduate wine students, using coffee as a controlled sensory model" }
 # The Porto seminar (Sogrape Wines, 2025) is listed from _talks/1_porto-talk.md.
-to_confirm: [takeaways, outline, delivered]
+to_confirm: [takeaways, outline]
 ---
 
 Wine evaluation rests on a body that does some surprising things. Aroma is not simply "released" from a glass and passively inhaled. The shape of a glass changes how aroma gathers and reaches the nose, and blinded studies have found that the same wine is rated differently in differently shaped glasses, although the size of that effect is still debated. Mouthfeel and astringency, often treated as properties of the wine, are in large part properties of the trigeminal and somatosensory system, the nerve pathways that register touch, pressure, and irritation rather than "taste" in the strict sense. And judgment itself is not stable across a tasting: sensory adaptation and fatigue shift perceptual thresholds as a flight progresses, so the fifth wine is not evaluated by quite the same perceptual system as the first. None of this is a flaw in professional tasting. It is simply what tasting is, mechanistically.

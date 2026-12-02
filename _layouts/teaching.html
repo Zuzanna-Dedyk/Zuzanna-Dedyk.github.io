@@ -71,10 +71,13 @@ layout: default
     {%- for w in site.workshops -%}
       {%- if w.preview_only and jekyll.environment != "development" -%}{%- continue -%}{%- endif -%}
       {%- for d in w.delivered -%}
+        {%- comment -%} teaching_list: false = same event already listed under another workshop {%- endcomment -%}
+        {%- if d.teaching_list == false -%}{%- continue -%}{%- endif -%}
+        {%- capture row_summary -%}{{ d.audience }}{%- if d.note and d.note != "" -%}{%- if d.audience != "" -%}. {% endif -%}{{ d.note | slice: 0 | upcase }}{{ d.note | slice: 1, 500 }}{%- endif -%}{%- endcapture -%}
         {%- if d.year == "" -%}{%- assign key = "0000" -%}{%- else -%}{%- assign key = d.year | append: "-00" -%}{%- endif -%}
         {{- key -}}|{%- include event-row.html
            year=d.year title=w.title type="Workshop" host=d.venue city=d.city country=d.country
-           categories=w.categories summary=d.audience link=w.url link_label="About this workshop" -%}@@ROW@@
+           categories=w.categories summary=row_summary link=w.url link_label="About this workshop" -%}@@ROW@@
       {%- endfor -%}
     {%- endfor -%}
   {% endcapture %}

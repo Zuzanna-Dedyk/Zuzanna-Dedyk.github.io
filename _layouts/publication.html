@@ -15,7 +15,7 @@ layout: default
 
   <div class="item__body">
     <p class="item__lead">{{ page.authors }} ({{ page.year }}). {{ page.title }}. <em>{{ page.journal }}</em>.</p>
-    {% if page.doi %}<p><a href="{{ page.doi }}" rel="noopener">Read the article (DOI)</a></p>{% endif %}
+    {% if page.doi %}<p><a href="{{ page.doi }}" rel="noopener">Read the {% if page.preprint %}preprint{% else %}article{% endif %} ({{ page.link_label | default: "DOI" }})</a></p>{% endif %}
 
     {% if page.abstract %}
     <h2 class="workshop__h2">Abstract</h2>

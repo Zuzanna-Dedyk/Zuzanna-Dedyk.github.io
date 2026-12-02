@@ -8,8 +8,8 @@ redirect_from: /science-communication/1_Lizbona-na-kieliszki/
 # External link to the published article (the "url" field below is
 # ignored by Jekyll, which uses that name for the page's own address).
 link: "https://www.trybuszon.pl/lizbona-na-kieliszki/"
-# Year of publication, shown on the Writing page. [FILL]
-year: ""
+# Year of publication, shown on the Writing page.
+year: "2026"
 outlet: "Trybuszon"
 photo: "assets/images/Lizbona-na-kieliszki-Maja.JPEG"
 cover_image: "assets/images/Lizbona-na-kieliszki.png"
@@ -32,6 +32,5 @@ Instead of chasing Tram 28, you’re better off sitting down with a glass of pal
 
 Fot Mirosław Dedyk
 
-### Read the full article
 [Read on Trybuszon →](https://www.trybuszon.pl/lizbona-na-kieliszki/)
 

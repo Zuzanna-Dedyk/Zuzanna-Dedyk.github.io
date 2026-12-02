@@ -42,7 +42,8 @@ context_photos:
 # INVITE SECTION at the bottom of this page (moved from Contact).
 # Every "Invite me" button on the site jumps here (/about/#invite).
 # --------------------------------------------------------------
-invite_text: "I'm always happy to hear from researchers, educators, and coffee or wine professionals - whether it's a talk, a workshop, or a piece of writing. If something here sparked an idea, send me an email."
+# DRAFT (Dec 2026): a mix of the old Contact text and CONTENT.md 9. Edit freely.
+invite_text: "I'm always happy to hear from researchers, educators, and coffee or wine professionals. Invite me to teach a workshop, give a talk or write something together: tell me about your event, your audience and your dates, and I will reply with ideas."
 ---
 
 <!--

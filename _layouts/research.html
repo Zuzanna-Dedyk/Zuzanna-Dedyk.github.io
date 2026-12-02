@@ -38,7 +38,8 @@ layout: default
         <span class="pub__body">
           <a class="pub__title" href="{{ pub.url | relative_url }}">{{ pub.title }}</a>
           <span class="pub__meta">{{ pub.authors }}. <em>{{ pub.journal }}</em>.</span>
-          {% if pub.doi %}<a class="pub__doi" href="{{ pub.doi }}" rel="noopener">DOI</a>{% endif %}
+          {% comment %} link_label (optional) names the link, e.g. "HAL" for a preprint. {% endcomment %}
+          {% if pub.doi %}<a class="pub__doi" href="{{ pub.doi }}" rel="noopener">{{ pub.link_label | default: "DOI" }}</a>{% endif %}
         </span>
       </li>
       {% endfor %}

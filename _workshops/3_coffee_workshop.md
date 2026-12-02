@@ -46,7 +46,9 @@ photos:
   - { src: "assets/images/athens-2024-talk.jpg", alt: "Zuzanna Dedyk speaking in Athens, 2024" }
   - { src: "assets/images/Izmir-2026-portrait.jpg", alt: "Zuzanna Dedyk in Izmir, 2026" }
 delivered:
-  - { venue: "", city: "Izmir", country: "Turkey", year: "2026", audience: "" }
+  # Izmir: one day-long masterclass that combined this workshop with
+  # Introduction to Flavour Perception. "note" is shown after the place.
+  - { venue: "", city: "Izmir", country: "Turkey", year: "2026", audience: "", note: "day-long masterclass, combined with Introduction to Flavour Perception" }
   - { venue: "", city: "Paris", country: "France", year: "2026", audience: "" }
 to_confirm: [takeaways, outline, delivered]
 ---

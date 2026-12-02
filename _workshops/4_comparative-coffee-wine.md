@@ -43,8 +43,8 @@ outline:
 cover_image: ""
 photos: []
 delivered:
-  - { venue: "Bucharest Coffee Festival", city: "Bucharest", country: "Romania", year: "", audience: "Industry professionals" }
-to_confirm: [takeaways, outline, delivered]
+  - { venue: "Bucharest Coffee Festival", city: "Bucharest", country: "Romania", year: "2025", audience: "Industry professionals" }
+to_confirm: [takeaways, outline]
 ---
 
 Specialty coffee and wine each developed formal, disciplined systems for the sensory evaluation of samples: SCA cupping on one side, and on the other the WSET Systematic Approach to Tasting and the Court of Master Sommeliers' deductive method. Both industries face a strikingly similar underlying problem: translating a complex mixture of volatile compounds into a structured, communicable judgment. That the two traditions arrived at noticeably different protocols, vocabularies, and scoring logics is not obviously a matter of one being more "correct" than the other. It raises a more interesting question: which parts of sensory evaluation reflect something universal about how the human perceptual system processes flavour, and which are closer to convention, the accumulated habits of a particular industry, codified into a protocol because someone had to choose a structure, not because that structure is the only one that works?

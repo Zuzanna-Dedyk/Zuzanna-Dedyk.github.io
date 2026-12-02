@@ -8,8 +8,8 @@ redirect_from: /science-communication/2_Perceptie_Ro/
 # External link to the published article (the "url" field below is
 # ignored by Jekyll, which uses that name for the page's own address).
 link: ""
-# Year of publication, shown on the Writing page. [FILL]
-year: ""
+# Year of publication, shown on the Writing page (CV: Issue 40, pp. 52-55).
+year: "2019"
 outlet: "Coffee Break Magazine"
 photo: "assets/images/Perception-article-print-screen.jpg"
 cover_image: "assets/images/Perception-article-print-screen.jpg"

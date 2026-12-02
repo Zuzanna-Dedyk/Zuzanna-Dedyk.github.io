@@ -47,8 +47,12 @@ photos:
   - { src: "assets/images/Izmir-2026-prep.jpg", alt: "Participants preparing cups at a tasting table in Izmir, 2026" }
   - { src: "assets/images/Izmir-2026-baner.jpg", alt: "Event banner in Izmir, 2026" }
   - { src: "assets/images/kids-summercamp-2024-pt.JPG", alt: "Children exploring flavour at a summer camp in Portugal, 2024" }
-delivered: []
-to_confirm: [outline, delivered]
+delivered:
+  # Same event as the Izmir entry in 3_coffee_workshop.md.
+  # teaching_list: false = shown on this workshop page, but not repeated
+  # in the dated list on the Teaching page (the coffee entry covers it).
+  - { venue: "", city: "Izmir", country: "Turkey", year: "2026", audience: "", note: "day-long masterclass, combined with Sensory Neuroscience for Coffee Professionals", teaching_list: false }
+to_confirm: [outline]
 ---
 
 Flavour feels immediate: a liquid touches the tongue, and within moments we register bitter, sweet or sour and decide whether we like it. But this apparent immediacy is misleading. What we call "flavour" is not detected so much as constructed: the brain fuses signals from the tongue with retronasal smell, temperature, texture, and even sound, and interprets the result through a lattice of memory, language, and expectation built over a lifetime of tasting. Two people holding the same cup are, in a meaningful sense, not tasting the same thing at all. One reason is biological. Genetic variation in taste receptors means that a compound such as 6-n-propylthiouracil (PROP), used in classic "supertaster" tests, can taste intensely bitter to one person and almost tasteless to another, a difference some researchers use to sort tasters into "supertaster," "taster," and "non-taster" groups. But biology is only the beginning of the story.
