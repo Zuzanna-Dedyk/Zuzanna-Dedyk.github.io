@@ -1,39 +1,57 @@
 ---
-layout: page
+layout: default
 ---
-<!--
-  _layouts/about.html
-  Used only by _site_pages/about.md. A large portrait sits beside
-  your narrative text, and — if you add one — a vertical timeline of
-  positions/education renders below it.
+{% comment %}
+  _layouts/about.html: the About page (/about/).
+  All text comes from _site_pages/about.md. Order on the page:
+    1. Portrait + your story (the Markdown text) + CV link
+    2. Affiliations
+    3. A row of photos from different contexts (judging, teaching, lab)
+    4. THE BAND: "Invite me to teach, speak or write" with your email
+       (id="invite": every "Invite me" button on the site lands here)
+{% endcomment %}
+<div class="page about">
 
-  You should never need to edit this file — edit about.md instead.
-  Front matter fields used here: portrait, image_alt, timeline.
-  The Markdown content below about.md's front matter is your full
-  narrative — this is the place for the longer story that doesn't fit
-  on the one-screen Home page. Write a blockquote (a line starting
-  with ">") anywhere in it for an editorial pull-quote.
--->
-<div class="about-intro">
-  <div class="about-intro__media">
-    {% if page.portrait and page.portrait != "" %}
-    <img src="{{ page.portrait | relative_url}}" alt="{{ page.image_alt | default: site.author.name }}">
-    {% else %}
-    <div class="_site_pages/about.md" aria-hidden="true">
-      {{ site.author.name | slice: 0, 1 }}
+  <header class="page-intro page-intro--compact">
+    <h1 class="page-intro__title">{{ page.title }}</h1>
+  </header>
+
+  <section class="about__intro">
+    <div class="about__media">
+      <img src="{{ page.portrait | relative_url }}" alt="{{ page.image_alt | default: site.author.name }}">
     </div>
-    {% endif %}
-  </div>
-
-  <div class="about-intro__text page__content">
-    {{ content }}
-
-    {% if page.resource_links %}
-    <div class="resource-links">
+    <div class="about__text prose">
+      {{ content }}
       {% for link in page.resource_links %}
-      <a class="btn btn--primary" href="{{ link.url | relative_url }}" target="_blank" rel="noopener noreferrer">{{
-        link.label }}</a>
+        <p><a href="{{ link.url | relative_url }}">{{ link.label }} (PDF)</a></p>
       {% endfor %}
     </div>
-    {% endif %}
-  </div>
+  </section>
+
+  {% if page.affiliations %}
+  <section class="section about__affiliations" aria-labelledby="aff-heading">
+    <h2 class="section__title" id="aff-heading">Affiliations</h2>
+    <ul class="plain-list">
+      {% for a in page.affiliations %}<li><a href="{{ a.url }}" rel="noopener">{{ a.name }}</a></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if page.context_photos %}
+  <section class="section" aria-label="Photos: judging, teaching and research">
+    <ul class="photo-row">
+      {% for ph in page.context_photos %}
+      <li>
+        <figure>
+          <img src="{{ ph.src | relative_url }}" alt="{{ ph.alt }}" loading="lazy">
+          <figcaption>{{ ph.caption }}</figcaption>
+        </figure>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% include invite.html full=true %}
+
+</div>

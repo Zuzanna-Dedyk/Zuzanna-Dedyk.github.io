@@ -1,5 +1,8 @@
 ---
 title: "Latent States Project"
+# Web address of this project page, and its old address (still works).
+permalink: /research/latent-states/
+redirect_from: /projects/2_Latent-States/
 image: "assets/images/latent-states-WL-2024.JPG"
 summary: "Investigating how the brain constructs perceptual reality by studying the interaction between sensory evidence, mental imagery, and internal states. Using flavour as a model system, this project explores how altered states of consciousness reshape multisensory perception and the boundaries between imagination and sensation."
 collaborators: "Razvan Sandru, Melanie Wiehe, PI Zachary Mainen"

@@ -1,50 +1,27 @@
 ---
 layout: default
 ---
-<!--
-  _layouts/publication.html
-  Individual publication page. Shows the full citation, abstract, and
-  publication metadata (DOI, BibTeX, etc).
--->
-<article class="page item-page publication-page">
-  <a class="back-link" href="{{ '/publications/' | relative_url }}">&larr; Back to Publications</a>
+{% comment %}
+  _layouts/publication.html: one publication page (files in
+  _publications/). Citation first, then the abstract, then any notes.
+{% endcomment %}
+<article class="page item">
+  <a class="back" href="{{ '/research/#publications' | relative_url }}">All publications</a>
 
-  <header class="page__header">
-    <h1 class="page__title">{{ page.title }}</h1>
-    <p class="page__subtitle">{% if page.journal %}{{ page.journal }}{% endif %}{% if page.year %} · {{ page.year }}{%
-      endif %}</p>
+  <header class="item__header">
+    <p class="tag">{{ page.journal }}{% if page.year %}, {{ page.year }}{% endif %}</p>
+    <h1 class="item__title item__title--small">{{ page.title }}</h1>
   </header>
 
-  <div class="item-page__body">
-    <div class="publication__meta">
-      <div class="publication__citation">
-        <strong>{{ page.authors }}</strong>{% if page.year %} ({{ page.year }}){% endif %}. <em>{{ page.title }}</em>.
-        {% if page.journal %}<span class="publication__journal"> {{ page.journal }}</span>.{% endif %}
-      </div>
-
-      {% if page.doi %}
-      <p><strong>DOI:</strong> <a href="{{ page.doi }}" target="_blank" rel="noopener noreferrer">View DOI</a></p>
-      {% endif %}
-    </div>
+  <div class="item__body">
+    <p class="item__lead">{{ page.authors }} ({{ page.year }}). {{ page.title }}. <em>{{ page.journal }}</em>.</p>
+    {% if page.doi %}<p><a href="{{ page.doi }}" rel="noopener">Read the article (DOI)</a></p>{% endif %}
 
     {% if page.abstract %}
-    <section class="publication__abstract">
-      <h2>Abstract</h2>
-      <p>{{ page.abstract }}</p>
-    </section>
+    <h2 class="workshop__h2">Abstract</h2>
+    <p>{{ page.abstract }}</p>
     {% endif %}
 
-    {% if content.size > 0 %}
-    <section class="publication__content page__content">
-      {{ content }}
-    </section>
-    {% endif %}
-
-    {% if page.citation %}
-    <section class="publication__bibtex">
-      <h2>Citation</h2>
-      <pre class="publication__bibtex-code">{{ page.citation }}</pre>
-    </section>
-    {% endif %}
+    {% if content != "" %}<div class="prose">{{ content }}</div>{% endif %}
   </div>
 </article>

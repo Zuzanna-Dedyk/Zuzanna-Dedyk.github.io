@@ -16,6 +16,33 @@ resource_links:
     url: "assets/files/zuzanna-dedyk-cv.pdf"
 #  - label: "Coffee Judging Résumé"
 #    url: "assets/files/zuzanna-dedyk-coffee-resume.pdf"
+
+# --------------------------------------------------------------
+# AFFILIATIONS (moved here from the Contact page)
+# --------------------------------------------------------------
+affiliations:
+  - name: "Champalimaud Foundation — Systems Neuroscience Lab"
+    url: "https://mainenlab.org"
+  - name: "Institut Lyfe — Research and Innovation Centre"
+    url: "https://research-innovation.institutlyfe.com/who-are-us/team/zuzanna-dedyk"
+  - name: "Université PSL — École Pratique des Hautes Études, CHArt Laboratoire (Cognitions Humaine et Artificielle)"
+    url: "https://www.laboratoire-chart.fr"
+
+# --------------------------------------------------------------
+# PHOTOS FROM DIFFERENT CONTEXTS: a row of pictures (judging,
+# teaching, research). "caption" is shown under each photo.
+# --------------------------------------------------------------
+context_photos:
+  - { src: "assets/images/athens-2025-judging.jpg", caption: "Judging, Athens, 2025", alt: "Zuzanna Dedyk tasting coffee from a spoon at a judging table in Athens" }
+  - { src: "assets/images/Izmir-2025-judge-cezve.jpg", caption: "Judging, Izmir, 2025", alt: "Zuzanna Dedyk evaluating a cup with a scoresheet at a competition in Izmir" }
+  - { src: "assets/images/GDR-O3-lyon-far.jpg", caption: "Teaching, GDR O3 meeting, Lyon, 2025", alt: "Zuzanna Dedyk presenting to a room of researchers in Lyon" }
+  - { src: "assets/images/lyfe-seminar-2024-smile.jpg", caption: "Seminar, Institut Lyfe, Lyon, 2024", alt: "Zuzanna Dedyk preparing a seminar in the Institut Lyfe sensory kitchen" }
+
+# --------------------------------------------------------------
+# INVITE SECTION at the bottom of this page (moved from Contact).
+# Every "Invite me" button on the site jumps here (/about/#invite).
+# --------------------------------------------------------------
+invite_text: "I'm always happy to hear from researchers, educators, and coffee or wine professionals - whether it's a talk, a workshop, or a piece of writing. If something here sparked an idea, send me an email."
 ---
 
 <!--

@@ -1,22 +1,17 @@
 ---
 layout: default
 ---
-<!--
-  _layouts/page.html
-  Used automatically by every file in _pages/ (Research, CV, Contact,
-  etc — set in _config.yml under "defaults", so you never type this
-  by hand). It adds a consistent title header above the page content,
-  built from the "title" you set in the page's front matter.
--->
+{% comment %}
+  _layouts/page.html: a simple text page (title + optional subtitle +
+  the Markdown content). Used by any page that doesn't need its own
+  layout. Other layouts (research, about...) build on "default" instead.
+{% endcomment %}
 <article class="page">
-  <header class="page__header">
-    <h1 class="page__title">{{ page.title }}</h1>
-    {% if page.subtitle %}
-    <p class="page__subtitle">{{ page.subtitle }}</p>
-    {% endif %}
+  <header class="page-intro">
+    <h1 class="page-intro__title">{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="page-intro__lead">{{ page.subtitle }}</p>{% endif %}
   </header>
-
-  <div class="page__content">
+  <div class="prose">
     {{ content }}
   </div>
 </article>

@@ -1,41 +1,54 @@
 ---
 layout: default
 ---
-<!--
-  _layouts/project.html
-  Renders one individual project page. Applied automatically to every
-  file in _projects/ (set in _config.yml), so you never type
-  "layout: project" by hand in a project file.
--->
-<article class="page item-page">
-  <a class="back-link" href="{{ '/research/' | relative_url }}">&larr; Back to Research</a>
+{% comment %}
+  _layouts/project.html: one research project page (every file in
+  _projects/ uses it automatically).
+  LAYERS: title and years -> one image -> the summary -> who and where
+  (collaborators, institutions, partners) -> "Read more" (the full text,
+  collapsed) -> links (labs, papers, websites).
+  Note: Latent States spells its field "institutuion"; both spellings are
+  read so no text file needs changing.
+{% endcomment %}
+{% assign dev = false %}{% if jekyll.environment == "development" %}{% assign dev = true %}{% endif %}
+{% assign places = page.institutions | default: page.institutuion %}
 
-  <header class="page__header">
-    <h1 class="page__title">{{ page.title }}</h1>
-    {% if page.timeline %}<p class="page__subtitle">{{ page.timeline }}</p>{% endif %}
+<article class="page item">
+  <a class="back" href="{{ '/research/' | relative_url }}">All research</a>
+
+  <header class="item__header">
+    {% if page.timeline %}<p class="tag">{{ page.timeline }}</p>{% endif %}
+    <h1 class="item__title">{{ page.title }}</h1>
   </header>
 
-  <div class="item-page__split item-page__split--stacked">
-    {% include item-media.html %}
+  <div class="item__media">
+    {% if page.image and page.image != "" %}
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+    {% else %}
+      <div class="tile__placeholder item__placeholder" aria-hidden="true">{% if dev %}<span class="dev-note">Research figure or photo to choose</span>{% endif %}</div>
+    {% endif %}
+  </div>
 
-    <div class="item-page__body">
-      <div class="item-page__meta">
-        {% if page.collaborators %}<p><strong>Collaborators:</strong> {{ page.collaborators }}</p>{% endif %}
-        {% if page.funding %}<p><strong>Funding:</strong> {{ page.funding }}</p>{% endif %}
-      </div>
+  <div class="item__body">
+    {% if page.summary %}<p class="item__lead">{{ page.summary }}</p>{% endif %}
 
-      <div class="page__content">
-        {{ content }}
-      </div>
+    {% if page.collaborators or places or page.partners %}
+    <dl class="facts item__facts">
+      {% if page.collaborators %}<dt>Collaborators</dt><dd>{{ page.collaborators }}</dd>{% endif %}
+      {% if places %}<dt>Institutions</dt><dd>{{ places | strip }}</dd>{% endif %}
+      {% if page.partners %}<dt>Partners</dt><dd>{{ page.partners }}</dd>{% endif %}
+    </dl>
+    {% endif %}
 
-      {% if page.links %}
-      <div class="item-page__links">
-        {% for link in page.links %}
-        <a class="btn btn--secondary" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label
-          }}</a>
-        {% endfor %}
-      </div>
-      {% endif %}
-    </div>
+    <details class="more">
+      <summary class="more__summary">Read more about the project</summary>
+      <div class="prose">{{ content }}</div>
+    </details>
+
+    {% if page.links %}
+    <ul class="item__links">
+      {% for link in page.links %}<li><a href="{{ link.url }}" rel="noopener">{{ link.label }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
   </div>
 </article>

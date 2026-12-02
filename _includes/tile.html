@@ -1,19 +1,23 @@
 {% comment %}
   _includes/tile.html
-  THE TILE: one square picture + a small tag line + a title, linking to
-  that item's own page. Built once and reused for Teaching (workshops),
-  and later Research (projects) and Writing (articles).
+  THE TILE: one square picture + a small tag line + a title (+ an optional
+  one-line caption), linking to that item's own page. Built once and
+  reused on Home (facets), Teaching (workshops), Research (projects) and
+  Writing (articles).
 
   How to use it (the values after "include" are its "parameters"):
     {% include tile.html item=workshop %}
     {% include tile.html item=project tag=project.timeline %}
+    {% include tile.html item=facet large=true %}
 
-  item  = the collection item (workshop, project, article)
+  item  = the item: needs .title and .url; optional .caption,
+          .cover_image / .photos / .image (picture), .categories
   tag   = optional text above the title; if left out, the item's
           categories are used, e.g. "Science + Coffee"
+  large = optional: a bigger title (used for the Home facets)
 
   Picture: item.cover_image, else the first of item.photos, else
-  item.image. If none exists, a plain stone square is shown (no fake art).
+  item.image. If none exists, a plain light square is shown (no fake art).
 
   data-categories="coffee wine" is read by assets/js/site.js so the
   filter buttons can show/hide the tile. Tiles do not move or animate.
@@ -28,7 +32,7 @@
   {% capture tag %}{% for c in item.categories %}{{ c | capitalize }}{% unless forloop.last %} + {% endunless %}{% endfor %}{% endcapture %}
 {% endif %}
 
-<li class="tile" data-categories="{{ item.categories | join: ' ' }}">
+<li class="tile{% if include.large %} tile--large{% endif %}" data-categories="{{ item.categories | join: ' ' }}">
   <a class="tile__link" href="{{ item.url | relative_url }}">
     <div class="tile__media">
       {% if pic and pic != "" %}
@@ -37,11 +41,13 @@
         <img src="{{ pic | relative_url }}" alt="" loading="lazy">
       {% else %}
         <div class="tile__placeholder" aria-hidden="true">
-          {% if jekyll.environment == "development" %}<span class="dev-note">Photo to choose</span>{% endif %}
+          {% if jekyll.environment == "development" %}<span class="dev-note">Photo or figure to choose</span>{% endif %}
         </div>
       {% endif %}
     </div>
     {% if tag != "" %}<p class="tile__tag">{{ tag | strip }}</p>{% endif %}
     <h3 class="tile__title">{{ item.title }}</h3>
+    {% if item.caption %}<p class="tile__caption">{{ item.caption }}
+      {% if item.to_confirm and jekyll.environment == "development" %}<span class="dev-note">to confirm</span>{% endif %}</p>{% endif %}
   </a>
 </li>

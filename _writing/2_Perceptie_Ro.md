@@ -1,5 +1,13 @@
 ---
 title: "Science & Coffee: Perception"
+# Web address of this page, and its old address (still works).
+permalink: /writing/science-and-coffee-perception/
+redirect_from: /science-communication/2_Perceptie_Ro/
+# External link to the published article (the "url" field below is
+# ignored by Jekyll, which uses that name for the page's own address).
+link: ""
+# Year of publication, shown on the Writing page. [FILL]
+year: ""
 outlet: "Coffee Break Magazine"
 photo: "assets/images/Perception-article-print-screen.jpg"
 cover_image: "assets/images/Perception-article-print-screen.jpg"

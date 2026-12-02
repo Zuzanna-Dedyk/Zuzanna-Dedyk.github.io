@@ -1,6 +1,11 @@
 ---
 title: "Cognitive Maps of Flavour"
-image: "assets/images/red-rothko-background.png"
+# Web address of this project page, and its old address (still works).
+permalink: /research/cognitive-maps-of-flavour/
+redirect_from: /projects/1_wine-cog-maps/
+# Rothko-style placeholder removed (possible copyright); file kept in assets/images:
+# image: "assets/images/red-rothko-background.png"
+image: ""
 summary: "Cognitive Maps of Flavour explores how expertise shapes the internal representations that guide perception and decision-making. Using wine tasting as a naturalistic model system, this project combines sensory science, cognitive neuroscience, and computational modelling to investigate how experts and novices organise complex flavour experiences into structured cognitive maps."
 collaborators: "Jeremie Lafraire, Zachary Mainen, Anne-Lise Saive"
 timeline: "2024 – present"

@@ -29,9 +29,9 @@ author:
   
   google_scholar: "https://scholar.google.com/citations?hl=en&user=Qk6ankgAAAAJ&view_op=list_works&gmla=AO4B3jtPxPOFZjlK_3TB0MMISuCeR_k319KWJzI9Zg2wWFZ9h2vh-7mZOtLpKrlNF6S-l4vbB27N-gpPWRVCFoH1"
   orcid: "https://orcid.org/0000-0003-4319-1807"
-  # Where every "Invite me" button points. Change it here once the
-  # invite section moves to the bottom of the About page.
-  invite_url: "/contact/"
+  # Where every "Invite me" button points: the invite section at the
+  # bottom of the About page.
+  invite_url: "/about/#invite"
   cv: "/assets/files/zuzanna-dedyk-cv.pdf"
   linkedin: "https://www.linkedin.com/in/zuzanna-dedyk-3649b218a"
   instagram: "zuzanna.dedyk"
@@ -55,7 +55,8 @@ collections:
     permalink: /:path/
   projects:
     output: true
-    permalink: /projects/:path/
+    # Each project file sets its own address (permalink) under /research/.
+    permalink: /research/:path/
   publications:
     output: true
     permalink: /publications/:path/
@@ -69,7 +70,8 @@ collections:
     permalink: /teaching/:path/
   writing:
     output: true
-    permalink: /science-communication/:path/
+    # Each article file sets its own address (permalink) under /writing/.
+    permalink: /writing/:path/
 
 # --- Defaults ---
 # Automatically applies a layout to every file in a collection so you
@@ -100,9 +102,6 @@ defaults:
       type: "workshops"
     values:
       layout: "workshop"
-      # "new_design: true" tells head.html, header and footer to use the
-      # new stone-and-wine design (tokens.css + site.css) on this page.
-      new_design: true
   - scope:
       path: ""
       type: "writing"
@@ -112,6 +111,9 @@ defaults:
       path: ""
     values:
       layout: "default"
+      # Every page uses the new design (tokens.css + site.css). The old
+      # stylesheet is only loaded if a page sets new_design: false.
+      new_design: true
 
 # --- Plugins ---
 # These are all on GitHub Pages' approved safe list, so they work with

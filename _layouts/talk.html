@@ -1,41 +1,47 @@
 ---
 layout: default
 ---
-<!--
-  _layouts/talk.html
-  Renders one individual talk page. Applied automatically to every
-  file in _talks/ (set in _config.yml).
--->
-<article class="page item-page">
-  <a class="back-link" href="{{ '/teaching/' | relative_url }}">&larr; Back to Teaching</a>
+{% comment %}
+  _layouts/talk.html: one past talk or session (files in _talks/).
+  Type, title, host/place/date, one picture, the short abstract, then
+  your full write-up, then slides/recording if any.
+{% endcomment %}
+{% comment %} Use the first picture field that points to a file that really
+   exists (site.static_files = every file Jekyll copies to the site), so a
+   wrong file name never shows up as a broken image. {% endcomment %}
+{% assign pic = "" %}
+{% assign candidates = "" | split: "" | push: page.feature_image | push: page.photo | push: page.cover_image %}
+{% for c in candidates %}
+  {% if c and c != "" and pic == "" %}
+    {% assign path = "/" | append: c %}
+    {% assign found = site.static_files | where: "path", path | first %}
+    {% if found %}{% assign pic = c %}{% endif %}
+  {% endif %}
+{% endfor %}
 
-  <header class="page__header">
-    <h1 class="page__title">{{ page.title }}</h1>
-    <p class="page__subtitle">
-      {% if page.conference %}{{ page.conference }}{% endif %}
-      {% if page.location %} — {{ page.location }}{% endif %}
-      {% if page.date %} · {{ page.date | date: "%B %Y" }}{% endif %}
+<article class="page item">
+  <a class="back" href="{{ '/teaching/' | relative_url }}">All workshops and talks</a>
+
+  <header class="item__header">
+    <p class="tag">{{ page.event_type | default: page.conference }}</p>
+    <h1 class="item__title">{{ page.title }}</h1>
+    <p class="item__meta">
+      {% if page.host %}{{ page.host }}, {% endif %}{{ page.city | default: page.location }}{% if page.country %}, {{ page.country }}{% endif %}{% if page.date %}. {{ page.date | date: "%B %Y" }}{% endif %}
     </p>
   </header>
 
-  <div class="item-page__split">
-    {% include item-media.html %}
+  {% if pic and pic != "" %}
+  <div class="item__media"><img src="{{ pic | relative_url }}" alt="{{ page.image_alt | default: '' }}"></div>
+  {% endif %}
 
-    <div class="item-page__body">
-      {% if page.abstract %}
-      <div class="page__content">
-        <p>{{ page.abstract }}</p>
-      </div>
-      {% endif %}
-
-      <div class="page__content">
-        {{ content }}
-      </div>
-
-      <div class="item-page__links">
-        {% if page.slides %}<a class="btn btn--secondary" href="{{ page.slides | relative_url }}" target="_blank" rel="noopener noreferrer">Slides</a>{% endif %}
-        {% if page.recording %}<a class="btn btn--secondary" href="{{ page.recording }}" target="_blank" rel="noopener noreferrer">Recording</a>{% endif %}
-      </div>
-    </div>
+  <div class="item__body">
+    {% if page.abstract %}<p class="item__lead">{{ page.abstract }}</p>{% endif %}
+    <div class="prose">{{ content }}</div>
+    {% if page.slides or page.recording %}
+    <ul class="item__links">
+      {% if page.slides %}<li><a href="{{ page.slides | relative_url }}">Slides</a></li>{% endif %}
+      {% if page.recording %}<li><a href="{{ page.recording }}" rel="noopener">Recording</a></li>{% endif %}
+    </ul>
+    {% endif %}
   </div>
 </article>

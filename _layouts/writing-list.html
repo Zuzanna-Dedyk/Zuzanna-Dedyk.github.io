@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% comment %}
+  _layouts/writing-list.html: the Writing page (/writing/).
+  One square tile per article in _writing/ (outlet above the title),
+  using the same tile as Teaching and Research. Clicking opens the
+  article's page, which links to the published piece.
+{% endcomment %}
+<div class="page">
+  <header class="page-intro">
+    <h1 class="page-intro__title">{{ page.title }}</h1>
+  </header>
+
+  <section class="band" aria-label="Articles and essays">
+    <ul class="tile-grid">
+      {% for w in site.writing %}
+        {% capture tag %}{{ w.outlet }}{% if w.year != "" %}, {{ w.year }}{% endif %}{% endcapture %}
+        {% include tile.html item=w tag=tag %}
+      {% endfor %}
+    </ul>
+  </section>
+</div>

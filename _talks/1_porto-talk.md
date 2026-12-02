@@ -11,7 +11,9 @@ workshop: "/teaching/sensory-neuroscience-for-wine-professionals/"
 conference: "Sogrape Wines – Invited Industry Seminar"
 location: "Porto, Portugal"
 date: 2025-05-10
-photo: "assets/images/red-oxblood-Rothko-background.png"
+# Rothko-style placeholder removed (possible copyright); file kept in assets/images:
+# photo: "assets/images/red-oxblood-Rothko-background.png"
+photo: ""
 cover_image: ""
 feature_image: ""
 image_alt: "Presenting an invited seminar on the neuroscience of wine perception for wine professionals at Sogrape Wines."

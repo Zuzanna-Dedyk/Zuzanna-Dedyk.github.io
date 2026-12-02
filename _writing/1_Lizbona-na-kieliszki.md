@@ -1,5 +1,13 @@
 ---
 title: "Lizbona na kieliszki"
+# Web address of this page, and its old address (still works).
+permalink: /writing/lizbona-na-kieliszki/
+redirect_from: /science-communication/1_Lizbona-na-kieliszki/
+# External link to the published article (the "url" field below is
+# ignored by Jekyll, which uses that name for the page's own address).
+link: "https://www.trybuszon.pl/lizbona-na-kieliszki/"
+# Year of publication, shown on the Writing page. [FILL]
+year: ""
 outlet: "Trybuszon"
 photo: "assets/images/Lizbona-na-kieliszki-Maja.JPEG"
 cover_image: "assets/images/Lizbona-na-kieliszki.png"

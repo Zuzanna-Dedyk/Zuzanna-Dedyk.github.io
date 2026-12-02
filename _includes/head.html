@@ -3,12 +3,10 @@
   Everything inside <head> on every page: character encoding, responsive
   viewport, SEO tags, fonts and stylesheets.
 
-  TRANSITION NOTE (redesign, Dec 2026)
-  Pages are being moved to the new "stone and wine" design one at a time.
-  A page that has  new_design: true  in its front matter (or gets it from
-  _config.yml defaults) loads the NEW fonts and CSS. Every other page
-  still loads the old main.css, so nothing breaks while we work.
-  When all pages are moved, the old branch of this "if" gets deleted.
+  DESIGN SWITCH (redesign, Dec 2026)
+  Every page now gets  new_design: true  from _config.yml defaults, so it
+  loads the new fonts, tokens.css and site.css. The old stylesheet below
+  ("else") is no longer used and can be deleted in a later clean-up.
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

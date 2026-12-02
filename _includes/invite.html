@@ -1,0 +1,20 @@
+{% comment %}
+  _includes/invite.html: the "invite me" section.
+    {% include invite.html %}            short version (Home): heading + button
+    {% include invite.html full=true %}  full version (bottom of About):
+                                         heading, your text, your email
+  The full version has id="invite", so every "Invite me" button on the
+  site (site.author.invite_url = /about/#invite) jumps straight to it.
+  The text comes from _site_pages/about.md ("invite_text").
+{% endcomment %}
+{% assign about = site.site_pages | where: "title", "About" | first %}
+<section class="invite-block{% if include.full %} band{% endif %}" {% if include.full %}id="invite"{% endif %} aria-labelledby="invite-heading{% if include.full %}-full{% endif %}">
+  <h2 class="invite-block__title" id="invite-heading{% if include.full %}-full{% endif %}">Invite me to teach, speak or write</h2>
+  {% if include.full %}
+    <p class="invite-block__text">{{ about.invite_text }}
+      {% if jekyll.environment == "development" %}<span class="dev-note">keep, or use the draft in CONTENT.md 9?</span>{% endif %}</p>
+    <a class="invite-block__email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  {% else %}
+    <a class="button" href="{{ site.author.invite_url | relative_url }}">Invite me</a>
+  {% endif %}
+</section>

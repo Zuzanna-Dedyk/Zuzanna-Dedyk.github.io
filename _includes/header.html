@@ -23,6 +23,14 @@
 
     <nav class="header__nav" id="site-nav" aria-label="Main navigation">
       <ul>
+        {% comment %} Which section is this page in? Collection items belong to
+           the section that lists them; other pages are matched by address. {% endcomment %}
+        {% case page.collection %}
+          {% when "workshops", "talks" %}{% assign here = "/teaching/" %}
+          {% when "projects", "publications" %}{% assign here = "/research/" %}
+          {% when "writing" %}{% assign here = "/writing/" %}
+          {% else %}{% assign here = page.url %}
+        {% endcase %}
         {% assign sections = "Research:/research/,Teaching:/teaching/,Writing:/writing/,About:/about/" | split: "," %}
         {% for s in sections %}
           {% assign parts = s | split: ":" %}
@@ -30,7 +38,7 @@
           {% assign url = parts[1] %}
           <li>
             <a href="{{ url | relative_url }}"
-               {% if page.url contains url %}aria-current="page"{% endif %}>{{ label }}</a>
+               {% if here contains url %}aria-current="page"{% endif %}>{{ label }}</a>
           </li>
         {% endfor %}
       </ul>

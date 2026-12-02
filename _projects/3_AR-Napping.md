@@ -1,6 +1,11 @@
 ---
 title: "AR Napping Table"
-image: "assets/images/purplebrown-rhotho-background-.png"
+# Web address of this project page, and its old address (still works).
+permalink: /research/ar-napping-table/
+redirect_from: /projects/3_AR-Napping/
+# Rothko-style placeholder removed (possible copyright); file kept in assets/images:
+# image: "assets/images/purplebrown-rhotho-background-.png"
+image: ""
 summary: "AR Napping Table - validation of a new generation of sensory evaluation tools by combining augmented reality, computer vision, and projective mapping. By tracking the temporal dynamics of product exploration and decision-making, this project extends traditional sensory methods beyond static perceptual maps towards dynamic models of how sensory representations are constructed."
 collaborators: "Jessica Ouedraogo, Mathieu Zenman, PI Guillaume Lavoué, PI Anne-Lise Saive"
 timeline: "2026 – present"

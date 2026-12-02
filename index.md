@@ -36,7 +36,37 @@ research_interests:
   - title: "Cognitive Maps"
   - title: "Sensory Expertise"
   - title: "Wine & Coffee Science"
-  
+
+# --------------------------------------------------------------
+# FACETS: the four large square tiles under the introduction.
+# Each needs a title, the page it opens (url), a picture and a
+# one-line caption (captions approved Dec 2026). Adding
+# "to_confirm: true" to a facet shows a reminder in local previews.
+# --------------------------------------------------------------
+facets:
+  - title: "Research"
+    url: "/research/"
+    image: "assets/images/Donders-workgroup-portrait.jpg"
+    caption: "How the brain turns flavour into structured maps."
+  - title: "Teaching"
+    url: "/teaching/"
+    image: "assets/images/GDR-O3-lyon-far.jpg"
+    caption: "Workshops and talks on flavour, with a glass or cup in hand."
+  - title: "Writing"
+    url: "/writing/"
+    image: "assets/images/Lizbona-na-kieliszki.png"
+    caption: "Essays on coffee, wine and the science of the senses."
+  - title: "About"
+    url: "/about/"
+    image: "assets/images/7.jpg"
+    caption: "The lab, the judging table and the classroom."
+
+# --------------------------------------------------------------
+# FEATURED PROJECT: the title of one file in _projects/ to show
+# as "Current project" on the home page (chosen Dec 2026).
+# --------------------------------------------------------------
+featured_project: "Cognitive Maps of Flavour"
+
 ---
 
 <!--

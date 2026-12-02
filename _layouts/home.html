@@ -1,52 +1,71 @@
 ---
 layout: default
 ---
-<!--
-  _layouts/home.html
-  A single-screen split layout: your photo fills the left half, and
-  your name / role / short bio / research interests sit on the right.
-  Designed to fit in roughly one viewport — no long scroll.
+{% comment %}
+  _layouts/home.html: the home page (a short scroll).
+  All text comes from index.md (your bio is the Markdown below its front
+  matter). Order on the page:
+    1. Portrait + name, role line, bio, research interests (plain text,
+       not links), "View research"
+    2. THE BAND: four large square tiles, one per facet (from "facets")
+    3. Current project (the project named in "featured_project")
+    4. Invite section
+  The portrait and text sit side by side on wide screens and stack on
+  narrow ones; the portrait keeps its proportions at every size.
+{% endcomment %}
+{% assign dev = false %}{% if jekyll.environment == "development" %}{% assign dev = true %}{% endif %}
 
-  You should never need to edit this file — edit index.md instead.
-  Front matter fields used here: portrait, hero_subtitle (your role/
-  title line), research_interests. The Markdown content below
-  index.md's front matter is your bio — keep it SHORT (2-3 sentences)
-  so it fits the one-screen design; the full story belongs on the
-  Research page instead.
--->
-<section class="home-hero">
-  <div class="home-hero__media">
-    {% if page.portrait and page.portrait != "" %}
-    <img src="{{ page.portrait | relative_url }}" alt="Portrait of {{ site.author.name }}">
-    {% else %}
-    <div class="home-hero__media-placeholder" aria-hidden="true">
-      {{ site.author.name | slice: 0, 1 }}
+<div class="page home">
+
+  <!-- 1. WHO I AM ----------------------------------------------------- -->
+  <section class="home-hero">
+    <div class="home-hero__media">
+      <img src="{{ page.portrait | relative_url }}" alt="Zuzanna Dedyk holding a glass of red wine, wearing a lapis lazuli pendant and ring">
     </div>
-    {% endif %}
-  </div>
-
-  <div class="home-hero__content">
-    <h1 class="home-hero__name">{{ site.author.name }}</h1>
-
-    {% if page.hero_subtitle %}
-    <p class="home-hero__role">{{ page.hero_subtitle }}</p>
-    {% endif %}
-
-    <div class="home-hero__bio">
-      {{ content }}
+    <div class="home-hero__text">
+      <h1 class="home-hero__name">{{ site.author.name }}</h1>
+      {% if page.hero_subtitle %}<p class="home-hero__role">{{ page.hero_subtitle }}</p>{% endif %}
+      <div class="home-hero__bio">{{ content }}</div>
+      {% if page.research_interests %}
+      <div class="home-hero__interests">
+        <h2 class="home-hero__label">Research interests</h2>
+        {% comment %} Plain text on purpose: these are not links. {% endcomment %}
+        <p>{% for i in page.research_interests %}{{ i.title }}{% unless forloop.last %}, {% endunless %}{% endfor %}</p>
+      </div>
+      {% endif %}
+      <a href="{{ '/research/' | relative_url }}">View research →</a>
     </div>
+  </section>
 
-    {% if page.research_interests %}
-    <div class="home-hero__interests">
-      <span class="home-hero__interests-label">Research interests</span>
-      <ul class="home-hero__interests-list">
-        {% for interest in page.research_interests %}
-        <li>{{ interest.title }}</li>
-        {% endfor %}
-      </ul>
+  <!-- 2. FACETS (the band) --------------------------------------------- -->
+  <section class="band" aria-label="Research, teaching, writing and about">
+    <ul class="tile-grid">
+      {% for f in page.facets %}{% include tile.html item=f tag="" large=true %}{% endfor %}
+    </ul>
+  </section>
+
+  <!-- 3. CURRENT PROJECT ---------------------------------------------- -->
+  {% assign fp = site.projects | where: "title", page.featured_project | first %}
+  {% if fp %}
+  <section class="feature" aria-labelledby="feature-heading">
+    <div class="feature__media">
+      {% if fp.image and fp.image != "" %}
+        <img src="{{ fp.image | relative_url }}" alt="" loading="lazy">
+      {% else %}
+        <div class="tile__placeholder" aria-hidden="true">{% if dev %}<span class="dev-note">Research figure to choose</span>{% endif %}</div>
+      {% endif %}
     </div>
-    {% endif %}
+    <div class="feature__text">
+      <p class="tag">Current project{% if dev and page.featured_to_confirm %} <span class="dev-note">which project? to confirm</span>{% endif %}</p>
+      <h2 id="feature-heading" class="feature__title">{{ fp.title }}</h2>
+      {% if fp.timeline %}<p class="feature__years">{{ fp.timeline }}</p>{% endif %}
+      <p>{{ fp.summary }}</p>
+      <a href="{{ fp.url | relative_url }}">About the project</a>
+    </div>
+  </section>
+  {% endif %}
 
-    <a class="home-hero__cta underline-draw" href="{{ '/research/' | relative_url }}">View research &rarr;</a>
-  </div>
-</section>
+  <!-- 4. INVITE --------------------------------------------------------- -->
+  {% include invite.html %}
+
+</div>

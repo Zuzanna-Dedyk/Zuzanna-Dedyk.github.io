@@ -1,61 +1,48 @@
 ---
-layout: page
+layout: default
 ---
-<!--
-  _layouts/research.html
-  Used only by _site_pages/research.md.
-  Renders your overview text first (whatever you write in research.md),
-  then lists every item in _projects/ as a 3-across grid of square
-  tiles — the project's photo as a full-tile background, with the
-  title overlaid at the bottom. Clicking a tile opens that project's
-  full page (built from _layouts/project.html).
+{% comment %}
+  _layouts/research.html: the Research page (/research/).
+    1. Title and intro (from _site_pages/research.md)
+    2. THE BAND: one square tile per project (title + years), from
+       _projects/. Clicking opens the project page.
+    3. Publications: a plain citation list from _publications/, newest
+       first. The title opens the publication's own page (abstract);
+       "DOI" opens the journal.
+{% endcomment %}
+<div class="page">
 
-  To add a new project, you never touch this file — just add a new
-  file to _projects/ (see _projects/sample-project.md for the exact
-  fields available: title, image, summary, timeline, etc). If a
-  project has no "image" set yet, its tile automatically becomes a
-  solid colour field instead of an empty box, cycling through the
-  site's wine / plum / charcoal palette — so the grid still looks
-  intentional before you've uploaded real photography.
--->
-<div class="page__content">
-  {{ content }}
-</div>
+  <header class="page-intro">
+    <h1 class="page-intro__title">{{ page.title }}</h1>
+    <div class="page-intro__text">
+      <p class="page-intro__lead">{{ page.intro_lead }}</p>
+      <p>{{ page.intro_body }}</p>
+    </div>
+  </header>
 
-{% if site.projects.size > 0 %}
-<div class="section-heading">
-  <h2>Projects</h2>
-</div>
-<div class="research-gallery">
-  {% assign planes = "wine,plum,charcoal" | split: "," %}
-  {% for project in site.projects %}
-  {% assign plane_index = forloop.index0 | modulo: 3 %}
-  {% assign plane = planes[plane_index] %}
-  {% assign room_number = forloop.index | prepend: "00" | slice: -2, 2 %}
+  <section class="section band" aria-labelledby="projects-heading">
+    <h2 class="section__title" id="projects-heading">Projects</h2>
+    <ul class="tile-grid">
+      {% for p in site.projects %}{% include tile.html item=p tag=p.timeline %}{% endfor %}
+    </ul>
+  </section>
 
-  {% assign cover = project.cover_image | default: project.image %}
-  {% if cover and cover != "" %}
-  <a class="gallery-room gallery-room--photo" href="{{ project.url | relative_url }}">
-    <div class="gallery-room__media">
-      <img src="{{ cover | relative_url }}" alt="">
-    </div>
-    <div class="gallery-room__text gallery-room__text--overlay gallery-room__text--scrim">
-      <span class="gallery-room__index">Room {{ room_number }}</span>
-      <h3>{{ project.title }}</h3>
-      {% if project.timeline %}<span class="tag tag--on-plane">{{ project.timeline }}</span>{% endif %}
-      <span class="gallery-room__cta">View project &rarr;</span>
-    </div>
-  </a>
-  {% else %}
-  <a class="gallery-room gallery-room--plane gallery-room--{{ plane }}" href="{{ project.url | relative_url }}">
-    <div class="gallery-room__text gallery-room__text--overlay">
-      <span class="gallery-room__index">Room {{ room_number }}</span>
-      <h3>{{ project.title }}</h3>
-      {% if project.timeline %}<span class="tag tag--on-plane">{{ project.timeline }}</span>{% endif %}
-      <span class="gallery-room__cta">View project &rarr;</span>
-    </div>
-  </a>
-  {% endif %}
-  {% endfor %}
+  <section class="section" id="publications" aria-labelledby="publications-heading">
+    <h2 class="section__title" id="publications-heading">Publications</h2>
+    {% if page.publications_intro %}<p class="section__intro">{{ page.publications_intro }}</p>{% endif %}
+    {% assign pubs = site.publications | sort: "year" | reverse %}
+    <ol class="pub-list">
+      {% for pub in pubs %}
+      <li class="pub">
+        <span class="pub__year">{{ pub.year }}</span>
+        <span class="pub__body">
+          <a class="pub__title" href="{{ pub.url | relative_url }}">{{ pub.title }}</a>
+          <span class="pub__meta">{{ pub.authors }}. <em>{{ pub.journal }}</em>.</span>
+          {% if pub.doi %}<a class="pub__doi" href="{{ pub.doi }}" rel="noopener">DOI</a>{% endif %}
+        </span>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
 </div>
-{% endif %}
