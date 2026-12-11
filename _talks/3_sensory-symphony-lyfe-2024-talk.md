@@ -12,10 +12,10 @@ categories: [science]
 conference: "Invited Research Seminar"
 location: "Institut Lyfe Research & Innovation Center, Lyon, France"
 date: 2024-04-18
-photo: "assets/images/lyfe-seminar-2024-smile.jpg"
+photo: "assets/images/photos/lyfe-2024-seminar.jpg"
 cover_image: ""
-feature_image: "assets/images/sensory_symphony_lyon_poster.png"
-image_alt: ""
+feature_image: "assets/images/photos/lyfe-2024-poster.jpg"
+image_alt: "Poster for the Sensory Symphony seminar at Institut Lyfe"
 abstract: "An invited interdisciplinary seminar examining the cognitive and linguistic mechanisms underlying flavour perception and sensory expertise."
 ---
 

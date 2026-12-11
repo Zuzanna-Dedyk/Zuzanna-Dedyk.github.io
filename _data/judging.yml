@@ -1,0 +1,52 @@
+# ==============================================================
+# _data/judging.yml: the "Coffee judging" section on the ABOUT page,
+# under the photos (moved from Teaching, 11 Dec 2026). The list by year
+# is closed by default. Source: CONTENT.md section 3.
+#
+# live: false  -> the list shows ONLY in your local preview (with a
+#                 yellow note). Change to "live: true" once you have
+#                 confirmed the official competition names (O6).
+#
+# Each item: month ("" if not known yet), title (competition), place,
+# role, and optional "check" (yellow reminder, local preview only).
+# CIGS = Coffee in Good Spirits.
+# ==============================================================
+live: false
+
+# One line under the heading (Claude's draft, 11 Dec 2026: edit freely).
+intro: "I judge speciality coffee competitions across Europe and beyond, as a sensory judge and head judge."
+
+years:
+  # 2027: not published until each month has passed (Jan 2027, Italy: details to come)
+
+  - year: 2026
+    items:
+      - { month: "September", title: "Cup Tasters competition", place: "Paris, France", role: "judge" }
+      - { month: "April", title: "Bucharest Coffee Festival, Brewers and Barista competitions", place: "Bucharest, Romania", role: "head judge" }
+      - { month: "March", title: "Brewers competition", place: "Turkey", role: "head judge" }
+      - { month: "January", title: "Brewers and Barista competitions", place: "Amsterdam, the Netherlands", role: "head judge" }
+
+  - year: 2025
+    items:
+      - { month: "December", title: "Moroccan Coffee Masters Championships", place: "Marrakesh, Morocco", role: "judge" }
+      - { month: "November", title: "", place: "Iasi, Romania", role: "", check: "Which categories? (roasting, cezve, latte art?)" }
+      - { month: "November", title: "Polish Brewers Championships", place: "Kraków, Poland", role: "judge" }
+      - { month: "October", title: "Preliminary Brewers Championships", place: "the Netherlands", role: "head judge" }
+      - { month: "September", title: "Athens Coffee Festival", place: "Greece", role: "sensory judge, roasting" }
+      - { month: "September", title: "French Roasting and French Cup Tasters", place: "France", role: "judge" }
+      - { month: "August", title: "Irish Barista Championships", place: "Dublin, Ireland", role: "judge" }
+      - { month: "April", title: "Turkish Latte Art, Cezve/Ibrik and Coffee in Good Spirits Championships", place: "Izmir, Turkey", role: "judge" }
+      - { month: "March", title: "Romanian Coffee Championships, Latte Art and Coffee in Good Spirits", place: "Bucharest, Romania", role: "sensory judge" }
+      - { month: "February", title: "Polish Brewers Championships finals", place: "Warsaw, Poland", role: "sensory judge" }
+      - { month: "February", title: "Irish Brewers Cup, Open Service", place: "Dublin, Ireland", role: "head judge" }
+
+  - year: 2024
+    items:
+      - { month: "November", title: "Roasting", place: "Iasi, Romania", role: "sensory judge", check: "Competition name?" }
+      - { month: "November", title: "", place: "Kraków, Poland", role: "", check: "Which competition and role?" }
+      - { month: "September", title: "Roasting", place: "Athens, Greece", role: "sensory judge", check: "Competition name?" }
+      - { month: "May", title: "", place: "Bucharest, Romania", role: "", check: "May? Which competition and role?" }
+
+  - year: 2023
+    items:
+      - { month: "November", title: "Brewers", place: "Oradea, Romania", role: "", check: "Competition name and role?" }

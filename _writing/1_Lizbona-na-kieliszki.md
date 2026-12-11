@@ -10,10 +10,12 @@ redirect_from: /science-communication/1_Lizbona-na-kieliszki/
 link: "https://www.trybuszon.pl/lizbona-na-kieliszki/"
 # Year of publication, shown on the Writing page.
 year: "2026"
-outlet: "Trybuszon"
-photo: "assets/images/Lizbona-na-kieliszki-Maja.JPEG"
-cover_image: "assets/images/Lizbona-na-kieliszki.png"
-image_alt: "assets/images/Lizbona-na-kieliszki-Maja.JPEG"
+outlet: "Trybuszon"            # short name, used in "Read on Trybuszon"
+outlet_full: "Kwartalnik Trybuszon"
+issue: "no. 16"
+photo: "assets/images/photos/writing-lizbona-photo.jpg"
+cover_image: "assets/images/photos/writing-lizbona.jpg"
+image_alt: ""
 abstract: "An essay exploring Lisbon through its wine bars, combining local culture with reflections on tasting, place and sensory experience."
 url: "https://trybuszon.com/lizbona-na-kieliszki"
 ---
@@ -32,5 +34,4 @@ Instead of chasing Tram 28, you’re better off sitting down with a glass of pal
 
 Fot Mirosław Dedyk
 
-[Read on Trybuszon →](https://www.trybuszon.pl/lizbona-na-kieliszki/)
 

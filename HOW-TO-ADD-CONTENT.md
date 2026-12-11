@@ -90,22 +90,30 @@ to fill.
 
 Photos straight from a camera or phone are large (5–10 MB) and contain
 hidden information, including **the GPS location where they were taken**.
-Before a photo goes on the site:
+Before a photo goes on the site, make a clean web copy with the
+helper script (it removes ALL metadata, fixes rotation and colours, and
+shrinks the photo to 1600 px, usually 100–300 KB):
 
-1. Open the photo in **Preview** (the Mac's built-in viewer).
-2. **Remove the location:** *Tools → Show Inspector* (or press ⌘I), open
-   the **ⓘ** tab, then the **GPS** tab if there is one, and click
-   **Remove Location Info**.
-3. **Make it smaller:** *Tools → Adjust Size…*, set the **longest side to
-   2000 pixels** (keep "Scale proportionally" ticked).
-4. **Export:** *File → Export…*, format **JPEG**, quality slider at about
-   **75%**. Aim for under 500 KB.
-5. **Name it** in lowercase with hyphens, starting with place and year:
-   `lisbon-2027-tasting-panel.jpg`.
-6. Save it into the website's **`assets/images/`** folder.
+1. Put the original somewhere in **`_private/photos/`** (never uploaded).
+2. Open **Terminal** in the website folder and run, on one line:
+
+   ```bash
+   python3 tools/prepare_photo.py _private/photos/teaching/lisbon_2027/IMG_1234.jpg lisbon-2027-tasting-panel
+   ```
+
+   The first part is the original, the second the new name: lowercase
+   with hyphens, starting with place and year. Several photos at once:
+   just keep adding pairs (original, name) to the same line.
+3. It prints one line per photo ending in **"no metadata"**. The copy is
+   now in **`assets/images/photos/`**.
+
+*Without the script* (e.g. on another computer): open the photo in
+**Preview**, *Tools → Show Inspector* → ⓘ → GPS → **Remove Location
+Info**; *Tools → Adjust Size…* longest side 1600; *File → Export…* JPEG at
+about 75%; save it into `assets/images/photos/`.
 
 In a content file you then refer to it as
-`"assets/images/lisbon-2027-tasting-panel.jpg"`.
+`"assets/images/photos/lisbon-2027-tasting-panel.jpg"`.
 
 **Alt text:** many templates have an `alt` or `image_alt` line. Write
 one plain sentence describing the photo for people who can't see it:
@@ -138,7 +146,7 @@ year: "2027"
 # Full link to the published article (leave "" if it is print only)
 link: "https://…"
 # Picture for the tile: the article's opening page, a screenshot or a photo
-cover_image: "assets/images/my-article-cover.jpg"
+cover_image: "assets/images/photos/my-article-cover.jpg"
 image_alt: "Opening page of the article in the magazine"
 # One sentence shown at the top of the article page
 abstract: "One-sentence summary of the article."
@@ -155,13 +163,19 @@ why you wrote it or one idea from it. A few sentences are enough; the
 
 ## 4. Add a talk or event
 
-Use this for invited talks, seminars, conference workshops and other
-one-off events. They appear in the dated list **"Where I have taught and
-spoken"** on the Teaching page (newest first), and each gets its own page.
+Everything you taught or spoke at appears in the dated list **"Where I
+have taught and spoken"** on the Teaching page (newest first, grouped by
+year; the first 8 are shown, the rest behind "Show all"). There are two
+ways to add one. Ask yourself: **does it need its own page?**
+
+- **No** (most workshops, short sessions): add one block to
+  `_data/events.yml`. See section 5. This is the quick way.
+- **Yes** (an invited talk with a write-up, photos, slides): make a file
+  in `_talks/` as below. Do **not** also add it to `events.yml`.
 
 1. In `_talks/`, create a file named after the event, e.g.
-   `ecro-2026-workshop.md`. The file name becomes the web address
-   (`/talks/ecro-2026-workshop/`), so keep it short.
+   `porto-2027-seminar.md`. The file name becomes the web address
+   (`/talks/porto-2027-seminar/`), so keep it short.
 2. Paste and fill in:
 
 ```
@@ -181,7 +195,7 @@ categories: [coffee, science]
 # The event then also shows under "Where I have taught this" on that workshop's page.
 workshop: "/teaching/sensory-neuroscience-for-coffee-professionals/"
 # One photo (see section 2)
-photo: "assets/images/city-2027-talk.jpg"
+photo: "assets/images/photos/city-2027-talk.jpg"
 image_alt: "Zuzanna Dedyk presenting to …"
 # Short summary shown when the row is opened, and at the top of the page
 abstract: "Two sentences: what the session was and who it was for."
@@ -202,26 +216,44 @@ hosts and sponsors.
 
 ---
 
-## 5. Add a new place where you taught a workshop
+## 5. Add an event without its own page (quick way)
 
-When you teach one of your **existing** workshops again and don't need a
-separate page for it, add one line to that workshop's file instead of
-making a talk file.
+Use this for a workshop you taught again, a short session, a guest
+lecture: anything that should appear in the Teaching list but doesn't
+need a page.
 
-1. Open the workshop in `_workshops/` (e.g. `3_coffee_workshop.md`).
-2. Find the `delivered:` list and add a line in the same format:
+1. Open **`_data/events.yml`**.
+2. Copy an existing block (from `- date:` down to the next empty line),
+   paste it at the top of the right year, and change the text:
 
 ```
-delivered:
-  - { venue: "", city: "Izmir", country: "Turkey", year: "2026", audience: "" }
-  - { venue: "Name of venue or event", city: "City", country: "Country", year: "2027", audience: "Who attended, e.g. baristas and roasters" }
+- date: "2027-03"                 # year-month; or "2027" if you only know the year
+  title: "Coffee sensory workshop" # what it was; describe it if it had no title
+  type: "Workshop"                 # small label on the right
+  host: "Name of venue or event"   # "" if none
+  city: "City"
+  country: "Country"
+  categories: [coffee]             # any of coffee, wine, science
+  summary: "Who attended, e.g. baristas and roasters."   # shown when the row opens; "" for nothing
+  # Optional: it was one of your workshop offerings? Then add its address;
+  # the row links there and appears under "Where I have taught this".
+  workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
 ```
 
-It then appears on that workshop's page ("Where I have taught this") and
-in the dated list on the Teaching page.
+3. Optional extras: `date_label: "16–17 September 2027"` shows exact days
+   instead of the month; `check: "confirm the venue"` adds a yellow
+   reminder that only you see in the local preview.
 
-> If the list currently says `delivered: []` (empty), replace it with
-> `delivered:` followed by your line(s) as above.
+> **Spacing matters** in this file: keep the two spaces in front of each
+> line inside a block, exactly as in the existing ones. If the preview
+> shows an error after you save, compare your block with the one above.
+
+### Coffee judging
+
+The judging list (Teaching page, closed by default) lives in
+`_data/judging.yml`: one line per competition, grouped by year. It shows
+only in your local preview until you change `live: false` to
+`live: true` at the top of that file.
 
 ---
 
@@ -232,7 +264,7 @@ teach again (not a one-off date; that is a talk/event, section 4).
 
 The easiest way: **copy an existing workshop file** in `_workshops/`
 (e.g. `1_intro_flavour_workshop.md`), name the copy with the next number
-(`5_my-workshop.md`), and replace the contents. The file's comments
+(`6_my-workshop.md`), and replace the contents. The file's comments
 explain each part. The essentials:
 
 ```
@@ -241,12 +273,12 @@ title: "Workshop title"
 description: "One sentence for search results (max ~160 characters)."
 permalink: /teaching/workshop-title-with-hyphens/
 # Position among the workshop tiles (1 = first)
-order: 5
+order: 6
 categories: [coffee, science]
 headline: "The question the workshop answers?"
 lead: "Two sentences: what happens and what people leave with."
 audience: "Who it is for."
-length: "Around 2 hours, including guided tasting"
+length: "Around 2 hours, including guided tasting (adapted to your event)"
 takeaways:
   - "First thing participants take away."
   - "Second."
@@ -254,12 +286,12 @@ takeaways:
 outline:
   - { step: "Welcome and a first sip", minutes: 10 }
   - { step: "Next part", minutes: 30 }
-cover_image: "assets/images/workshop-cover.jpg"
+cover_image: "assets/images/photos/workshop-cover.jpg"
 cover_alt: "Description of the cover photo"
 photos:
-  - { src: "assets/images/workshop-photo-1.jpg", alt: "Description" }
-  - { src: "assets/images/workshop-photo-2.jpg", alt: "Description" }
-delivered: []
+  - { src: "assets/images/photos/workshop-photo-1.jpg", alt: "Description" }
+  - { src: "assets/images/photos/workshop-photo-2.jpg", alt: "Description" }
+# Where you have taught it: add those dates to _data/events.yml (section 5).
 # While you're still writing it: published: false keeps it OFF the live
 # site but visible in your local preview. Delete the line to publish.
 published: false
@@ -308,7 +340,7 @@ description: "One sentence for search results (max ~160 characters)."
 permalink: /research/project-name/
 timeline: "2027 – present"
 # Picture for the tile and the page: a photo or one of your research figures
-image: "assets/images/project-figure.jpg"
+image: "assets/images/photos/project-figure.jpg"
 image_alt: "What the figure or photo shows"
 # Short summary shown at the top of the project page
 summary: "Two or three sentences on the question and approach."

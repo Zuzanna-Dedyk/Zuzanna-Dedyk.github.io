@@ -12,8 +12,7 @@
 #   outline                    -> collapsed "Outline" section
 #   photos                     -> gallery on the workshop page; the first
 #                                 one (or cover_image) is the grid tile
-#   delivered                  -> "Where I have taught this" + the dated
-#                                 list on the Teaching page
+#   (past deliveries)          -> _data/events.yml, not this file
 #   to_confirm                 -> parts still waiting for your check; they
 #                                 get a small marker in LOCAL previews only
 # The text BELOW the second "---" is the essay ("Read more").
@@ -28,11 +27,14 @@ categories: [coffee]
 headline: "Why do trained tasters slurp?"
 lead: "The slurp at a cupping is precise instrumentation, not theatre. This session explains the neuroscience behind professional cupping and ends with guided cupping."
 audience: "Baristas, roasters, sensory judges."
-length: "Around 3 hours, including guided cupping"
+length: "Around 3 hours, including guided cupping (adapted to your event)"
 takeaways:
   - "Why most \"coffee flavour\" is smell, and how the slurp serves it."
   - "Why two skilled tasters can differ for biological reasons."
   - "How fatigue changes scores across a flight, and what that means for judging."
+# outline_live: false = the outline shows only in your local preview
+# (still being tested). Change to true to publish it.
+outline_live: false
 outline:
   - { step: "Cupping as you know it: first round", minutes: 25 }
   - { step: "The slurp: orthonasal and retronasal olfaction", minutes: 30 }
@@ -40,17 +42,20 @@ outline:
   - { step: "Individual differences: bitterness sensitivity (PTC/PROP)", minutes: 30 }
   - { step: "Adaptation and fatigue across a flight", minutes: 25 }
   - { step: "Guided cupping and discussion", minutes: 45 }
-cover_image: "assets/images/dublin-2025-talk.jpg"
+# Photos: web copies made with tools/prepare_photo.py (no metadata).
+cover_image: "assets/images/photos/izmir-2026-tasting-group.jpg"
+cover_alt: "Zuzanna Dedyk tasting from a spoon among participants at a coffee workshop in Izmir, 2026"
 photos:
-  - { src: "assets/images/dublin-2025-talk.jpg", alt: "Zuzanna Dedyk speaking in Dublin, 2025" }
-  - { src: "assets/images/athens-2024-talk.jpg", alt: "Zuzanna Dedyk speaking in Athens, 2024" }
-  - { src: "assets/images/Izmir-2026-portrait.jpg", alt: "Zuzanna Dedyk in Izmir, 2026" }
-delivered:
-  # Izmir: one day-long masterclass that combined this workshop with
-  # Introduction to Flavour Perception. "note" is shown after the place.
-  - { venue: "", city: "Izmir", country: "Turkey", year: "2026", audience: "", note: "day-long masterclass, combined with Introduction to Flavour Perception" }
-  - { venue: "", city: "Paris", country: "France", year: "2026", audience: "" }
-to_confirm: [takeaways, outline, delivered]
+  - { src: "assets/images/photos/izmir-2026-tasting-group.jpg", alt: "Zuzanna Dedyk tasting from a spoon among participants at a coffee workshop in Izmir, 2026" }
+  - { src: "assets/images/photos/izmir-2026-tasting.jpg", alt: "Zuzanna Dedyk slurping from a cupping spoon in Izmir, 2026" }
+  - { src: "assets/images/photos/izmir-2026-participants-tasting.jpg", alt: "Participants in aprons tasting and scoring coffee in Izmir, 2026" }
+  - { src: "assets/images/photos/dublin-2025-workshop.jpg", alt: "Zuzanna Dedyk presenting a slide on smell and taste anatomy in Dublin, 2025" }
+  - { src: "assets/images/photos/dublin-2025-cupping.jpg", alt: "Participants cupping coffee during the Dublin workshop, 2025" }
+  - { src: "assets/images/photos/athens-2024-coffee-talks.jpg", alt: "Audience at a sensory neuroscience workshop on the Coffee Talks stage in Athens, 2024" }
+  - { src: "assets/images/photos/iasi-2024-workshop.jpg", alt: "Zuzanna Dedyk guiding participants at a tasting table in Iasi, 2024" }
+# Past deliveries ("Where I have taught this") now live in
+# _data/events.yml: an event lists this page under "workshops".
+to_confirm: []   # takeaways and outlines approved (Dec 2026)
 ---
 
 Anyone who has sat in on a professional cupping has heard it: the loud, deliberate slurp, drawing coffee across the tongue and up into the back of the mouth. To an outsider it can look like theatre. Mechanistically, it is precise instrumentation. The slurp aspirates the liquid into a fine spray and forces volatile aromatic compounds up through the nasopharynx to the olfactory receptors, a route known as retronasal olfaction, distinct from the orthonasal smelling we do when sniffing a cup or a bag of grounds. This distinction matters more than it first appears: the great majority of what we experience as "coffee flavour" is not taste at all, but retronasal smell, misattributed by the brain to the tongue because that is where the sensation seems to originate. Cupping technique, in other words, is not simply tradition. It is a practice quietly built around solving a real problem in sensory neuroscience: how to get volatile compounds efficiently to the olfactory receptors.

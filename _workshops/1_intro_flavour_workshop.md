@@ -12,8 +12,7 @@
 #   outline                    -> collapsed "Outline" section
 #   photos                     -> gallery on the workshop page; the first
 #                                 one (or cover_image) is the grid tile
-#   delivered                  -> "Where I have taught this" + the dated
-#                                 list on the Teaching page
+#   (past deliveries)          -> _data/events.yml, not this file
 #   to_confirm                 -> parts still waiting for your check; they
 #                                 get a small marker in LOCAL previews only
 # The text BELOW the second "---" is the essay ("Read more").
@@ -28,31 +27,34 @@ categories: [science, coffee]
 headline: "Why does the same cup never taste quite the same to two people?"
 lead: "What we call flavour is built by the brain, not simply received. This session shows how, using coffee as an everyday example, and ends with a guided tasting."
 audience: "Anyone curious, including enthusiasts, students and general audiences. No background required."
-length: "Around 2 hours, including guided tasting"
+length: "Around 2 hours, including guided tasting (adapted to your event)"
 takeaways:
   - "The difference between taste (the tongue) and flavour (the whole experience)."
   - "Why vessel, sound, price and expectation change what you perceive."
   - "A first-hand experiment on your own perception."
 what_happens: "The session begins by separating two ideas that are often confused: taste, the narrow set of signals detected on the tongue, and flavour, the much richer experience that appears once smell, touch and cognition join in. Participants then explore how factors outside the cup shape what is perceived inside it: the colour of a vessel, the sound of a room, the price on a label, or simply what we expect before the first sip. Small guided demonstrations, including simple tests of genetic variation in taste sensitivity, make these ideas tangible. It closes with a guided tasting in which a familiar cup becomes a small experiment in your own perception."
+# outline_live: false = the outline shows only in your local preview
+# (still being tested). Change to true to publish it.
+outline_live: false
 outline:
   - { step: "Welcome and a first sip", minutes: 10 }
   - { step: "Taste versus flavour: what the tongue does, what the nose does", minutes: 25 }
   - { step: "Outside the cup: vessel, sound, price, expectation", minutes: 30 }
   - { step: "Hands-on demonstrations, including the PROP test", minutes: 25 }
   - { step: "Guided tasting and discussion", minutes: 30 }
-cover_image: "assets/images/Izmir-2026-portrait.jpg"
-cover_alt: "Zuzanna Dedyk in Izmir, 2026"
+# Photos: web copies made with tools/prepare_photo.py (no metadata).
+cover_image: "assets/images/photos/izmir-2026-teaching-smile.jpg"
+cover_alt: "Zuzanna Dedyk smiling while teaching a flavour workshop in Izmir, 2026"
 photos:
-  - { src: "assets/images/Izmir-2026-judge-face.jpg", alt: "Zuzanna Dedyk tasting during a session in Izmir, 2026" }
-  - { src: "assets/images/Izmir-2026-prep.jpg", alt: "Participants preparing cups at a tasting table in Izmir, 2026" }
-  - { src: "assets/images/Izmir-2026-baner.jpg", alt: "Event banner in Izmir, 2026" }
-  - { src: "assets/images/kids-summercamp-2024-pt.JPG", alt: "Children exploring flavour at a summer camp in Portugal, 2024" }
-delivered:
-  # Same event as the Izmir entry in 3_coffee_workshop.md.
-  # teaching_list: false = shown on this workshop page, but not repeated
-  # in the dated list on the Teaching page (the coffee entry covers it).
-  - { venue: "", city: "Izmir", country: "Turkey", year: "2026", audience: "", note: "day-long masterclass, combined with Sensory Neuroscience for Coffee Professionals", teaching_list: false }
-to_confirm: [outline]
+  - { src: "assets/images/photos/izmir-2026-teaching-smile.jpg", alt: "Zuzanna Dedyk smiling while teaching a flavour workshop in Izmir, 2026" }
+  - { src: "assets/images/photos/izmir-2026-teaching-talk.jpg", alt: "Zuzanna Dedyk explaining to the room during the Izmir workshop, 2026" }
+  - { src: "assets/images/photos/izmir-2026-participants.jpg", alt: "Participants laughing and taking notes during the Izmir workshop, 2026" }
+  - { src: "assets/images/photos/izmir-2026-banner.jpg", alt: "Workshop banner and rows of smell jars in Izmir, 2026" }
+  - { src: "assets/images/photos/izmir-2026-spoon-detail.jpg", alt: "A gloved hand holding a tasting spoon over a white table" }
+  - { src: "assets/images/photos/science-on-the-walls-2024.jpg", alt: "Children testing smells and tastes at the Science on the Walls summer camp, Portugal, 2024" }
+# Past deliveries ("Where I have taught this") now live in
+# _data/events.yml: an event lists this page under "workshops".
+to_confirm: []   # takeaways and outlines approved (Dec 2026)
 ---
 
 Flavour feels immediate: a liquid touches the tongue, and within moments we register bitter, sweet or sour and decide whether we like it. But this apparent immediacy is misleading. What we call "flavour" is not detected so much as constructed: the brain fuses signals from the tongue with retronasal smell, temperature, texture, and even sound, and interprets the result through a lattice of memory, language, and expectation built over a lifetime of tasting. Two people holding the same cup are, in a meaningful sense, not tasting the same thing at all. One reason is biological. Genetic variation in taste receptors means that a compound such as 6-n-propylthiouracil (PROP), used in classic "supertaster" tests, can taste intensely bitter to one person and almost tasteless to another, a difference some researchers use to sort tasters into "supertaster," "taster," and "non-taster" groups. But biology is only the beginning of the story.

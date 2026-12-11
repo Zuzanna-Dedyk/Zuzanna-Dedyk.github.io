@@ -11,9 +11,10 @@ layout: default
     1. Title, intro, "Invite me to teach" button
     2. Filter buttons: All / Coffee / Wine / Science
     3. Workshops: square tiles (4 / 2 / 1 per row), from _workshops/
-    4. "Where I have taught and spoken": one dated list built from
-       _talks/ and the "delivered" lists in _workshops/. Each row
-       opens (+) to show a short description and a link.
+    4. "Where I have taught and spoken": one dated list, newest first,
+       grouped by year, built from _talks/ and _data/events.yml. Each
+       row opens (+) to show a short description and a link.
+    (Coffee judging moved to About, 11 Dec 2026.)
 {% endcomment %}
 
 <div class="page">
@@ -55,43 +56,71 @@ layout: default
   </section>
 
   <!-- 4. WHERE I HAVE TAUGHT AND SPOKEN ------------------------------
+       Built from two sources (CONTENT.md section 8):
+         - _talks/: talks that have their own page (row opens a link)
+         - _data/events.yml: everything else (workshop deliveries,
+           sessions without a page)
        Step A: write every row into one long text, each row starting
-       with a sort key (e.g. "2025-10") and ending with "@@ROW@@".
-       Step B: split, sort newest first, and print without the key.
-       Rows with no year yet get key "0000" and sink to the bottom. -->
+       with a sort key ("2026-11", or "2024-00" when only the year is
+       known) and ending with "@@ROW@@".
+       Step B: split, sort newest first, then print with a year heading
+       whenever the year changes. Rows after the 8th get the class
+       "is-extra": hidden until "Show all" is pressed (site.js).
+       Without JavaScript, every row is simply shown. -->
   {% comment %} The "-" in {%- and -%} trims spaces/new lines around a tag,
      so each row starts exactly with its sort key. {% endcomment %}
   {% capture rows %}
     {%- for t in site.talks -%}
       {%- if t.event_type == nil -%}{%- continue -%}{%- endif -%}
-      {{- t.date | date: "%Y-%m" -}}|{%- include event-row.html
-         date=t.date title=t.title type=t.event_type host=t.host city=t.city country=t.country
+      {%- assign when = t.date | date: "%B %Y" -%}
+      {{- t.date | date: "%Y-%m-%d" -}}|{%- include event-row.html
+         when=when title=t.title type=t.event_type host=t.host city=t.city country=t.country
          categories=t.categories summary=t.abstract link=t.url link_label="Read about this session" -%}@@ROW@@
     {%- endfor -%}
-    {%- for w in site.workshops -%}
-      {%- if w.preview_only and jekyll.environment != "development" -%}{%- continue -%}{%- endif -%}
-      {%- for d in w.delivered -%}
-        {%- comment -%} teaching_list: false = same event already listed under another workshop {%- endcomment -%}
-        {%- if d.teaching_list == false -%}{%- continue -%}{%- endif -%}
-        {%- capture row_summary -%}{{ d.audience }}{%- if d.note and d.note != "" -%}{%- if d.audience != "" -%}. {% endif -%}{{ d.note | slice: 0 | upcase }}{{ d.note | slice: 1, 500 }}{%- endif -%}{%- endcapture -%}
-        {%- if d.year == "" -%}{%- assign key = "0000" -%}{%- else -%}{%- assign key = d.year | append: "-00" -%}{%- endif -%}
-        {{- key -}}|{%- include event-row.html
-           year=d.year title=w.title type="Workshop" host=d.venue city=d.city country=d.country
-           categories=w.categories summary=row_summary link=w.url link_label="About this workshop" -%}@@ROW@@
-      {%- endfor -%}
+    {%- for e in site.data.events -%}
+      {%- comment -%} draft: true = not confirmed yet; shown only in the local preview {%- endcomment -%}
+      {%- if e.draft and jekyll.environment != "development" -%}{%- continue -%}{%- endif -%}
+      {%- assign d = e.date | append: "" -%}
+      {%- comment -%} sort key and the date as it reads {%- endcomment -%}
+      {%- comment -%} date can be "2024" (year), "2026-06" (month) or "2026-06-10" (day) {%- endcomment -%}
+      {%- if d.size == 4 -%}{%- assign key = d | append: "-00" -%}{%- assign when = d -%}
+      {%- elsif d.size == 10 -%}{%- assign key = d -%}{%- assign when = d | date: "%-d %B %Y" -%}
+      {%- else -%}{%- assign key = d -%}{%- assign when = d | append: "-01" | date: "%B %Y" -%}{%- endif -%}
+      {%- if e.date_label -%}{%- assign when = e.date_label -%}{%- endif -%}
+      {%- assign link = "" -%}{%- if e.workshops -%}{%- assign link = e.workshops[0] -%}{%- endif -%}
+      {{- key -}}|{%- include event-row.html
+         when=when title=e.title type=e.type host=e.host city=e.city country=e.country
+         categories=e.categories summary=e.summary link=link link_label="About this workshop" check=e.check draft=e.draft -%}@@ROW@@
     {%- endfor -%}
   {% endcapture %}
   {% assign sorted_rows = rows | split: "@@ROW@@" | sort | reverse %}
+  {% assign shown = 8 %}{% comment %} rows visible before "Show all" {% endcomment %}
 
   <section class="section" aria-labelledby="events-heading">
     <h2 class="section__title" id="events-heading">Where I have taught and spoken</h2>
-    <ul class="event-list" data-filterable>
+    <ul class="event-list" data-filterable data-event-list>
+      {% assign n = 0 %}{% assign last_year = "" %}
       {% for r in sorted_rows %}
         {% assign row = r | strip %}
         {% if row == "" %}{% continue %}{% endif %}
-        {{ row | split: "|" | shift | join: "|" }}
+        {% assign year = row | slice: 0, 4 %}
+        {% assign html = row | split: "|" | shift | join: "|" %}
+        {% if n >= shown %}{% assign html = html | replace_first: '<li class="event"', '<li class="event is-extra"' %}{% endif %}
+        {% comment %} A year heading each time the year changes. {% endcomment %}
+        {% if year != last_year %}
+          <li class="event-list__year{% if n >= shown %} is-extra{% endif %}"><h3>{{ year }}</h3></li>
+          {% assign last_year = year %}
+        {% endif %}
+        {{ html }}
+        {% assign n = n | plus: 1 %}
       {% endfor %}
     </ul>
+    {% if n > shown %}
+      <button class="button button--quiet js-only" type="button" data-show-all>Show all ({{ n }})</button>
+    {% endif %}
   </section>
+
+  {% comment %} Coffee judging moved to the About page (11 Dec 2026):
+     see _includes/judging.html. {% endcomment %}
 
 </div>

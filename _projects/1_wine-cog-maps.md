@@ -5,11 +5,17 @@ description: "Cognitive Maps of Flavour explores how expertise shapes the intern
 # Web address of this project page, and its old address (still works).
 permalink: /research/cognitive-maps-of-flavour/
 redirect_from: /projects/1_wine-cog-maps/
-# Rothko-style placeholder removed (possible copyright); file kept in assets/images:
-# image: "assets/images/red-rothko-background.png"
+# Rothko-style placeholder image deleted (Dec 2026); photo or research figure to choose.
 summary: "Cognitive Maps of Flavour explores how expertise shapes the internal representations that guide perception and decision-making. Using wine tasting as a naturalistic model system, this project combines sensory science, cognitive neuroscience, and computational modelling to investigate how experts and novices organise complex flavour experiences into structured cognitive maps."
 collaborators: "Jeremie Lafraire, Zachary Mainen, Anne-Lise Saive"
 timeline: "2024 – present"
+# One line under the tile on the Research page (CONTENT.md section 4).
+caption: "How does expertise transform sensory experience into structured knowledge?"
+# Links at the bottom of the project page (label = link text).
+# Institut Lyfe SCOG group: to add once its address is confirmed (O18).
+links:
+  - { label: "Mainen lab, Champalimaud Foundation", url: "https://mainenlab.org" }
+  - { label: "Institut Lyfe Research and Innovation Center", url: "https://research-innovation.institutlyfe.com/our-activities-science/research" }
 institutions: "Champalimaud Foundation, Lisbon; Institut Lyfe Research Center, Lyon; EPHE–PSL, Paris"
 
 ---

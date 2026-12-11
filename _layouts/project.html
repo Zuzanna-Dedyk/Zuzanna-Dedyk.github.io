@@ -7,6 +7,13 @@ layout: default
   LAYERS: title and years -> one image -> the summary -> who and where
   (collaborators, institutions, partners) -> "Read more" (the full text,
   collapsed) -> links (labs, papers, websites).
+  OPTIONAL extras (used by Olfactory Expertise Framework; a project
+  without them looks exactly as before):
+    status      small line next to the years ("Opinion article in preparation")
+    subtitle    heading above the summary;  question  the guiding question
+    content_open: true   the main text is shown, not hidden in "Read more"
+    key_ideas   short list;  visuals  figures with a title and caption
+    definition  shown in its own collapsed box
   Note: Latent States spells its field "institutuion"; both spellings are
   read so no text file needs changing.
 {% endcomment %}
@@ -17,7 +24,7 @@ layout: default
   <a class="back" href="{{ '/research/' | relative_url }}">All research</a>
 
   <header class="item__header">
-    {% if page.timeline %}<p class="tag">{{ page.timeline }}</p>{% endif %}
+    {% if page.timeline %}<p class="tag">{{ page.timeline }}{% if page.status %}<span class="item__status">{{ page.status }}</span>{% endif %}</p>{% endif %}
     <h1 class="item__title">{{ page.title }}</h1>
   </header>
 
@@ -30,7 +37,43 @@ layout: default
   </div>
 
   <div class="item__body">
+    {% if page.subtitle %}<h2 class="item__subtitle">{{ page.subtitle }}</h2>{% endif %}
+    {% if page.question %}<p class="item__question">{{ page.question }}</p>{% endif %}
     {% if page.summary %}<p class="item__lead">{{ page.summary }}</p>{% endif %}
+
+    {% comment %} Main text open on the page (content_open: true) {% endcomment %}
+    {% if page.content_open %}<div class="prose">{{ content }}</div>{% endif %}
+
+    {% if page.key_ideas %}
+    <h2 class="item__h2">Key ideas</h2>
+    <ul class="item__ideas">{% for k in page.key_ideas %}<li>{{ k }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    {% comment %}
+      Visuals: a figure with its caption. Until a picture exists (src ""),
+      an empty frame stands in, with a yellow note in the local preview;
+      on the live site the visual is left out until its picture exists.
+    {% endcomment %}
+    {% for v in page.visuals %}
+    {% comment %} A visual reaches the live site only with "live: true" (and a picture). {% endcomment %}
+    {% unless v.live and v.src and v.src != "" %}{% unless dev %}{% continue %}{% endunless %}{% endunless %}
+    <figure class="item__visual">
+      <h2 class="item__h2">{{ v.title }}{% if dev and v.live != true %} <span class="dev-note">preview only: not on the live site</span>{% endif %}</h2>
+      {% if v.src and v.src != "" %}
+        <img src="{{ v.src | relative_url }}" alt="{{ v.alt | default: v.title }}" loading="lazy">
+      {% else %}
+        <div class="tile__placeholder item__placeholder" aria-hidden="true">{% if dev %}<span class="dev-note">{{ v.kind | default: "figure" }} to come</span>{% endif %}</div>
+      {% endif %}
+      <figcaption>{{ v.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+
+    {% if page.definition %}
+    <details class="more">
+      <summary class="more__summary">Definition</summary>
+      <p>{{ page.definition }}</p>
+    </details>
+    {% endif %}
 
     {% comment %} Each fact is shown only if it has text ("" = leave out). {% endcomment %}
     {% capture facts %}
@@ -40,10 +83,12 @@ layout: default
     {% endcapture %}
     {% if facts != "" and facts contains "<dt>" %}<dl class="facts item__facts">{{ facts }}</dl>{% endif %}
 
+    {% unless page.content_open %}
     <details class="more">
       <summary class="more__summary">Read more about the project</summary>
       <div class="prose">{{ content }}</div>
     </details>
+    {% endunless %}
 
     {% if page.links %}
     <ul class="item__links">

@@ -25,7 +25,7 @@ hero_tagline: ""
 # Path to your photo, once you upload one to assets/images/.
 # Leave the quotes empty ("") to show a placeholder circle with
 # your first initial instead — useful until you have a photo ready.
-portrait: "assets/images/8.jpg"
+portrait: "assets/images/photos/portrait-garden-wine-lapis.jpg"
 
 # --------------------------------------------------------------
 # RESEARCH INTERESTS
@@ -48,26 +48,26 @@ research_interests:
 facets:
   - title: "Research"
     url: "/research/"
-    image: "assets/images/Donders-workgroup-portrait.jpg"
-    caption: "How the brain turns flavour into structured maps."
+    image: "assets/images/photos/research-crossmodal-tasting.jpg"
+    caption: "How the brain turns taste and smell into structured experience."
   - title: "Teaching"
     url: "/teaching/"
-    image: "assets/images/GDR-O3-lyon-far.jpg"
-    caption: "Workshops and talks on flavour, with a glass or cup in hand."
+    image: "assets/images/photos/izmir-2026-teaching-smile.jpg"
+    caption: "Workshops and talks on flavour, taught with a glass in hand."
   - title: "Writing"
     url: "/writing/"
-    image: "assets/images/Lizbona-na-kieliszki.png"
-    caption: "Essays on coffee, wine and the science of the senses."
+    image: "assets/images/photos/writing-lizbona.jpg"
+    caption: "Essays and articles on coffee, wine and the senses."
   - title: "About"
     url: "/about/"
-    image: "assets/images/7.jpg"
-    caption: "The lab, the judging table and the classroom."
+    image: "assets/images/photos/portrait-garden-glass.jpg"
+    caption: "Cognitive neuroscientist, sensory judge, educator."
 
 # --------------------------------------------------------------
 # FEATURED PROJECT: the title of one file in _projects/ to show
-# as "Current project" on the home page (chosen Dec 2026).
+# as "Current project" on the home page (changed 11 Dec 2026).
 # --------------------------------------------------------------
-featured_project: "Cognitive Maps of Flavour"
+featured_project: "Olfactory Expertise Framework"
 
 ---
 
@@ -79,7 +79,7 @@ featured_project: "Cognitive Maps of Flavour"
   background/affiliation.
 -->
 
-PhD researcher in cognitive neuroscience studying how the brain constructs cognitive maps of flavour. Using wine and coffee as model systems, I investigate how perception, memory, and expertise shape our sensory experiences. International sensory coffee judge and educator, bridging cognitive neuroscience with professional practice.
+PhD researcher in cognitive neuroscience studying how the brain constructs cognitive maps of flavour. Using wine and coffee as model systems, I investigate how perception, memory, and expertise shape our sensory experiences. Sensory coffee judge and educator, bridging cognitive neuroscience with professional practice.
 
 
 

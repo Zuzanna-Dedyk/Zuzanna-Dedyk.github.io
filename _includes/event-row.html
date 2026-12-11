@@ -5,33 +5,43 @@
   on click (or Enter/Space) with no JavaScript, and screen readers
   announce it as expandable. The "+" turns into "−" when open (CSS).
 
-  Parameters: date (a full date) OR year, title, type, host, city,
-  country, categories, summary (shown when opened), link, link_label.
-  A missing year shows a reminder in LOCAL previews only, and nothing
-  on the live site (never invent dates).
+  Parameters (passed in by _layouts/teaching.html):
+    when        the date as it should read, e.g. "November 2026"
+    title, type, host, city, country, categories
+    summary     shown when the row is opened ("" = nothing)
+    link        page the row points to (a talk or workshop page), or ""
+    link_label  text of that link
+    check       reminder shown as a yellow note in LOCAL previews only
+    draft       true = not confirmed yet (only reaches the local preview);
+                marked with a yellow "draft" note
 {% endcomment %}
 <li class="event" data-categories="{{ include.categories | join: ' ' }}">
   <details>
     <summary class="event__row">
-      <span class="event__when">
-        {%- if include.date -%}{{ include.date | date: "%B %Y" }}
-        {%- elsif include.year != "" -%}{{ include.year }}
-        {%- elsif jekyll.environment == "development" -%}<span class="dev-note">year?</span>
-        {%- endif -%}
-      </span>
+      <span class="event__when">{{ include.when }}</span>
       <span class="event__what">
         <span class="event__title">{{ include.title }}</span>
         <span class="event__where">
-          {%- if include.host != "" -%}{{ include.host }}, {% endif -%}
-          {{ include.city }}{% if include.country != "" %}, {{ include.country }}{% endif -%}
+          {%- comment -%} host, city, country: each only if it has text {%- endcomment -%}
+          {%- assign parts = "" | split: "" -%}
+          {%- if include.host != "" -%}{%- assign parts = parts | push: include.host -%}{%- endif -%}
+          {%- if include.city != "" -%}{%- assign parts = parts | push: include.city -%}{%- endif -%}
+          {%- if include.country != "" -%}{%- assign parts = parts | push: include.country -%}{%- endif -%}
+          {{- parts | join: ", " -}}
         </span>
+        {%- if include.draft and jekyll.environment == "development" -%}
+          <span class="dev-note">draft: not on the live site</span>
+        {%- endif -%}
+        {%- if include.check and include.check != "" and jekyll.environment == "development" -%}
+          <span class="dev-note">{{ include.check }}</span>
+        {%- endif -%}
       </span>
       <span class="event__type">{{ include.type }}</span>
       <span class="event__toggle" aria-hidden="true"></span>
     </summary>
     <div class="event__more">
       {% if include.summary and include.summary != "" %}<p>{{ include.summary }}</p>{% endif %}
-      {% if include.link %}<p><a href="{{ include.link | relative_url }}">{{ include.link_label }}</a></p>{% endif %}
+      {% if include.link and include.link != "" %}<p><a href="{{ include.link | relative_url }}">{{ include.link_label }}</a></p>{% endif %}
     </div>
   </details>
 </li>

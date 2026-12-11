@@ -13,7 +13,17 @@
   {% if include.full %}
     <p class="invite-block__text">{{ about.invite_text }}
       {% if jekyll.environment == "development" %}<span class="dev-note">keep, or use the draft in CONTENT.md 9?</span>{% endif %}</p>
-    <a class="invite-block__email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    {% comment %}
+      No "mailto:" link on purpose (Dec 2026): it pops up an email app,
+      which many visitors find annoying (and with webmail nothing happens).
+      The address is plain text to select, plus a "Copy address" button
+      (it needs JavaScript, so it is hidden when JavaScript is off).
+    {% endcomment %}
+    <p class="invite-block__email">{{ site.author.email }}</p>
+    <p class="invite-block__copy js-only">
+      <button type="button" class="button button--quiet" data-copy="{{ site.author.email }}">Copy address</button>
+      <span class="invite-block__copied" aria-live="polite"></span>
+    </p>
   {% else %}
     <a class="button" href="{{ site.author.invite_url | relative_url }}">Invite me</a>
   {% endif %}

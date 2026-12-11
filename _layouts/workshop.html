@@ -8,10 +8,11 @@ layout: default
   LAYERS (short first, depth one click away):
     1. Always visible: tag, title, headline question, lead, Invite button,
        one photo
-    2. At a glance (who it's for, length, practical details) and
+    2. At a glance (who it's for, length, languages; ECRO: where and
+       when, format) and
        What you take away (3 points)
     3. What happens (optional plain description)
-    4. Read more: the essay (collapsed)
+    4. Read more: the essay (collapsed), with optional Further reading
     5. Outline (collapsed)
     6. Photo gallery: arrows + swipe, never moves by itself
     7. Where I have taught this
@@ -25,7 +26,13 @@ layout: default
 {% capture tag %}{% for c in page.categories %}{{ c | capitalize }}{% unless forloop.last %} + {% endunless %}{% endfor %}{% endcapture %}
 {% assign hero = page.cover_image %}
 {% if hero == nil or hero == "" %}{% assign hero = page.photos[0].src %}{% endif %}
-{% capture invite %}mailto:{{ site.author.email }}?subject={{ 'Workshop invitation: ' | append: page.title | url_encode | replace: '+', '%20' }}{% endcapture %}
+{% comment %}
+  Where "Invite me for this workshop" leads: the invite section at the
+  bottom of About (same as every other Invite me button). It used to be a
+  "mailto:" link, which pops up an email app (or does nothing with
+  webmail). On About the address is written out, with a Copy button.
+{% endcomment %}
+{% assign invite = site.author.invite_url | relative_url %}
 
 <article class="page workshop">
 
@@ -58,9 +65,13 @@ layout: default
     <section aria-labelledby="glance">
       <h2 id="glance" class="workshop__h2">At a glance</h2>
       <dl class="facts">
+        {% comment %} Yellow note (local preview only) while At a glance is a draft. {% endcomment %}
+        {% if dev and page.to_confirm contains "at_a_glance" %}<dt></dt><dd><span class="dev-note">At a glance: Claude's draft, to confirm</span></dd>{% endif %}
         {% if page.audience %}<dt>Who it is for</dt><dd>{{ page.audience }}</dd>{% endif %}
-        {% if page.length %}<dt>Length</dt><dd>{{ page.length }}</dd>{% endif %}
-        {% if dev %}<dt>Group size, language, what the host provides</dt><dd><span class="dev-note">to fill (CONTENT.md 6.4)</span></dd>{% endif %}
+        {% if page.length %}<dt>Typical length</dt><dd>{{ page.length }}</dd>{% endif %}
+        {% if page.when_where %}<dt>Where and when</dt><dd>{{ page.when_where }}</dd>{% endif %}
+        {% if page.format %}<dt>Format</dt><dd>{{ page.format }}</dd>{% endif %}
+        {% if page.languages %}<dt>Languages</dt><dd>{{ page.languages }}</dd>{% endif %}
       </dl>
     </section>
     {% if page.takeaways %}
@@ -78,23 +89,41 @@ layout: default
     <!-- 3. WHAT HAPPENS ---------------------------------------------- -->
     {% if page.what_happens and page.what_happens != "" %}
     <section aria-labelledby="happens">
-      <h2 id="happens" class="workshop__h2">What happens</h2>
+      <h2 id="happens" class="workshop__h2">{{ page.what_happens_title | default: "What happens" }}</h2>
       <p>{{ page.what_happens }}</p>
+      {% comment %} Optional pull quote in your own words (front matter: quote) {% endcomment %}
+      {% if page.quote %}<blockquote class="workshop__quote"><p>{{ page.quote }}</p></blockquote>{% endif %}
+      {% comment %} Optional thanks line (front matter: credits) {% endcomment %}
+      {% if page.credits %}<p class="workshop__credits">{{ page.credits }}</p>{% endif %}
     </section>
     {% endif %}
 
     <!-- 4 + 5. COLLAPSED SECTIONS (<details> opens on click, no JS) -->
-    {% if content != "" %}
+    {% comment %} "strip" ignores empty lines, so a file without an essay shows no "Read more". {% endcomment %}
+    {% assign essay = content | strip %}
+    {% if essay != "" %}
     <details class="more">
       <summary class="more__summary">Read more: the ideas behind the session</summary>
       <div class="prose">{{ content }}</div>
+      {% comment %} Optional references (front matter: further_reading) {% endcomment %}
+      {% if page.further_reading %}
+        <h3 class="workshop__h3">Further reading</h3>
+        <ul class="reading">
+          {% for r in page.further_reading %}<li>{{ r.text }}{% if r.link %} <a href="{{ r.link }}" rel="noopener">{{ r.link_label | default: "Link" }}</a>{% endif %}</li>{% endfor %}
+        </ul>
+      {% endif %}
     </details>
     {% endif %}
 
-    {% if page.outline %}
+    {% comment %}
+      The outline appears on the live site only when the workshop file says
+      "outline_live: true". Until then (still being tested, TO-RESOLVE R1)
+      it shows only in your local preview, with a yellow note.
+    {% endcomment %}
+    {% if page.outline and page.outline_live or page.outline and dev %}
     <details class="more">
       <summary class="more__summary">Outline
-        {% if dev and page.to_confirm contains "outline" %}<span class="dev-note">to confirm</span>{% endif %}</summary>
+        {% if dev and page.outline_live != true %}<span class="dev-note">preview only: not on the live site</span>{% endif %}</summary>
       <ol class="outline">
         {% for s in page.outline %}<li><span>{{ s.step }}</span><span class="outline__min">{{ s.minutes }} min</span></li>{% endfor %}
       </ol>
@@ -106,7 +135,8 @@ layout: default
        A horizontal strip that snaps to each photo. Swipe on touch
        screens; the arrow buttons (site.js) step one photo at a time.
        Nothing moves on its own. -->
-  {% if page.photos and page.photos.size > 0 %}
+  {% comment %} A gallery only makes sense with 2+ photos (1 photo = already shown at the top). {% endcomment %}
+  {% if page.photos and page.photos.size > 1 %}
   <section class="gallery" aria-label="Photos from this workshop" data-gallery>
     <div class="gallery__track" tabindex="0" role="region" aria-label="Photo strip: swipe, or use the left and right arrow keys">
       {% for p in page.photos %}
@@ -126,21 +156,39 @@ layout: default
   {% endif %}
 
   <!-- 7. WHERE I HAVE TAUGHT THIS -----------------------------------
-       From this file's "delivered" list plus any talk that links to this
-       workshop (talk front matter: workshop: <this page's address>). -->
+       Built from _data/events.yml (rows whose "workshops" list contains
+       this page's address) plus any talk in _talks/ with
+       "workshop: <this page's address>". Newest first. -->
+  {% assign mine = site.data.events | where_exp: "e", "e.workshops contains page.url" %}
   {% assign linked_talks = site.talks | where: "workshop", page.url %}
-  {% if page.delivered.size > 0 or linked_talks.size > 0 %}
+  {% capture taught %}
+    {%- for e in mine -%}
+      {%- comment -%} draft: true = not confirmed yet; shown only in the local preview {%- endcomment -%}
+      {%- if e.draft and jekyll.environment != "development" -%}{%- continue -%}{%- endif -%}
+      {%- assign d = e.date | append: "" -%}
+      {%- comment -%} date can be "2024" (year), "2026-06" (month) or "2026-06-10" (day) {%- endcomment -%}
+      {%- if d.size == 4 -%}{%- assign key = d | append: "-00" -%}{%- assign when = d -%}
+      {%- elsif d.size == 10 -%}{%- assign key = d -%}{%- assign when = d | date: "%-d %B %Y" -%}
+      {%- else -%}{%- assign key = d -%}{%- assign when = d | append: "-01" | date: "%B %Y" -%}{%- endif -%}
+      {%- if e.date_label -%}{%- assign when = e.date_label -%}{%- endif -%}
+      {%- assign parts = "" | split: "" -%}
+      {%- if e.host != "" -%}{%- assign parts = parts | push: e.host -%}{%- endif -%}
+      {%- if e.city != "" -%}{%- assign parts = parts | push: e.city -%}{%- endif -%}
+      {%- if e.country != "" -%}{%- assign parts = parts | push: e.country -%}{%- endif -%}
+      {{- key -}}|<li>{{ parts | join: ", " }} ({{ when }}){% if e.summary != "" %}. {{ e.summary }}{% endif %}{% if dev and e.check %} <span class="dev-note">{{ e.check }}</span>{% endif %}</li>@@ROW@@
+    {%- endfor -%}
+    {%- for t in linked_talks -%}
+      {{- t.date | date: "%Y-%m-%d" -}}|<li><a href="{{ t.url | relative_url }}">{{ t.host }}, {{ t.city }}, {{ t.country }}</a> ({{ t.date | date: "%B %Y" }}). {{ t.event_type }}.</li>@@ROW@@
+    {%- endfor -%}
+  {% endcapture %}
+  {% assign taught_rows = taught | split: "@@ROW@@" | sort | reverse %}
+  {% assign taught_html = "" %}
+  {% comment %} Drop each row's sort key (the part before the first "|"). {% endcomment %}
+  {% for r in taught_rows %}{% assign row = r | strip %}{% if row != "" %}{% assign piece = row | split: "|" | shift | join: "|" %}{% assign taught_html = taught_html | append: piece %}{% endif %}{% endfor %}
+  {% if taught_html != "" %}
   <section class="taught" aria-labelledby="taught">
-    <h2 id="taught" class="workshop__h2">Where I have taught this
-      {% if dev and page.to_confirm contains "delivered" %}<span class="dev-note">to confirm</span>{% endif %}</h2>
-    <ul class="taught__list">
-      {% for d in page.delivered %}
-        <li>{% if d.venue != "" %}{{ d.venue }}, {% endif %}{{ d.city }}, {{ d.country }}{% if d.year != "" %} ({{ d.year }}){% elsif dev %} <span class="dev-note">year?</span>{% endif %}{% if d.note and d.note != "" %}: {{ d.note }}{% endif %}</li>
-      {% endfor %}
-      {% for t in linked_talks %}
-        <li><a href="{{ t.url | relative_url }}">{{ t.host }}, {{ t.city }}, {{ t.country }}</a> ({{ t.date | date: "%Y" }})</li>
-      {% endfor %}
-    </ul>
+    <h2 id="taught" class="workshop__h2">Where I have taught this</h2>
+    <ul class="taught__list">{{ taught_html }}</ul>
   </section>
   {% elsif dev %}
   <p class="taught"><span class="dev-note">No past deliveries listed yet</span></p>

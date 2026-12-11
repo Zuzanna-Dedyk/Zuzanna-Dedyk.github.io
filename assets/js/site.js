@@ -54,8 +54,42 @@
         var cats = item.getAttribute('data-categories').split(' ');
         item.hidden = !(filter === 'all' || cats.indexOf(filter) !== -1);
       });
+
+      // A subject filter shows every matching event, not only the first 8.
+      if (filter !== 'all') showAllEvents();
+      hideEmptyYears();
     });
   });
+
+  // --------------------------------------------------------------------
+  // 1b. EVENTS LIST: "Show all" and year headings
+  // The list first shows 8 rows (the rest carry class "is-extra", hidden
+  // by CSS). The button adds "is-expanded" to the list to show them all.
+  // --------------------------------------------------------------------
+  var eventList = document.querySelector('[data-event-list]');
+  var showAllBtn = document.querySelector('[data-show-all]');
+
+  function showAllEvents() {
+    if (!eventList) return;
+    eventList.classList.add('is-expanded');
+    if (showAllBtn) showAllBtn.hidden = true;   // nothing left to show
+  }
+  if (showAllBtn) showAllBtn.addEventListener('click', showAllEvents);
+
+  // After filtering, hide a year heading when none of its rows is visible
+  // (otherwise "2024" could sit above an empty space).
+  function hideEmptyYears() {
+    if (!eventList) return;
+    eventList.querySelectorAll('.event-list__year').forEach(function (heading) {
+      var any = false;
+      var el = heading.nextElementSibling;
+      while (el && !el.classList.contains('event-list__year')) {   // rows until the next year
+        if (!el.hidden) any = true;
+        el = el.nextElementSibling;
+      }
+      heading.hidden = !any;
+    });
+  }
 
   // --------------------------------------------------------------------
   // 2. GALLERY
@@ -113,5 +147,24 @@
       if (!img.complete) img.addEventListener('load', update);
     });
     update();
+  });
+
+  // ---------------------------------------------------------------
+  // "Copy address" button in the invite section (About).
+  // Copies the email address to the clipboard and says "Copied" for
+  // a moment, instead of opening an email app.
+  // ---------------------------------------------------------------
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    var note = btn.parentNode.querySelector('.invite-block__copied');
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      // navigator.clipboard = the browser's built-in copy function
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (note) { note.textContent = 'Copied'; }
+          setTimeout(function () { if (note) { note.textContent = ''; } }, 2000);
+        });
+      }
+    });
   });
 })();

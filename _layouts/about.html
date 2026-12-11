@@ -7,6 +7,8 @@ layout: default
     1. Portrait + your story (the Markdown text) + CV link
     2. Affiliations
     3. A row of photos from different contexts (judging, teaching, lab)
+    3b. Coffee judging: intro line + list by year, collapsed
+        (_includes/judging.html, text in _data/judging.yml)
     4. THE BAND: "Invite me to teach, speak or write" with your email
        (id="invite": every "Invite me" button on the site lands here)
 {% endcomment %}
@@ -51,6 +53,9 @@ layout: default
     </ul>
   </section>
   {% endif %}
+
+  {% comment %} Right under the photos, which already show judging. {% endcomment %}
+  {% include judging.html %}
 
   {% include invite.html full=true %}
 

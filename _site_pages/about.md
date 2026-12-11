@@ -2,7 +2,7 @@
 layout: about
 title: About
 description: "About Zuzanna Dedyk — background, academic journey, and the path into cognitive neuroscience and flavour perception."
-portrait: "assets/images/1.jpg"
+portrait: "assets/images/photos/portrait-garden-smile.jpg"
 image_alt: "Portrait of Zuzanna Dedyk"
 
 # --------------------------------------------------------------
@@ -33,10 +33,10 @@ affiliations:
 # teaching, research). "caption" is shown under each photo.
 # --------------------------------------------------------------
 context_photos:
-  - { src: "assets/images/athens-2025-judging.jpg", caption: "Judging, Athens, 2025", alt: "Zuzanna Dedyk tasting coffee from a spoon at a judging table in Athens" }
-  - { src: "assets/images/Izmir-2025-judge-cezve.jpg", caption: "Judging, Izmir, 2025", alt: "Zuzanna Dedyk evaluating a cup with a scoresheet at a competition in Izmir" }
-  - { src: "assets/images/GDR-O3-lyon-far.jpg", caption: "Teaching, GDR O3 meeting, Lyon, 2025", alt: "Zuzanna Dedyk presenting to a room of researchers in Lyon" }
-  - { src: "assets/images/lyfe-seminar-2024-smile.jpg", caption: "Seminar, Institut Lyfe, Lyon, 2024", alt: "Zuzanna Dedyk preparing a seminar in the Institut Lyfe sensory kitchen" }
+  - { src: "assets/images/photos/judging-turkey-2026.jpg", caption: "Judging, Brewers Cup, Turkey, 2026", alt: "Zuzanna Dedyk smelling a cup of coffee at a competition judging table in Turkey" }
+  - { src: "assets/images/photos/judging-ireland-2025.jpg", caption: "Judging, Irish Brewers Cup, 2025", alt: "Zuzanna Dedyk smelling a cup with a clipboard under her arm at the Irish Brewers Cup" }
+  - { src: "assets/images/photos/gdr-o3-2025-coffee.jpg", caption: "Teaching, GDR O3 annual meeting, 2025", alt: "Zuzanna Dedyk at a table of coffee bags and cups, leading a coffee tasting" }
+  - { src: "assets/images/photos/donders-2026-seminar.jpg", caption: "Seminar, Donders Institute, Nijmegen, 2026", alt: "Zuzanna Dedyk standing in a seminar room set up for a coffee tasting" }
 
 # --------------------------------------------------------------
 # INVITE SECTION at the bottom of this page (moved from Contact).

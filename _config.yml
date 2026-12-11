@@ -14,7 +14,7 @@ tagline: "Cognitive neuroscientist and sensory coffee judge"
 # Shown by search engines and link previews when a page has no
 # description of its own (e.g. the home page). Draft from CONTENT.md
 # section 1, marked [CONFIRM] there.
-description: "Zuzanna Dedyk is a cognitive neuroscientist and international sensory coffee judge. Research on flavour perception, plus workshops and talks on coffee, wine and the science of the senses."
+description: "Zuzanna Dedyk is a cognitive neuroscientist and sensory coffee judge. Research on flavour perception, plus workshops and talks on coffee, wine and the science of the senses."
 # Link-preview picture for pages without a photo of their own
 # (1200 x 630 px, the size social platforms expect).
 og_default_image: "/assets/images/og/zuzanna-dedyk-og.jpg"
@@ -154,3 +154,4 @@ exclude:
   - DESIGN-SYSTEM.md
   - preview.sh
   - HOW-TO-ADD-CONTENT.md
+  - tools          # photo helper script, not part of the site

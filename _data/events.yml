@@ -1,0 +1,252 @@
+# ==============================================================
+# _data/events.yml: places where you taught or spoke that do NOT
+# have a page of their own in _talks/.
+#
+# WHAT IS A _data FILE? Jekyll reads every file in _data/ and makes
+# it available to all templates as "site.data.<file name>", here
+# site.data.events. It is a plain list, so adding an event = adding
+# one block below (copy an existing one).
+#
+# Talks WITH their own page live in _talks/ and appear in the same
+# list automatically, so never list them twice.
+#
+# Source: _private/CONTENT.md section 8 (updated 11 Dec 2026).
+#
+# FIELDS (one block = one row of "Where I have taught and spoken")
+#   date        "2026-06-10" (exact day), "2026-11" (year-month) or
+#               "2026" (year only): sorts the list and is shown as
+#               "10 June 2026" / "November 2026" / "2026"
+#   date_label  optional: shown instead, e.g. "16–17 September 2026"
+#   title       what it was (never invent a title: describe it)
+#   type        small label on the right, e.g. Workshop, Talk
+#   host        venue or organiser ("" if none)
+#   city, country
+#   categories  Teaching-page filters: any of coffee, wine, science
+#   summary     shown when the row is opened (+)
+#   workshops   optional list of workshop pages this was a delivery
+#               of; the row links there and appears under "Where I
+#               have taught this" on those pages
+#   check       optional reminder, shown as a yellow note in LOCAL
+#               previews only (never on the live site)
+#   draft       true = details still missing: the WHOLE row shows only
+#               in your local preview. Delete the line to publish it.
+# ==============================================================
+
+# ---------------- 2026 ----------------
+- date: "2026-11-26"
+  title: "Wine deep-dive workshop"
+  type: "Workshop"
+  host: "Champalimaud Research student retreat"
+  city: "Luso"
+  country: "Portugal"
+  categories: [wine]
+  summary: "A standalone session for the student retreat."
+
+- date: "2026-09"
+  date_label: "16–17 September 2026"
+  title: "Sensory Evaluation in Speciality Coffee"
+  type: "Workshop lead"
+  host: "ECRO 2026 conference"
+  city: "Paris"
+  country: "France"
+  categories: [coffee, science]
+  summary: "Two morning sessions in the official ECRO programme, co-developed with Qian Janice Wang MW."
+  workshops: ["/teaching/sensory-evaluation-in-speciality-coffee/"]
+
+- date: "2026-06-10"
+  title: "Coffee sensory workshop"
+  type: "Workshop"
+  host: "Café Richard"
+  city: "Paris"
+  country: "France"
+  categories: [coffee]
+  summary: ""
+  workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
+
+- date: "2026-06-09"
+  title: "Presentation"
+  type: "Talk"
+  host: "CHArt laboratory"
+  city: "Paris"
+  country: "France"
+  categories: [science]
+  summary: ""
+
+- date: "2026-05-21"
+  title: "Coffee and wine workshops"
+  type: "Workshop"
+  host: "Champalimaud Research retreat"
+  city: "Penamacor"
+  country: "Portugal"
+  categories: [coffee, wine]
+  summary: ""
+
+- date: "2026-03-30"
+  title: "Day-long masterclass: Introduction to Flavour Perception and Sensory Neuroscience for Coffee Professionals"
+  type: "Masterclass"
+  host: "Birlik Kahve"
+  city: "Izmir"
+  country: "Turkey"
+  categories: [coffee, science]
+  summary: "A full day combining the introductory workshop and the advanced coffee sensory workshop."
+  workshops: ["/teaching/introduction-to-flavour-perception/", "/teaching/sensory-neuroscience-for-coffee-professionals/"]
+
+# ---------------- 2025 ----------------
+- date: "2025-08-21"
+  title: "Sensory neuroscience workshop on cross-modal correspondences in beverages"
+  type: "Workshop"
+  host: "SCA Ireland"
+  city: "Dublin"
+  country: "Ireland"
+  categories: [coffee, science]
+  summary: "For sensory judges."
+
+- date: "2025-08-01"
+  title: "From Lab to Cupping Bowl: Coffee Meets Olfaction"
+  type: "Workshop lead"
+  host: "Summer School on Human Olfaction 2025, Universitätsklinikum Carl Gustav Carus Dresden"
+  city: "Dresden"
+  country: "Germany"
+  categories: [coffee, science]
+  summary: ""
+
+- date: "2025-03"
+  title: "Sensory Neuroscience Master Class"
+  type: "Masterclass"
+  host: "Bucharest Coffee Festival"
+  city: "Bucharest"
+  country: "Romania"
+  categories: [coffee, science]
+  summary: "Hands-on multisensory sessions for coffee professionals."
+  workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
+  check: "Photos?"
+
+- date: "2025-02"
+  title: "Sensory neuroscience masterclass for national-level sensory judges"
+  type: "Masterclass"
+  host: "Irish Brewers Cup"
+  city: "Dublin"
+  country: "Ireland"
+  categories: [coffee, science]
+  summary: "A three-hour masterclass."
+  workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
+  check: "Exact date? Photo?"
+
+- date: "2025-02"
+  title: "Unlocking Flavour Perception: A Coffee Sensory Neuroscience Workshop for Wine Experts"
+  type: "Workshop"
+  host: "Institut Lyfe Research and Innovation Center"
+  city: "Ecully (Lyon)"
+  country: "France"
+  categories: [wine, coffee, science]
+  summary: "For Institut Lyfe graduate wine students, with a Master Sommelier."
+  workshops: ["/teaching/sensory-neuroscience-for-wine-professionals/"]
+  check: "Exact date? Photos?"
+
+# ---------------- 2024 ----------------
+- date: "2024-11"
+  title: "Unlocking Flavour Perception"
+  type: "Invited speaker"
+  host: "SCA Poland Educational Zone, Polish Coffee Championships (Polskie Mistrzostwa Kawy), EnoExpo"
+  city: "Kraków"
+  country: "Poland"
+  categories: [coffee, science]
+  summary: "An interactive lecture on the fundamentals of sensory neuroscience."
+  check: "Exact date? Link (O15)"
+
+- date: "2024-11-21"
+  date_label: "21–22 November 2024"
+  title: "NeuroArt Flavour Fusion: Where Science Meets Art in an Exploration of Flavour"
+  type: "Short course, co-lead"
+  host: "Nuova Accademia di Belle Arti (NABA), Matters of Identity week"
+  city: "Milan"
+  country: "Italy"
+  categories: [science]
+  summary: "A two-day course with multimedia artist Florian Virly, ahead of the ELIA Biennale Milan. Using flavour for storytelling in design and visual arts: after a deep dive into sensory neuroscience and multisensory arts, fine arts students created their own small projects."
+  check: "Later: link or visuals of your own"
+
+- date: "2024-11"
+  title: "Let's Taste: Exploring Coffee and Cocoa at the Iași Coffee Festival"
+  type: "Workshop"
+  host: "Iasi Coffee Festival, invited by SCA Romania"
+  city: "Iasi"
+  country: "Romania"
+  categories: [coffee]
+  summary: "A Coffee & Cocoa edition of the comparative workshop, for the general public."
+  workshops: ["/teaching/comparative-sensory-analysis-coffee-wine/"]
+  check: "Exact date? Photos?"
+
+- date: "2024-09"
+  title: "Sensory Neuroscience: An Introduction for Baristas; Sensory Analysis in Coffee and Chocolate"
+  type: "Workshop lead"
+  host: "Athens Coffee Festival"
+  city: "Athens"
+  country: "Greece"
+  categories: [coffee, science]
+  summary: "Two sessions, and the Coffee Talks panel."
+  check: "Later: link to the newspaper piece"
+
+- date: "2024"
+  date_label: "Summer 2024"
+  title: "Smell and Taste"
+  type: "Workshop for children"
+  host: "Science on the Walls Summer Camp 2024, Moinho da Juventude"
+  city: "Cova da Moura, Amadora"
+  country: "Portugal"
+  categories: [science]
+  summary: "A workshop for the children of Cova da Moura, part of the Science on the Walls Summer Camp."
+  check: "Month and website (optional)"
+
+- date: "2024-05"
+  title: "Sensory Analysis in Coffee and Wine Workshop"
+  type: "Workshop"
+  host: "Bucharest Coffee Festival"
+  city: "Bucharest"
+  country: "Romania"
+  categories: [coffee, wine]
+  summary: ""
+  workshops: ["/teaching/comparative-sensory-analysis-coffee-wine/"]
+
+# ---------------- 2023 ----------------
+- date: "2023-11"
+  title: "Coffee sensory workshop"
+  type: "Workshop"
+  host: ""
+  city: "Oradea"
+  country: "Romania"
+  categories: [coffee]
+  summary: ""
+  draft: true
+  check: "Title, venue, exact date? (led alone)"
+
+- date: "2023-08-24"
+  title: "Exploring Coffee and Sensory Neuroscience: An Immersive Workshop"
+  type: "Workshop co-lead"
+  host: "Scuola del Caffè Firenze, Ditta Artigianale"
+  city: "Florence"
+  country: "Italy"
+  categories: [coffee, science]
+  summary: "Co-led with Leonardo Santetti."
+
+# ---------------- 2019 ----------------
+- date: "2019"
+  title: "Taste and Smell"
+  type: "Workshops for middle-school students"
+  host: "Night of Biologists, Jagiellonian University"
+  city: "Kraków"
+  country: "Poland"
+  categories: [science]
+  summary: ""
+  draft: true
+  check: "Date? Show 2019 events at all?"
+
+- date: "2019"
+  title: "Coffee & Olfaction"
+  type: "Workshop"
+  host: "Brain Awareness Week, Neurobiological Boat (Polish Academy of Sciences)"
+  city: "Kraków"
+  country: "Poland"
+  categories: [coffee, science]
+  summary: ""
+  draft: true
+  check: "Date? Photos?"

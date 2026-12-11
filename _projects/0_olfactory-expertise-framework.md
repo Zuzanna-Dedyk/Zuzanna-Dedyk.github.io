@@ -1,0 +1,29 @@
+---
+# ============================================================
+# RESEARCH PROJECT: SHORT version (11 Dec 2026), because the paper
+# is not published yet. The full version (two dimensions, task
+# battery, key ideas, definition, visuals) is saved privately in
+# _private/later/olfactory-expertise-framework-FULL-for-after-publication.md
+# and goes back in once the paper is out (TO-RESOLVE L7).
+# The "0_" in the file name puts it FIRST on the Research page.
+# ============================================================
+title: "Olfactory Expertise Framework"
+description: "What makes someone an olfactory expert, and how could we measure it?"
+permalink: /research/olfactory-expertise-framework/
+timeline: "2025 – present"
+# Small line next to the years on the project page.
+status: "In preparation"
+# One line under the tile on the Research page.
+caption: "What makes someone an olfactory expert, and how could we measure it?"
+image: ""          # figure to choose later
+image_alt: ""
+collaborators: "Qian Janice Wang, Ilja Croijmans, Jane Plailly, PI Anne-Lise Saive"
+institutions: "Institut Lyfe Research and Innovation Center; Champalimaud Foundation; CHArt Laboratory, EPHE-PSL; University of Copenhagen; Radboud University and Donders Institute; Université Lyon 1 (CNRS, Lyon Neuroscience Research Center, SMELL team)"
+question: "What does it mean to be an olfactory expert?"
+summary: "Most of us find smells fleeting and hard to name. Trained experts, such as perfumers and sommeliers, appear to build more stable mental representations of odours, which let them remember, compare and describe what they smell."
+# The main text (below the second ---) is shown open, not in "Read more".
+content_open: true
+---
+This project asks how olfactory expertise could be described and compared across studies and professions, and how it develops over time. It brings together colleagues from sensory science, psychology and neuroscience. A fuller description will follow once the work is published.
+
+**Methods:** theoretical and conceptual work, literature synthesis.

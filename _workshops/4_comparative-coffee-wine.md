@@ -12,8 +12,7 @@
 #   outline                    -> collapsed "Outline" section
 #   photos                     -> gallery on the workshop page; the first
 #                                 one (or cover_image) is the grid tile
-#   delivered                  -> "Where I have taught this" + the dated
-#                                 list on the Teaching page
+#   (past deliveries)          -> _data/events.yml, not this file
 #   to_confirm                 -> parts still waiting for your check; they
 #                                 get a small marker in LOCAL previews only
 # The text BELOW the second "---" is the essay ("Read more").
@@ -28,11 +27,14 @@ categories: [coffee, wine]
 headline: "Which parts of sensory evaluation are universal, and which are just convention?"
 lead: "Coffee and wine each built a rigorous system for judging flavour, and the two systems differ. Placing them side by side shows which differences reflect how the brain works and which reflect habit."
 audience: "Professionals working in coffee, wine or both."
-length: "Around 3 hours, including a guided comparative tasting"
+length: "Around 3 hours, including a guided comparative tasting (adapted to your event)"
 takeaways:
   - "A clear view of where SCA cupping and the wine tasting systems converge and diverge."
   - "Why instruments such as gas chromatography have not replaced human judgment."
   - "Which of your own tasting instincts are universal and which are specific to your discipline."
+# outline_live: false = the outline shows only in your local preview
+# (still being tested). Change to true to publish it.
+outline_live: false
 outline:
   - { step: "Warm-up: the same question asked of a coffee and a wine", minutes: 20 }
   - { step: "Two protocols side by side: SCA cupping and wine systematic tasting", minutes: 40 }
@@ -40,11 +42,16 @@ outline:
   - { step: "Universal or convention? Group discussion", minutes: 30 }
   - { step: "Guided comparative tasting", minutes: 45 }
   - { step: "What you take back to your own discipline", minutes: 20 }
-cover_image: ""
-photos: []
-delivered:
-  - { venue: "Bucharest Coffee Festival", city: "Bucharest", country: "Romania", year: "2025", audience: "Industry professionals" }
-to_confirm: [takeaways, outline]
+# Photos: neutral detail shots (from the Donders seminar, 2026) until
+# there are photos from this workshop itself.
+cover_image: "assets/images/photos/cupping-flavour-wheel.jpg"
+cover_alt: "Hands holding a coffee cup above a flavour wheel and tasting sheets"
+photos:
+  - { src: "assets/images/photos/cupping-flavour-wheel.jpg", alt: "Hands holding a coffee cup above a flavour wheel and tasting sheets" }
+  - { src: "assets/images/photos/donders-2026-cups.jpg", alt: "Coffee being poured into rows of tasting cups" }
+# Past deliveries ("Where I have taught this") now live in
+# _data/events.yml: an event lists this page under "workshops".
+to_confirm: []   # takeaways and outlines approved (Dec 2026)
 ---
 
 Specialty coffee and wine each developed formal, disciplined systems for the sensory evaluation of samples: SCA cupping on one side, and on the other the WSET Systematic Approach to Tasting and the Court of Master Sommeliers' deductive method. Both industries face a strikingly similar underlying problem: translating a complex mixture of volatile compounds into a structured, communicable judgment. That the two traditions arrived at noticeably different protocols, vocabularies, and scoring logics is not obviously a matter of one being more "correct" than the other. It raises a more interesting question: which parts of sensory evaluation reflect something universal about how the human perceptual system processes flavour, and which are closer to convention, the accumulated habits of a particular industry, codified into a protocol because someone had to choose a structure, not because that structure is the only one that works?

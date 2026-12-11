@@ -7,7 +7,9 @@
 <footer class="footer">
   <div class="footer__inner">
     <ul class="footer__links">
-      <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+      {% comment %} "Email" goes to the invite section on About (your address
+         is written out there), not to an email pop-up. {% endcomment %}
+      <li><a href="{{ site.author.invite_url | relative_url }}">Email</a></li>
       {% if site.author.google_scholar != "" %}<li><a href="{{ site.author.google_scholar }}" rel="noopener">Google Scholar</a></li>{% endif %}
       {% if site.author.orcid != "" %}<li><a href="{{ site.author.orcid }}" rel="noopener">ORCID</a></li>{% endif %}
       {% if site.author.linkedin != "" %}<li><a href="{{ site.author.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}

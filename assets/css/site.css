@@ -237,6 +237,51 @@ details[open] .event__toggle::before { content: "−"; }
 .event__more { padding: 0 2rem var(--space-4) calc(9rem + var(--space-4)); max-width: calc(var(--measure) + 9rem); }
 .event__more p:last-child { margin-bottom: 0; }
 
+/* Year headings inside the list (2026, 2025, ...): quiet serif numbers
+   that break the long list into chunks without shouting. */
+.event-list__year { border-bottom: var(--border); }
+.event-list__year h3 {
+  font-size: var(--text-h3);
+  color: var(--color-text-muted);
+  margin: 0;
+  padding: var(--space-5) 0 var(--space-2);
+}
+.event-list > .event-list__year:first-child h3 { padding-top: var(--space-3); }
+
+/* "Show all": rows after the 8th carry .is-extra and stay hidden until
+   the button adds .is-expanded to the list (site.js). The rule starts
+   with .js, so without JavaScript every row is simply visible. */
+.js .event-list:not(.is-expanded) .is-extra { display: none; }
+
+/* A quieter version of the main button: outline instead of filled. */
+.button--quiet {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
+  margin-top: var(--space-5);
+}
+.button--quiet:hover { background: var(--color-text); color: var(--color-bg); }
+
+/* Coffee judging (About, under the photos): a heading, one intro line
+   and a compact list inside a collapsed <details>. Space above it keeps
+   the heading clear of the photo captions. */
+.judging { padding-top: var(--space-6); }
+.judging__intro { color: var(--color-text-muted); max-width: var(--measure); }
+.judging__year { font-size: var(--text-base); font-family: var(--font-body); font-weight: 600; margin: var(--space-4) 0 var(--space-2); }
+.judging__list { list-style: none; margin: 0 0 var(--space-3); padding: 0; }
+.judging__list li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);   /* same left column as the list above */
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-top: var(--border);
+  font-size: var(--text-sm);
+}
+.judging__when, .judging__role { color: var(--color-text-muted); }
+@media (max-width: 760px) {
+  .judging__list li { grid-template-columns: 1fr; gap: 0; }
+}
+
 @media (max-width: 760px) {
   .event__row { grid-template-columns: minmax(0, 1fr) 2rem; gap: var(--space-1) var(--space-3); }
   .event__when, .event__type { grid-column: 1; }
@@ -269,6 +314,25 @@ details[open] .event__toggle::before { content: "−"; }
 }
 
 .workshop__h2 { font-size: var(--text-h3); margin-bottom: var(--space-3); }
+.workshop__h3 { font-size: var(--text-base); font-family: var(--font-body); font-weight: 600; margin: var(--space-5) 0 var(--space-2); }
+
+/* Pull quote (your own words): large italic serif with a thin wine rule
+   on the left. Used once, so it can be a little bold. */
+.workshop__quote {
+  margin: var(--space-5) 0;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-wine);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-h3);
+  line-height: 1.35;
+}
+.workshop__quote p { margin: 0; }
+/* Thanks line: small and quiet. */
+.workshop__credits { font-size: var(--text-sm); color: var(--color-text-muted); max-width: var(--measure); }
+/* Further reading: compact references with a hanging indent. */
+.reading { list-style: none; padding: 0; margin: 0; font-size: var(--text-sm); }
+.reading li { padding-left: 1.5em; text-indent: -1.5em; margin-bottom: var(--space-2); max-width: var(--measure); }
 
 /* At a glance + takeaways: two columns, each with a strong top rule. */
 .workshop__facts.band { margin-top: 0; }   /* the hero above already leaves space */
@@ -386,16 +450,20 @@ details[open] .event__toggle::before { content: "−"; }
 /* 12. INVITE SECTION --------------------------------------------------------------- */
 .invite-block { padding-top: var(--space-7); }
 .invite-block.band { margin-top: var(--space-7); }
-.invite-block__title { font-size: var(--text-h2); margin-bottom: var(--space-4); max-width: 18ch; }
+/* Quiet on purpose (Dec 2026): tile-title size, not a big section head,
+   so the invitation reads as an offer rather than a shout. */
+.invite-block__title { font-size: var(--text-h3); margin-bottom: var(--space-3); }
 .invite-block__text { max-width: var(--measure); }
-/* The email address, set large as the page's final statement. */
+/* The email address: a little larger than body text, in the serif. */
 .invite-block__email {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 1rem + 2vw, 2.5rem);
+  font-size: var(--text-lg);
   overflow-wrap: anywhere;      /* long address wraps on phones */
 }
 /* The About page is the band's target: offset so the header doesn't cover it. */
 #invite { scroll-margin-top: var(--space-4); }
+.invite-block__email { margin-bottom: var(--space-2); }
+.invite-block__copied { margin-left: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); }
 
 
 /* 13. ABOUT ----------------------------------------------------------------------- */
@@ -472,3 +540,19 @@ details[open] .event__toggle::before { content: "−"; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+
+/* 16. PROJECT PAGE EXTRAS (Olfactory Expertise Framework, Dec 2026) ----------------- */
+/* Status line next to the years, e.g. "Opinion article in preparation". */
+.item__status { color: var(--color-text-muted); margin-left: var(--space-3); }
+/* Heading above the summary, and the guiding question in italic serif. */
+.item__subtitle { font-size: var(--text-h3); margin-bottom: var(--space-2); }
+.item__question { font-family: var(--font-display); font-style: italic; font-size: var(--text-lg); margin-bottom: var(--space-4); }
+/* Section heads inside a project page (Key ideas, visuals). */
+.item__h2 { font-size: var(--text-h3); margin: var(--space-6) 0 var(--space-3); }
+.item__ideas { padding-left: 1.2em; max-width: var(--measure); }
+.item__ideas li + li { margin-top: var(--space-2); }
+/* A figure: frame (or picture) with its caption underneath. */
+.item__visual { margin: 0; }
+.item__visual img, .item__visual .item__placeholder { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.item__visual figcaption { color: var(--color-text-muted); font-size: var(--text-sm); margin-top: var(--space-2); max-width: var(--measure); }

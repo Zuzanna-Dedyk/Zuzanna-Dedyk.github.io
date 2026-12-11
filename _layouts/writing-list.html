@@ -3,24 +3,44 @@ layout: default
 ---
 {% comment %}
   _layouts/writing-list.html: the Writing page (/writing/).
-  One square tile per article in _writing/ (outlet above the title),
-  newest (highest-numbered file) first,
+  One square tile per article in _writing/ (outlet and year above the
+  title; issue and pages are on the article page), newest year first,
   using the same tile as Teaching and Research. Clicking opens the
   article's page, which links to the published piece.
 {% endcomment %}
 <div class="page">
+  {% assign dev = false %}{% if jekyll.environment == "development" %}{% assign dev = true %}{% endif %}
   <header class="page-intro">
     <h1 class="page-intro__title">{{ page.title }}</h1>
+    {% comment %}
+      Optional intro (lead + paragraph), as on Research and Teaching.
+      Live only with "intro_live: true" in _site_pages/writing.md;
+      until then it shows in the local preview with a yellow note.
+    {% endcomment %}
+    {% if page.intro_lead and page.intro_live or page.intro_lead and dev %}
+    <div class="page-intro__text">
+      <p class="page-intro__lead">{{ page.intro_lead }}{% if dev and page.intro_live != true %} <span class="dev-note">draft intro: preview only</span>{% endif %}</p>
+      {% comment %} "Research page" becomes a link to the Publications list there. {% endcomment %}
+      {% capture pubs_link %}<a href="{{ '/research/#publications' | relative_url }}">Research page</a>{% endcapture %}
+      <p>{{ page.intro_body | replace: "Research page", pubs_link }}</p>
+    </div>
+    {% endif %}
   </header>
 
   <section class="band" aria-label="Articles and essays">
     <ul class="tile-grid">
-      {% comment %} "reverse" = highest file number first, so a new article
-         (e.g. 3_my-article.md) appears at the top. {% endcomment %}
-      {% for w in site.writing reversed %}
-        {% capture tag %}{{ w.outlet }}{% if w.year != "" %}, {{ w.year }}{% endif %}{% endcapture %}
-        {% include tile.html item=w tag=tag level=2 %}
-      {% endfor %}
+      {% comment %} Newest first: sort by year, then by file name (a higher
+         number = added later), e.g. "2026|3_Hvar...". Each entry is
+         written into one text with its sort key, sorted, then printed
+         without the key (same trick as the Teaching list). {% endcomment %}
+      {% capture entries %}
+        {%- for w in site.writing -%}
+          {%- capture tag -%}{{ w.outlet_full | default: w.outlet }}{%- if w.year != "" -%}, {{ w.year }}{%- endif -%}{%- endcapture -%}
+          {{- w.year | default: "0000" -}}|{{- w.path | split: "/" | last -}}|{%- include tile.html item=w tag=tag level=2 -%}@@ITEM@@
+        {%- endfor -%}
+      {% endcapture %}
+      {% assign sorted = entries | split: "@@ITEM@@" | sort | reverse %}
+      {% for e in sorted %}{% assign e2 = e | strip %}{% if e2 != "" %}{{ e2 | split: "|" | shift | shift | join: "|" }}{% endif %}{% endfor %}
     </ul>
   </section>
 </div>

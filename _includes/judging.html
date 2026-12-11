@@ -1,0 +1,33 @@
+{% comment %}
+  _includes/judging.html: the "Coffee judging" section (on About, under
+  the photos, since 11 Dec 2026; before that it was on Teaching).
+  WHAT IS AN INCLUDE? A reusable piece of a page, inserted with
+  {% include judging.html %}; the text lives in _data/judging.yml.
+  Layout: heading, one line of intro, then the list by year inside a
+  <details> box, so it adds only one line until someone opens it.
+  Shown on the live site only once "live: true" is set in
+  _data/judging.yml (competition names still to confirm, Q16).
+{% endcomment %}
+{% assign judging = site.data.judging %}
+{% if judging.live or jekyll.environment == "development" %}
+<section class="section judging" aria-labelledby="judging-heading">
+  <h2 class="section__title" id="judging-heading">Coffee judging
+    {% unless judging.live %}<span class="dev-note">preview only until names are confirmed (Q16)</span>{% endunless %}</h2>
+  {% if judging.intro %}<p class="judging__intro">{{ judging.intro }}</p>{% endif %}
+  <details class="more">
+    <summary class="more__summary">Competitions by year</summary>
+    {% for y in judging.years %}
+      <h3 class="judging__year">{{ y.year }}</h3>
+      <ul class="judging__list">
+        {% for j in y.items %}
+          <li>
+            <span class="judging__when">{% if j.month and j.month != "" %}{{ j.month }}{% endif %}</span>
+            <span class="judging__what">{% if j.title != "" %}{{ j.title }}{% if j.place != "" %}, {% endif %}{% endif %}{{ j.place }}{% if j.role and j.role != "" %} <span class="judging__role">({{ j.role }})</span>{% endif %}
+              {% if j.check and jekyll.environment == "development" %}<span class="dev-note">{{ j.check }}</span>{% endif %}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </details>
+</section>
+{% endif %}

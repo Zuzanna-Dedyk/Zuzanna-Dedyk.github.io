@@ -12,8 +12,7 @@
 #   outline                    -> collapsed "Outline" section
 #   photos                     -> gallery on the workshop page; the first
 #                                 one (or cover_image) is the grid tile
-#   delivered                  -> "Where I have taught this" + the dated
-#                                 list on the Teaching page
+#   (past deliveries)          -> _data/events.yml, not this file
 #   to_confirm                 -> parts still waiting for your check; they
 #                                 get a small marker in LOCAL previews only
 # The text BELOW the second "---" is the essay ("Read more").
@@ -25,14 +24,17 @@ permalink: /teaching/sensory-neuroscience-for-wine-professionals/
 redirect_from: /workshops/2_wine_workshop/
 order: 2
 categories: [wine]
-headline: "Where does a wine's flavour actually happen?"
+headline: "Why does the fifth wine never taste like the first?"
 lead: "Tasting wine is not passive detection. It is a physiological process with built-in limits, and a trained taster is one who has learned to build a different experience from it. This session makes those mechanisms visible and ends with a guided tasting."
 audience: "Sommeliers, winemakers, wine educators and wine students."
-length: "Around 3 hours, including guided tasting"
+length: "Around 3 hours, including guided tasting (adapted to your event)"
 takeaways:
   - "How the nose, mouth and nerves each contribute to wine flavour."
   - "Why judgment shifts across a flight, and what to do about it."
   - "What research on sommeliers suggests expertise changes."
+# outline_live: false = the outline shows only in your local preview
+# (still being tested). Change to true to publish it.
+outline_live: false
 outline:
   - { step: "Opening tasting: first impressions", minutes: 20 }
   - { step: "From glass to brain: aroma, glass, retronasal and orthonasal routes", minutes: 35 }
@@ -40,12 +42,15 @@ outline:
   - { step: "Adaptation and fatigue across a flight", minutes: 30 }
   - { step: "What expertise changes in the brain", minutes: 30 }
   - { step: "Guided tasting: putting the mechanisms in the glass", minutes: 40 }
-cover_image: ""
-photos: []
-delivered:
-  - { venue: "Institut Lyfe Research Center", city: "Lyon", country: "France", year: "2025", audience: "Graduate wine students, using coffee as a controlled sensory model" }
-# The Porto seminar (Sogrape Wines, 2025) is listed from _talks/1_porto-talk.md.
-to_confirm: [takeaways, outline]
+# Photos: web copies made with tools/prepare_photo.py (no metadata).
+cover_image: "assets/images/photos/lyon-2025-talk-wine.jpg"
+cover_alt: "Zuzanna Dedyk speaking on stage with a glass of wine in Lyon, 2025"
+photos:
+  - { src: "assets/images/photos/lyon-2025-talk-wine.jpg", alt: "Zuzanna Dedyk speaking on stage with a glass of wine in Lyon, 2025" }
+  - { src: "assets/images/photos/institut-lyfe-kitchen.jpg", alt: "Zuzanna Dedyk preparing a session in the Institut Lyfe sensory kitchen, under a slide titled Sensory Lexicon" }
+# Past deliveries ("Where I have taught this") now live in
+# _data/events.yml: an event lists this page under "workshops".
+to_confirm: []   # takeaways and outlines approved (Dec 2026)
 ---
 
 Wine evaluation rests on a body that does some surprising things. Aroma is not simply "released" from a glass and passively inhaled. The shape of a glass changes how aroma gathers and reaches the nose, and blinded studies have found that the same wine is rated differently in differently shaped glasses, although the size of that effect is still debated. Mouthfeel and astringency, often treated as properties of the wine, are in large part properties of the trigeminal and somatosensory system, the nerve pathways that register touch, pressure, and irritation rather than "taste" in the strict sense. And judgment itself is not stable across a tasting: sensory adaptation and fatigue shift perceptual thresholds as a flight progresses, so the fifth wine is not evaluated by quite the same perceptual system as the first. None of this is a flaw in professional tasting. It is simply what tasting is, mechanistically.

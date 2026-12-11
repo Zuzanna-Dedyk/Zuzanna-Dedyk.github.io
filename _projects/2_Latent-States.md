@@ -5,10 +5,13 @@ description: "Investigating how the brain constructs perceptual reality by study
 # Web address of this project page, and its old address (still works).
 permalink: /research/latent-states/
 redirect_from: /projects/2_Latent-States/
-image: "assets/images/latent-states-WL-2024.JPG"
+image: "assets/images/photos/latent-states-2025-tasting.jpg"
+image_alt: "A festival participant sipping coffee during a Latent States tasting experiment, 2025"
 summary: "Investigating how the brain constructs perceptual reality by studying the interaction between sensory evidence, mental imagery, and internal states. Using flavour as a model system, this project explores how altered states of consciousness reshape multisensory perception and the boundaries between imagination and sensation."
 collaborators: "Razvan Sandru, Melanie Wiehe, PI Zachary Mainen"
 timeline: "2023 – present"
+# One line under the tile on the Research page (CONTENT.md section 4).
+caption: "Exploring how the brain constructs perceptual reality through flavour, imagery, and altered states"
 partners: "Waking Life Festival, Kosmicare"
 institutuion: "Champalimaud Foundation, Lisbon"
 

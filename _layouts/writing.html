@@ -5,7 +5,8 @@ layout: default
   _layouts/writing.html: one article page (files in _writing/).
   Outlet and title, the cover picture, a one-line summary ("abstract"),
   your note (the Markdown text), and a link to the published piece
-  ("link" in the front matter).
+  ("link" in the front matter): one link only, "Read on <outlet>".
+  outlet = short name for the link; outlet_full + issue = the label.
 {% endcomment %}
 {% assign dev = false %}{% if jekyll.environment == "development" %}{% assign dev = true %}{% endif %}
 {% assign pic = page.cover_image | default: page.photo %}
@@ -14,7 +15,8 @@ layout: default
   <a class="back" href="{{ '/writing/' | relative_url }}">All writing</a>
 
   <header class="item__header">
-    <p class="tag">{{ page.outlet }}{% if page.year != "" %}, {{ page.year }}{% elsif dev %} <span class="dev-note">year?</span>{% endif %}</p>
+    {% comment %} e.g. "Kwartalnik Trybuszon, no. 16, 2026" (issue is optional) {% endcomment %}
+    <p class="tag">{{ page.outlet_full | default: page.outlet }}{% if page.issue %}, {{ page.issue }}{% endif %}{% if page.year != "" %}, {{ page.year }}{% elsif dev %} <span class="dev-note">year?</span>{% endif %}</p>
     <h1 class="item__title">{{ page.title }}</h1>
   </header>
 
@@ -26,7 +28,7 @@ layout: default
     {% if page.abstract %}<p class="item__lead">{{ page.abstract }}</p>{% endif %}
     <div class="prose">{{ content }}</div>
     {% if page.link != "" %}
-      <p><a class="button" href="{{ page.link }}" rel="noopener">Read the article on {{ page.outlet }}</a></p>
+      <p><a class="button" href="{{ page.link }}" rel="noopener">Read on {{ page.outlet }}</a></p>
     {% elsif dev %}
       <p><span class="dev-note">link to the published article?</span></p>
     {% endif %}
