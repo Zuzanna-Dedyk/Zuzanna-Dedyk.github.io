@@ -11,9 +11,11 @@ image_alt: "Portrait of Zuzanna Dedyk"
 # any page/link) and a short "label". To add your coffee-judging
 # resume later, just add a second entry below the CV one.
 # --------------------------------------------------------------
-resource_links:
-  - label: "Zuzanna Dedyk CV"
-    url: "assets/files/zuzanna-dedyk-cv.pdf"
+# CV link switched off on 12 Dec 2026 until the new December CV is ready
+# (remove the "#" from the three lines below to bring it back).
+resource_links: []
+#  - label: "Zuzanna Dedyk CV"
+#    url: "assets/files/zuzanna-dedyk-cv.pdf"
 #  - label: "Coffee Judging Résumé"
 #    url: "assets/files/zuzanna-dedyk-coffee-resume.pdf"
 

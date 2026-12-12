@@ -45,7 +45,10 @@ author:
   # Where every "Invite me" button points: the invite section at the
   # bottom of the About page.
   invite_url: "/about/#invite"
-  cv: "/assets/files/zuzanna-dedyk-cv.pdf"
+  # CV: empty = no CV link anywhere (12 Dec 2026: old CV taken off until the
+  # new December version is ready; it is kept in _private/later/cv/).
+  # When ready: put it in assets/files/ and set cv: "/assets/files/zuzanna-dedyk-cv.pdf"
+  cv: ""
   linkedin: "https://www.linkedin.com/in/zuzanna-dedyk-3649b218a"
   instagram: "zuzanna.dedyk"
 

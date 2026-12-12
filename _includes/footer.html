@@ -13,7 +13,8 @@
       {% if site.author.google_scholar != "" %}<li><a href="{{ site.author.google_scholar }}" rel="noopener">Google Scholar</a></li>{% endif %}
       {% if site.author.orcid != "" %}<li><a href="{{ site.author.orcid }}" rel="noopener">ORCID</a></li>{% endif %}
       {% if site.author.linkedin != "" %}<li><a href="{{ site.author.linkedin }}" rel="noopener">LinkedIn</a></li>{% endif %}
-      <li><a href="{{ site.author.cv | relative_url }}">CV (PDF)</a></li>
+      {% comment %} CV link only when _config.yml has a CV address (author.cv). {% endcomment %}
+      {% if site.author.cv != "" %}<li><a href="{{ site.author.cv | relative_url }}">CV (PDF)</a></li>{% endif %}
     </ul>
     <p class="footer__copy">© {{ site.time | date: '%Y' }} {{ site.author.name }}</p>
   </div>
