@@ -35,7 +35,7 @@ layout: default
          without the key (same trick as the Teaching list). {% endcomment %}
       {% capture entries %}
         {%- for w in site.writing -%}
-          {%- capture tag -%}{{ w.outlet_full | default: w.outlet }}{%- if w.year != "" -%}, {{ w.year }}{%- endif -%}{%- endcapture -%}
+          {%- capture tag -%}{{ w.outlet_full | default: w.outlet }}{%- if w.year != "" -%}, {{ w.year }}{%- endif -%}{%- if w.published == false -%}{{ " (preview only)" }}{%- endif -%}{%- endcapture -%}
           {{- w.year | default: "0000" -}}|{{- w.path | split: "/" | last -}}|{%- include tile.html item=w tag=tag level=2 -%}@@ITEM@@
         {%- endfor -%}
       {% endcapture %}

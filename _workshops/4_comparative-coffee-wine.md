@@ -48,7 +48,6 @@ cover_image: "assets/images/photos/cupping-flavour-wheel.jpg"
 cover_alt: "Hands holding a coffee cup above a flavour wheel and tasting sheets"
 photos:
   - { src: "assets/images/photos/cupping-flavour-wheel.jpg", alt: "Hands holding a coffee cup above a flavour wheel and tasting sheets" }
-  - { src: "assets/images/photos/donders-2026-cups.jpg", alt: "Coffee being poured into rows of tasting cups" }
 # Past deliveries ("Where I have taught this") now live in
 # _data/events.yml: an event lists this page under "workshops".
 to_confirm: []   # takeaways and outlines approved (Dec 2026)

@@ -7,12 +7,18 @@
 title: "Hvar. Wino musi zostać z matką"
 description: "After more than 20 years of visiting Hvar, Zuzanna Dedyk looks at the Croatian island as a place of wine, its 2,400-year heritage and the knowledge now under threat."
 permalink: /writing/hvar-wino-musi-zostac-z-matka/
+# published: false = READY BUT NOT LIVE. Jekyll leaves this article out of the
+# live site (no page, no tile, not in the sitemap). Your local preview still
+# shows it, because the preview runs with --unpublished. When the article is
+# online: add its address to "link" and delete this line.
+published: false
 link: ""                 # add the address once the article is online
 year: "2026"
 outlet: "Trybuszon"
 outlet_full: "Kwartalnik Trybuszon"
 issue: "no. 19"
-cover_image: ""          # picture still to choose (Hvar photos are in _private/photos/other/)
+cover_image: "assets/images/photos/writing-hvar.jpg"    # photo credit still to add (TO-RESOLVE Q22)
+image_alt: "Wine bottles and glasses on a wooden table outdoors, with the Hvar hills behind"
 ---
 
 ## Hvar: Wine Must Stay with the Mother

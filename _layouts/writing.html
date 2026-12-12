@@ -16,12 +16,12 @@ layout: default
 
   <header class="item__header">
     {% comment %} e.g. "Kwartalnik Trybuszon, no. 16, 2026" (issue is optional) {% endcomment %}
-    <p class="tag">{{ page.outlet_full | default: page.outlet }}{% if page.issue %}, {{ page.issue }}{% endif %}{% if page.year != "" %}, {{ page.year }}{% elsif dev %} <span class="dev-note">year?</span>{% endif %}</p>
+    <p class="tag">{{ page.outlet_full | default: page.outlet }}{% if page.issue %}, {{ page.issue }}{% endif %}{% if page.year != "" %}, {{ page.year }}{% elsif dev %} <span class="dev-note">year?</span>{% endif %}{% if dev and page.published == false %} <span class="dev-note">ready, not on the live site yet (published: false)</span>{% endif %}</p>
     <h1 class="item__title">{{ page.title }}</h1>
   </header>
 
   {% if pic and pic != "" %}
-  <div class="item__media"><img src="{{ pic | relative_url }}" alt=""></div>
+  <div class="item__media"><img src="{{ pic | relative_url }}" alt="{{ page.image_alt | default: '' }}"></div>
   {% endif %}
 
   <div class="item__body">

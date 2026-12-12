@@ -47,7 +47,7 @@ cover_image: "assets/images/photos/lyon-2025-talk-wine.jpg"
 cover_alt: "Zuzanna Dedyk speaking on stage with a glass of wine in Lyon, 2025"
 photos:
   - { src: "assets/images/photos/lyon-2025-talk-wine.jpg", alt: "Zuzanna Dedyk speaking on stage with a glass of wine in Lyon, 2025" }
-  - { src: "assets/images/photos/institut-lyfe-kitchen.jpg", alt: "Zuzanna Dedyk preparing a session in the Institut Lyfe sensory kitchen, under a slide titled Sensory Lexicon" }
+  - { src: "assets/images/photos/luso-2026-retreat-room.jpg", alt: "A quiet room with a framed drawing and a small table, set up for a wine session, Luso, 2026" }
 # Past deliveries ("Where I have taught this") now live in
 # _data/events.yml: an event lists this page under "workshops".
 to_confirm: []   # takeaways and outlines approved (Dec 2026)

@@ -132,7 +132,9 @@ a:hover { color: var(--color-lapis-dark); }
 .page-intro__title { font-size: var(--text-h1); }
 .page-intro__text { max-width: var(--measure); }
 .page-intro__lead { font-family: var(--font-display); font-size: var(--text-h3); line-height: 1.35; margin-bottom: var(--space-2); }
-.page-intro__text p:last-child { color: var(--color-text-muted); }
+/* Every paragraph under the large question is muted (one tone), so an intro
+   with two paragraphs (Research) reads as one block. */
+.page-intro__text p:not(.page-intro__lead) { color: var(--color-text-muted); }
 .page-intro .button { justify-self: start; }
 
 /* Buttons: wine, the site's one "action" colour. */
@@ -193,6 +195,9 @@ a:hover { color: var(--color-lapis-dark); }
 }
 @media (max-width: 1023px) { .tile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 599px)  { .tile-grid { grid-template-columns: 1fr; } }
+/* Three across instead of four (Teaching page workshops, Dec 2026):
+   larger photos. Only on wide screens; tablets and phones keep 2 and 1. */
+@media (min-width: 1024px) { .tile-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .tile__link { display: block; color: var(--color-text); text-decoration: none; }
 .tile__media { aspect-ratio: 1 / 1; overflow: hidden; background: var(--color-surface); margin-bottom: var(--space-3); }

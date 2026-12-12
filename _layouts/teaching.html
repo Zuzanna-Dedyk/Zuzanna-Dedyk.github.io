@@ -47,7 +47,7 @@ layout: default
     <h2 class="section__title" id="workshops-heading">Workshops</h2>
     {% comment %} Hide preview-only items (e.g. drafts) on the live site. {% endcomment %}
     {% assign workshops = site.workshops | sort: "order" %}
-    <ul class="tile-grid" data-filterable>
+    <ul class="tile-grid tile-grid--three" data-filterable>
       {% for w in workshops %}
         {% if w.preview_only and jekyll.environment != "development" %}{% continue %}{% endif %}
         {% include tile.html item=w %}

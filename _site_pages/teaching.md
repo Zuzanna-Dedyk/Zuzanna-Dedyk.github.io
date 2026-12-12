@@ -14,8 +14,8 @@ redirect_from: /events/
 # Used by search engines and link previews (≈150 characters).
 description: "Workshops and talks by Zuzanna Dedyk on how the brain builds flavour, for scientists, sensory professionals and the coffee and wine industries."
 
-# Intro, split so the first sentence can be set large and the rest
-# smaller (same wording as before, only the layout changes).
-intro_lead: "Ideas are best understood when they can be experienced."
-intro_body: "Alongside my research, I regularly deliver invited talks, hands-on workshops and masterclasses for scientists, sensory professionals, educators and the coffee and wine industries. My sessions bridge cognitive neuroscience with real-world sensory practice, combining scientific evidence with interactive tasting experiences."
+# Intro: your final text (12 Dec 2026). First sentence set large
+# (intro_lead), the rest below it.
+intro_lead: "Flavour is easier to understand when you can taste it."
+intro_body: "The talks, workshops and masterclasses listed here combine research on flavour perception and expertise with guided tastings. They are designed for scientists, educators, and coffee and wine professionals, and each is adapted to its audience, from a short talk to a hands-on workshop."
 ---

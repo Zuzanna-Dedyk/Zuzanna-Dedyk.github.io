@@ -37,5 +37,8 @@ cover_image: "assets/images/photos/ecro-2026-facilitating.jpg"
 cover_alt: "Zuzanna Dedyk facilitating the ECRO 2026 coffee workshop, with tasting cups on the table"
 photos:
   - { src: "assets/images/photos/ecro-2026-facilitating.jpg", alt: "Zuzanna Dedyk facilitating the ECRO 2026 coffee workshop, with tasting cups on the table" }
+  - { src: "assets/images/photos/ecro-2026-discussion.jpg", alt: "Zuzanna Dedyk discussing a scoring sheet with participants at ECRO 2026" }
+  - { src: "assets/images/photos/ecro-2026-group.jpg", alt: "Participants standing in a circle around Zuzanna Dedyk at the ECRO 2026 workshop" }
+  - { src: "assets/images/photos/ecro-2026-scoring-slide.jpg", alt: "Zuzanna Dedyk in silhouette in front of a projected coffee scoring form, ECRO 2026" }
 to_confirm: [takeaways, at_a_glance]   # proposals: yellow notes in the local preview
 ---

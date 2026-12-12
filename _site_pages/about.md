@@ -34,9 +34,9 @@ affiliations:
 # --------------------------------------------------------------
 context_photos:
   - { src: "assets/images/photos/judging-turkey-2026.jpg", caption: "Judging, Brewers Cup, Turkey, 2026", alt: "Zuzanna Dedyk smelling a cup of coffee at a competition judging table in Turkey" }
-  - { src: "assets/images/photos/judging-ireland-2025.jpg", caption: "Judging, Irish Brewers Cup, 2025", alt: "Zuzanna Dedyk smelling a cup with a clipboard under her arm at the Irish Brewers Cup" }
-  - { src: "assets/images/photos/gdr-o3-2025-coffee.jpg", caption: "Teaching, GDR O3 annual meeting, 2025", alt: "Zuzanna Dedyk at a table of coffee bags and cups, leading a coffee tasting" }
-  - { src: "assets/images/photos/donders-2026-seminar.jpg", caption: "Seminar, Donders Institute, Nijmegen, 2026", alt: "Zuzanna Dedyk standing in a seminar room set up for a coffee tasting" }
+  - { src: "assets/images/photos/izmir-2026-lab-prep.jpg", caption: "Preparing a coffee masterclass, Izmir, 2026", alt: "Zuzanna Dedyk and a participant in blue gloves preparing tasting glasses in Izmir" }
+  - { src: "assets/images/photos/judging-izmir-2025-cezve.jpg", caption: "Judging, Izmir, 2025", alt: "Zuzanna Dedyk with a clipboard tasting from a cup at a competition stage in Izmir" }
+  - { src: "assets/images/photos/hvar-2026-about.jpg", caption: "Hvar, Croatia, 2026", alt: "Zuzanna Dedyk smiling with a glass of red wine at an outdoor table of wine bottles on Hvar" }
 
 # --------------------------------------------------------------
 # INVITE SECTION at the bottom of this page (moved from Contact).
@@ -62,8 +62,8 @@ invite_text: "I'm always happy to hear from researchers, educators, and coffee o
   It will render as a large, set-apart quote automatically.
 -->
 
-Cognitive neuroscientist and PhD researcher exploring how the brain constructs, organises, and remembers flavour. My research sits at the intersection of cognitive neuroscience, sensory science, and computational modelling, combining behavioural experiments with graph theory, representational similarity analysis, and inverse multidimensional scaling to study how sensory experiences become structured mental representations. Using wine and coffee as model systems, I investigate how learning and expertise shape the cognitive maps that support perception, memory, categorisation, and decision-making.
+Cognitive neuroscientist and PhD researcher studying how people perceive, organise and remember flavour. Her work brings together sensory science, cognitive psychology and quantitative modelling. She combines behavioural experiments with similarity-based and network-based analyses to describe how flavour knowledge is structured, and how that structure changes with expertise. Wine and coffee are her model systems. Both are complex sensory products, and both have communities of highly trained tasters. This makes them ideal for asking how expertise reshapes the way flavour is organised in the mind.
 
-My academic path began with a simple question: why can two people taste the same thing yet experience it so differently? That curiosity led from studying neurobiology at Jagiellonian University, to cognitive neuroscience at the Donders Institute, and now to a PhD conducted across the Champalimaud Foundation, Institut Lyfe Research Center, and Université PSL.
+It all started with a cup of coffee and a simple question: what actually happens when we perceive its flavour? Following that question led her from neurobiology at Jagiellonian University to cognitive neuroscience at the Donders Institute, and now to a PhD carried out jointly at the Champalimaud Foundation, the Institut Lyfe Research Center and Université PSL.
 
-Beyond academia, I work closely with the wine and specialty coffee communities as an international sensory judge, educator, and workshop leader. Connecting laboratory research with professional practice allows me to test scientific questions against real-world expertise while translating insights from cognitive neuroscience into practical tools for sensory professionals. Across both research and practice, I seek to understand the principles by which complex sensory experiences become structured knowledge.
+Beyond academia, she works with the wine and specialty coffee communities as an educator and sensory judge. This work goes both ways. Professional tasting keeps her research questions grounded in real expertise, and research from cognitive science offers new ways to think about how tasters are trained and how sensory evaluation is done. Across both, the aim is to understand how experience shapes what we taste and how we make sense of it.

@@ -15,9 +15,9 @@ role: "Workshop Lead"
 location: "Nijmegen, the Netherlands"
 audience: "Olfaction researchers and neuroscientists"
 date: 2026-05-13
-cover_image: "assets/images/photos/donders-2026-seminar.jpg"
-feature_image: "assets/images/photos/donders-2026-prep.jpg"
-image_alt: "Zuzanna Dedyk and a colleague preparing coffee for the tasting at the Donders seminar"
+cover_image: "assets/images/photos/donders-2026-talk.jpg"
+feature_image: "assets/images/photos/donders-2026-seminar.jpg"
+image_alt: "Zuzanna Dedyk standing in a seminar room set up for a coffee tasting"
 abstract: "An interactive workshop inviting olfaction researchers to evaluate specialty coffee using professional judging protocols — surfacing the vocabulary gap between trained sensory judges and scientists, and what it reveals about the limits of laboratory-controlled sensory science."
 ---
 I led this workshop for the Donders Focus Group on Olfaction in Cognition, Brain, and Behaviour, inviting neuroscientists and olfaction researchers to evaluate specialty coffee using the same protocols professional judges use in competition. The premise was simple: give people trained to study perception a chance to navigate sensory complexity in real time, with real stimuli, under real constraints.

@@ -43,16 +43,17 @@ outline:
   - { step: "Adaptation and fatigue across a flight", minutes: 25 }
   - { step: "Guided cupping and discussion", minutes: 45 }
 # Photos: web copies made with tools/prepare_photo.py (no metadata).
-cover_image: "assets/images/photos/izmir-2026-tasting-group.jpg"
+cover_image: "assets/images/photos/izmir-2026-teaching-smile.jpg"
 cover_alt: "Zuzanna Dedyk tasting from a spoon among participants at a coffee workshop in Izmir, 2026"
 photos:
-  - { src: "assets/images/photos/izmir-2026-tasting-group.jpg", alt: "Zuzanna Dedyk tasting from a spoon among participants at a coffee workshop in Izmir, 2026" }
-  - { src: "assets/images/photos/izmir-2026-tasting.jpg", alt: "Zuzanna Dedyk slurping from a cupping spoon in Izmir, 2026" }
+  - { src: "assets/images/photos/izmir-2026-teaching-smile.jpg", alt: "Zuzanna Dedyk smiling while teaching a flavour workshop in Izmir, 2026" }
+  - { src: "assets/images/photos/izmir-2026-banner.jpg", alt: "Workshop banner and rows of smell jars in Izmir, 2026" }
+  - { src: "assets/images/photos/izmir-2026-participants.jpg", alt: "Participants laughing and taking notes during the Izmir workshop, 2026" }
+  - { src: "assets/images/photos/izmir-2026-tasting-stations.jpg", alt: "Zuzanna Dedyk moving between participants at the tasting stations in Izmir, 2026" }
+  - { src: "assets/images/photos/izmir-2026-spoon-detail.jpg", alt: "A gloved hand holding a tasting spoon over a white table" }
   - { src: "assets/images/photos/izmir-2026-participants-tasting.jpg", alt: "Participants in aprons tasting and scoring coffee in Izmir, 2026" }
-  - { src: "assets/images/photos/dublin-2025-workshop.jpg", alt: "Zuzanna Dedyk presenting a slide on smell and taste anatomy in Dublin, 2025" }
-  - { src: "assets/images/photos/dublin-2025-cupping.jpg", alt: "Participants cupping coffee during the Dublin workshop, 2025" }
-  - { src: "assets/images/photos/athens-2024-coffee-talks.jpg", alt: "Audience at a sensory neuroscience workshop on the Coffee Talks stage in Athens, 2024" }
-  - { src: "assets/images/photos/iasi-2024-workshop.jpg", alt: "Zuzanna Dedyk guiding participants at a tasting table in Iasi, 2024" }
+  - { src: "assets/images/photos/izmir-2026-aroma-samples.jpg", alt: "Small glass bottles of aroma samples with blue caps on a white table" }
+  - { src: "assets/images/photos/izmir-2026-tasting-notes.jpg", alt: "A participant's handwritten tasting notes on a red clipboard, Izmir, 2026" }
 # Past deliveries ("Where I have taught this") now live in
 # _data/events.yml: an event lists this page under "workshops".
 to_confirm: []   # takeaways and outlines approved (Dec 2026)

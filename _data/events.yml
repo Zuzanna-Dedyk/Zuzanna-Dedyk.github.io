@@ -110,6 +110,18 @@
   categories: [coffee, science]
   summary: ""
 
+- date: "2025-05-07"
+  title: "Factors Influencing Flavour Perception in Wine Tasting: Neurophysiology of Tasting"
+  type: "Invited industry seminar"
+  host: "Sogrape Wines"
+  city: "Porto"
+  country: "Portugal"
+  categories: [wine]
+  summary: "An industry seminar on neuroenology, exploring how the brain constructs wine flavour and how sensory neuroscience can inform professional tasting, evaluation, and expertise development."
+  workshops: ["/teaching/sensory-neuroscience-for-wine-professionals/"]
+  # Was a page of its own (_talks/1_porto-talk.md) until 12 Dec 2026; its essay
+  # is now kept in _private/TO-RESOLVE.md (P1) until you decide where it goes.
+
 - date: "2025-03"
   title: "Sensory Neuroscience Master Class"
   type: "Masterclass"
