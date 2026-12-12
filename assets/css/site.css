@@ -446,6 +446,9 @@ details[open] .event__toggle::before { content: "−"; }
   padding-top: var(--space-7);
 }
 .feature__media img, .feature__media .tile__placeholder { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* A research figure is fitted whole inside the box instead of cropped
+   (its background is the same gallery white as the page, so no edge shows). */
+.feature__media--figure img { object-fit: contain; }
 .feature__title { font-size: var(--text-h2); margin: var(--space-2) 0 var(--space-1); }
 .feature__years { color: var(--color-text-muted); font-size: var(--text-sm); }
 .feature__text p:not(.tag):not(.feature__years) { max-width: var(--measure); }
@@ -561,3 +564,12 @@ details[open] .event__toggle::before { content: "−"; }
 .item__visual { margin: 0; }
 .item__visual img, .item__visual .item__placeholder { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .item__visual figcaption { color: var(--color-text-muted); font-size: var(--text-sm); margin-top: var(--space-2); max-width: var(--measure); }
+
+/* The moving figure at the top of a project page (e.g. Olfactory Expertise
+   Framework, drawn by assets/js/framework.js). The figure sizes itself to the
+   page width; the rules below only stop the generic ".item__media img" rule
+   from cropping the no-JavaScript picture, and style the caption like the
+   other figure captions. */
+.project-figure { margin: 0; }
+.project-figure img { aspect-ratio: auto; height: auto; max-height: none; object-fit: contain; }
+.project-figure figcaption { color: var(--color-text-muted); font-size: var(--text-sm); margin-top: var(--space-2); max-width: var(--measure); }

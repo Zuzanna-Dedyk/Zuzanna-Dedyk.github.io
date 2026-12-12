@@ -29,7 +29,12 @@ layout: default
   </header>
 
   <div class="item__media">
-    {% if page.image and page.image != "" %}
+    {% comment %} figure: "olfactory-framework" shows the moving figure here
+       instead of the still image (the still image is still used for the
+       Research tile, the Home box and link previews). {% endcomment %}
+    {% if page.figure == "olfactory-framework" %}
+      {% include figure-olfactory-framework.html %}
+    {% elsif page.image and page.image != "" %}
       <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
     {% else %}
       <div class="tile__placeholder item__placeholder" aria-hidden="true">{% if dev %}<span class="dev-note">Research figure or photo to choose</span>{% endif %}</div>

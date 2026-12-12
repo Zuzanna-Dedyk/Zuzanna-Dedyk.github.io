@@ -48,9 +48,12 @@ layout: default
   {% assign fp = site.projects | where: "title", page.featured_project | first %}
   {% if fp %}
   <section class="feature" aria-labelledby="feature-heading">
-    <div class="feature__media">
+    {% comment %} A project with a research figure ("figure:" in its front matter)
+       gets feature__media--figure, so the figure is shown whole, not cropped. {% endcomment %}
+    <div class="feature__media{% if fp.figure %} feature__media--figure{% endif %}">
       {% if fp.image and fp.image != "" %}
-        <img src="{{ fp.image | relative_url }}" alt="" loading="lazy">
+        {% comment %} The picture's own description (image_alt), if the project has one. {% endcomment %}
+        <img src="{{ fp.image | relative_url }}" alt="{{ fp.image_alt | default: '' }}" loading="lazy">
       {% else %}
         <div class="tile__placeholder" aria-hidden="true">{% if dev %}<span class="dev-note">Research figure to choose</span>{% endif %}</div>
       {% endif %}

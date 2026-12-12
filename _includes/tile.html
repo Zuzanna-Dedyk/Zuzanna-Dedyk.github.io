@@ -40,9 +40,13 @@
   <a class="tile__link" href="{{ item.url | relative_url }}">
     <div class="tile__media">
       {% if pic and pic != "" %}
-        {% comment %} alt="" because the title below already names the tile;
-           screen readers would otherwise read the same thing twice. {% endcomment %}
-        <img src="{{ pic | relative_url }}" alt="" loading="lazy">
+        {% comment %} Usually alt="" because the title below already names the
+           tile; screen readers would otherwise read the same thing twice.
+           Exception: when the picture is the item's "image" and it has an
+           "image_alt" (a description of the picture, e.g. a research figure),
+           that description is read out. {% endcomment %}
+        {% assign pic_alt = "" %}{% if pic == item.image and item.image_alt %}{% assign pic_alt = item.image_alt %}{% endif %}
+        <img src="{{ pic | relative_url }}" alt="{{ pic_alt }}" loading="lazy">
       {% else %}
         <div class="tile__placeholder" aria-hidden="true">
           {% if jekyll.environment == "development" %}<span class="dev-note">Photo or figure to choose</span>{% endif %}

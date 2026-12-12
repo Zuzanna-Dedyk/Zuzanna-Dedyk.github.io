@@ -1,0 +1,26 @@
+{% comment %}
+  _includes/figure-olfactory-framework.html
+  The moving Olfactory Expertise Framework figure (made-up data).
+  Used by _layouts/project.html when a project's front matter says
+  figure: "olfactory-framework". Copied from embed-snippet.html; only the
+  file paths were changed to where the files live in this site:
+    script  assets/js/framework.js
+    images  assets/images/figures/olfactory-expertise-framework/
+  HOW IT WORKS: framework.js finds the <div data-fig="olfactory-framework">
+  and draws the figure inside it. It plays once when the figure scrolls
+  into view, then shows a "Replay" link. The <noscript> picture is the
+  final frame, for visitors without JavaScript (and for search engines).
+  "defer" means the script runs after the page has loaded, so it never
+  slows down the first view of the text.
+{% endcomment %}
+{% assign fig_dir = '/assets/images/figures/olfactory-expertise-framework/' %}
+<figure class="project-figure">
+  <div data-fig="olfactory-framework">
+    <noscript><img src="{{ fig_dir | append: 'framework-figure-3x2.png' | relative_url }}" width="1200" height="800"
+      alt="Schematic with made-up data: five people, A to E, followed across five measurements on two axes, semantic knowledge and performative skill. Each changes in a different way; E barely changes."></noscript>
+  </div>
+  <figcaption>Schematic with made-up data. Five people (A–E) placed on two dimensions, semantic knowledge
+    and performative skill, then followed across five measurements (t<sub>1</sub>–t<sub>5</sub>).
+    Each person changes in a different way; E barely changes.</figcaption>
+</figure>
+<script src="{{ '/assets/js/framework.js' | relative_url }}" defer></script>

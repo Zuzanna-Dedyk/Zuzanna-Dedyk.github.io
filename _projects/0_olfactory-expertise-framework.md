@@ -15,8 +15,13 @@ timeline: "2025 – present"
 status: "In preparation"
 # One line under the tile on the Research page.
 caption: "What makes someone an olfactory expert, and how could we measure it?"
-image: ""          # figure to choose later
-image_alt: ""
+# Still square picture: used on the Research tile, the Home "Current
+# project" box and in link previews (when the page is shared).
+image: "/assets/images/figures/olfactory-expertise-framework/framework-tile-1x1.png"
+image_alt: "Schematic of five people's paths across five measurements"
+# The moving figure shown at the top of the project page
+# (see _includes/figure-olfactory-framework.html).
+figure: "olfactory-framework"
 collaborators: "Qian Janice Wang, Ilja Croijmans, Jane Plailly, PI Anne-Lise Saive"
 institutions: "Institut Lyfe Research and Innovation Center; Champalimaud Foundation; CHArt Laboratory, EPHE-PSL; University of Copenhagen; Radboud University and Donders Institute; Université Lyon 1 (CNRS, Lyon Neuroscience Research Center, SMELL team)"
 question: "What does it mean to be an olfactory expert?"
