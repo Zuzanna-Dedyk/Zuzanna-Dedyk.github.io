@@ -19,4 +19,4 @@ image_alt: "Poster for the Sensory Symphony seminar at Institut Lyfe"
 abstract: "An invited interdisciplinary seminar examining the cognitive and linguistic mechanisms underlying flavour perception and sensory expertise."
 ---
 
-An invited seminar exploring how language, cognition, and multisensory perception shape flavour experiences across coffee, wine, and perfume. Together with Dr. Ilja Croijmans, we discussed the cognitive mechanisms underlying coffee sensory analysis and how scientific research can deepen our understanding of flavour communication, expertise, and sensory evaluation.
+An invited seminar exploring how language, cognition, and multisensory perception shape flavour experiences across coffee, wine, and perfume. Together with Dr Ilja Croijmans, we discussed the cognitive mechanisms underlying coffee sensory analysis and how scientific research can deepen our understanding of flavour communication, expertise, and sensory evaluation.
