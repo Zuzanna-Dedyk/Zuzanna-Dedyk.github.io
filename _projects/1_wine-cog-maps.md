@@ -7,6 +7,16 @@ permalink: /research/cognitive-maps-of-flavour/
 redirect_from: /projects/1_wine-cog-maps/
 image: "assets/images/photos/porto-2025-sogrape.jpg"
 image_alt: "A row of empty wine glasses on a dark table by a window overlooking Porto"
+# Shape of the photo frame at the top of the project page. The default is
+# 16:9 (wide); 3:2 is a little taller, so every wine glass fits top to
+# bottom with some space around it.
+image_ratio: "3 / 2"
+# Which part of the photo stays visible in that frame: "50% 84%" = centred
+# left-right, and 84% of the way down, where the wine glasses are.
+image_position: "50% 84%"
+# The animated square figure in the Research page tile
+# (see _includes/figure-cogmaps-tile.html).
+tile_figure: "cogmaps"
 summary: "Cognitive Maps of Flavour explores how expertise shapes the internal representations that guide perception and decision-making. Using wine tasting as a naturalistic model system, this project combines sensory science, cognitive neuroscience, and computational modelling to investigate how experts and novices organise complex flavour experiences into structured cognitive maps."
 collaborators: "Jeremie Lafraire, Zachary Mainen, Anne-Lise Saive"
 timeline: "2024 – present"

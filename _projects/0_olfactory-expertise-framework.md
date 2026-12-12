@@ -22,6 +22,9 @@ image_alt: "Schematic of five people's paths across five measurements"
 # The moving figure shown at the top of the project page
 # (see _includes/figure-olfactory-framework.html).
 figure: "olfactory-framework"
+# Its animated square version in the Research tile and the Home
+# "Current project" box (see _includes/figure-olfactory-framework-tile.html).
+tile_figure: "olfactory-framework"
 collaborators: "Qian Janice Wang, Ilja Croijmans, Jane Plailly, PI Anne-Lise Saive"
 institutions: "Institut Lyfe Research and Innovation Center; Champalimaud Foundation; CHArt Laboratory, EPHE-PSL; University of Copenhagen; Radboud University and Donders Institute; Université Lyon 1 (CNRS, Lyon Neuroscience Research Center, SMELL team)"
 question: "What does it mean to be an olfactory expert?"

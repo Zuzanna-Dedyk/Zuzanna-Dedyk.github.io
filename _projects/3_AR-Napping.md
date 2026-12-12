@@ -9,7 +9,15 @@ permalink: /research/aura-napping-table/
 redirect_from:
   - /projects/3_AR-Napping/
   - /research/ar-napping-table/
-# Rothko-style placeholder image deleted (Dec 2026); photo or research figure to choose.
+# Still picture of the drawing: used for link previews (when the page is shared).
+image: "/assets/images/figures/aura-napping-table/aura-tile-1x1.png"
+image_alt: "Technical drawing of the AURA napping table"
+# The moving technical drawing at the top of the project page
+# (see _includes/figure-aura.html) ...
+figure: "aura"
+# ... and its square, text-free version in the Research page tile
+# (see _includes/figure-aura-tile.html).
+tile_figure: "aura"
 summary: "AURA Napping Table - validation of a new generation of sensory evaluation tools by combining augmented reality, computer vision, and projective mapping. By tracking the temporal dynamics of product exploration and decision-making, this project extends traditional sensory methods beyond static perceptual maps towards dynamic models of how sensory representations are constructed."
 collaborators: "Jessica Ouedraogo, Mathieu Zenman, PI Guillaume Lavoué, PI Anne-Lise Saive"
 timeline: "2026 – present"

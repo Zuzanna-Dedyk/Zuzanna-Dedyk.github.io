@@ -51,7 +51,14 @@ layout: default
     {% comment %} A project with a research figure ("figure:" in its front matter)
        gets feature__media--figure, so the figure is shown whole, not cropped. {% endcomment %}
     <div class="feature__media{% if fp.figure %} feature__media--figure{% endif %}">
-      {% if fp.image and fp.image != "" %}
+      {% if fp.tile_figure %}
+        {% comment %} Animated square figure (plays once, no Replay link).
+           Clicking it opens the project page, like a Research tile.
+           tabindex="-1": keyboard users skip it, because the
+           "About the project" link below already goes to the same page. {% endcomment %}
+        {% capture fp_fig_file %}figure-{{ fp.tile_figure }}-tile.html{% endcapture %}
+        <a class="feature__figure-link" href="{{ fp.url | relative_url }}" tabindex="-1">{% include {{ fp_fig_file }} %}</a>
+      {% elsif fp.image and fp.image != "" %}
         {% comment %} The picture's own description (image_alt), if the project has one. {% endcomment %}
         <img src="{{ fp.image | relative_url }}" alt="{{ fp.image_alt | default: '' }}" loading="lazy">
       {% else %}

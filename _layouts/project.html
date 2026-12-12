@@ -29,13 +29,23 @@ layout: default
   </header>
 
   <div class="item__media">
-    {% comment %} figure: "olfactory-framework" shows the moving figure here
-       instead of the still image (the still image is still used for the
-       Research tile, the Home box and link previews). {% endcomment %}
-    {% if page.figure == "olfactory-framework" %}
-      {% include figure-olfactory-framework.html %}
+    {% comment %} MOVING FIGURES. figure: "olfactory-framework" (or "cogmaps")
+       loads _includes/figure-<name>.html. By default the figure takes the
+       place of the image here, at the top of the page. With
+       figure_place: "below-summary" the image stays here and the figure
+       appears under the summary instead (see further down). {% endcomment %}
+    {% capture fig_file %}figure-{{ page.figure }}.html{% endcapture %}
+    {% if page.figure and page.figure_place != "below-summary" %}
+      {% include {{ fig_file }} %}
     {% elsif page.image and page.image != "" %}
-      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+      {% comment %} Optional crop settings in the front matter:
+         image_position  which part of the photo stays in view, e.g. "50% 84%"
+                         keeps the lower part of a tall photo visible.
+         image_ratio     frame shape instead of the default 16:9, e.g. "3 / 2".
+                         It also lifts the usual height cap (70% of the
+                         screen), so the chosen shape is always kept. {% endcomment %}
+      {% capture img_style %}{% if page.image_position %}object-position: {{ page.image_position }};{% endif %}{% if page.image_ratio %} aspect-ratio: {{ page.image_ratio }}; max-height: none;{% endif %}{% endcapture %}
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}"{% if img_style != "" %} style="{{ img_style | strip }}"{% endif %}>
     {% else %}
       <div class="tile__placeholder item__placeholder" aria-hidden="true">{% if dev %}<span class="dev-note">Research figure or photo to choose</span>{% endif %}</div>
     {% endif %}
@@ -45,6 +55,9 @@ layout: default
     {% if page.subtitle %}<h2 class="item__subtitle">{{ page.subtitle }}</h2>{% endif %}
     {% if page.question %}<p class="item__question">{{ page.question }}</p>{% endif %}
     {% if page.summary %}<p class="item__lead">{{ page.summary }}</p>{% endif %}
+
+    {% comment %} Moving figure under the summary (figure_place: "below-summary"). {% endcomment %}
+    {% if page.figure and page.figure_place == "below-summary" %}<div class="item__figure">{% include {{ fig_file }} %}</div>{% endif %}
 
     {% comment %} Main text open on the page (content_open: true) {% endcomment %}
     {% if page.content_open %}<div class="prose">{{ content }}</div>{% endif %}

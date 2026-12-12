@@ -1,0 +1,18 @@
+{% comment %}
+  _includes/load-script.html
+  Adds a <script> tag ONCE per page, even if several figures on the page
+  ask for the same script (e.g. a tile and a big figure).
+  Use:  {% include load-script.html src="/assets/js/framework.js" %}
+        {% include load-script.html src="/assets/js/cogmaps-data.js" defer=false %}
+  HOW: "loaded_scripts" is a running list of the scripts already written
+  on this page. If src is not in it yet, the tag is written and src added.
+  defer (the default) runs the script after the whole page has loaded, so
+  every figure on the page exists when the script looks for them.
+  defer=false runs it immediately (needed for cogmaps-data.js, which must
+  be ready before cogmaps.js runs).
+{% endcomment %}
+{% assign marker = include.src | append: ";" %}
+{% unless loaded_scripts contains marker %}
+<script src="{{ include.src | relative_url }}"{% unless include.defer == false %} defer{% endunless %}></script>
+{% assign loaded_scripts = loaded_scripts | append: marker %}
+{% endunless %}

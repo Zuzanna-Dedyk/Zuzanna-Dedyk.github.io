@@ -1,0 +1,14 @@
+{% comment %}
+  _includes/figure-aura-tile.html
+  Block B: the same AURA drawing, square and without text, for the
+  Research page tile. Used by _includes/tile.html when a project's front
+  matter says tile_figure: "aura". It plays once when it scrolls into
+  view, with NO "Replay" link (the whole tile is already a link).
+  data-aspect="1:1" makes it square; data-labels="none" hides the text.
+{% endcomment %}
+{% assign fig_dir = '/assets/images/figures/aura-napping-table/' %}
+<div class="tile__figure" data-fig="aura" data-aspect="1:1" data-labels="none">
+  <noscript><img src="{{ fig_dir | append: 'aura-tile-1x1.png' | relative_url }}" width="600" height="600"
+    alt="Technical drawing of the AURA napping table"></noscript>
+</div>
+{% include load-script.html src="/assets/js/aura.js" %}

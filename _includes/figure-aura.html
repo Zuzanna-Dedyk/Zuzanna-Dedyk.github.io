@@ -1,0 +1,21 @@
+{% comment %}
+  _includes/figure-aura.html
+  Block A: the moving AURA Napping Table drawing, at the top of the project
+  page. Used by _layouts/project.html when the front matter says
+  figure: "aura". Copied from embed-snippet.html; only the file paths were
+  changed, and the caption was left out (as for the other two figures).
+    script  assets/js/aura.js
+    images  assets/images/figures/aura-napping-table/
+  The drawing has no background of its own: it sits on the page colour.
+  It plays once when it scrolls into view, then shows "Replay".
+  The <noscript> picture is the finished drawing, for visitors without
+  JavaScript (and for search engines).
+{% endcomment %}
+{% assign fig_dir = '/assets/images/figures/aura-napping-table/' %}
+<figure class="project-figure">
+  <div data-fig="aura">
+    <noscript><img src="{{ fig_dir | append: 'aura-drawing-final.png' | relative_url }}" width="1200" height="820"
+      alt="Technical drawing of the AURA napping table: a wooden table with a 60 by 60 cm acrylic window, cups on the window, and underneath a projector and a camera that reads a marker under each cup."></noscript>
+  </div>
+</figure>
+{% include load-script.html src="/assets/js/aura.js" %}

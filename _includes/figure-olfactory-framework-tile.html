@@ -1,0 +1,14 @@
+{% comment %}
+  _includes/figure-olfactory-framework-tile.html
+  The Olfactory Expertise Framework figure as an animated SQUARE tile, with
+  no text. Used on the Research page tile and in the Home "Current project"
+  box (front matter: tile_figure: "olfactory-framework"). It plays once
+  when it scrolls into view, with NO "Replay" link (the tile is a link).
+  The <noscript> picture is for visitors without JavaScript.
+{% endcomment %}
+{% assign fig_dir = '/assets/images/figures/olfactory-expertise-framework/' %}
+<div class="tile__figure" data-fig="olfactory-framework" data-aspect="1:1" data-labels="none">
+  <noscript><img src="{{ fig_dir | append: 'framework-tile-1x1.png' | relative_url }}" width="900" height="900"
+    alt="Schematic of five people's paths across five measurements"></noscript>
+</div>
+{% include load-script.html src="/assets/js/framework.js" %}

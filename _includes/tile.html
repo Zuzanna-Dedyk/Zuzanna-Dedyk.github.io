@@ -39,13 +39,20 @@
 <li class="tile{% if include.large %} tile--large{% endif %}" data-categories="{{ item.categories | join: ' ' }}">
   <a class="tile__link" href="{{ item.url | relative_url }}">
     <div class="tile__media">
-      {% if pic and pic != "" %}
+      {% comment %} tile_figure: "aura" puts a moving drawing in the tile
+         (_includes/figure-aura-tile.html) instead of a picture. {% endcomment %}
+      {% if item.tile_figure %}
+        {% capture tile_fig_file %}figure-{{ item.tile_figure }}-tile.html{% endcapture %}
+        {% include {{ tile_fig_file }} %}
+      {% elsif pic and pic != "" %}
         {% comment %} Usually alt="" because the title below already names the
            tile; screen readers would otherwise read the same thing twice.
-           Exception: when the picture is the item's "image" and it has an
-           "image_alt" (a description of the picture, e.g. a research figure),
-           that description is read out. {% endcomment %}
-        {% assign pic_alt = "" %}{% if pic == item.image and item.image_alt %}{% assign pic_alt = item.image_alt %}{% endif %}
+           Exception: when the picture has its own description ("image_alt"
+           for image, "cover_image_alt" for cover_image, e.g. a research
+           figure), that description is read out. {% endcomment %}
+        {% assign pic_alt = "" %}
+        {% if pic == item.image and item.image_alt %}{% assign pic_alt = item.image_alt %}{% endif %}
+        {% if pic == item.cover_image and item.cover_image_alt %}{% assign pic_alt = item.cover_image_alt %}{% endif %}
         <img src="{{ pic | relative_url }}" alt="{{ pic_alt }}" loading="lazy">
       {% else %}
         <div class="tile__placeholder" aria-hidden="true">

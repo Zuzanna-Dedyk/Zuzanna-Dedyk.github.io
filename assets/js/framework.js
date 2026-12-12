@@ -365,7 +365,8 @@
       "font:15px " + FONT_BODY + ";color:" + LAPIS.full + ";text-decoration:underline;" +
       "text-underline-offset:3px;cursor:pointer;visibility:hidden;";
     btn.addEventListener("click", function () { self.play(); });
-    this.root.appendChild(btn);
+    // Square tiles play once with no "Replay" link (a tile is usually a link itself).
+    if (this.root.getAttribute("data-aspect") !== "1:1") this.root.appendChild(btn);
     this.btn = btn;
 
     if ("IntersectionObserver" in window) {

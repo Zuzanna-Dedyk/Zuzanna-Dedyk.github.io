@@ -1,0 +1,15 @@
+{% comment %}
+  _includes/figure-cogmaps-tile.html
+  The Cognitive Maps of Flavour figure as an animated SQUARE tile, for the
+  Research page (front matter: tile_figure: "cogmaps"). It plays once when
+  it scrolls into view, with NO "Replay" link (the tile is a link).
+  cogmaps-data.js (the simulated numbers) must load before cogmaps.js,
+  so it is loaded without "defer".
+{% endcomment %}
+{% assign fig_dir = '/assets/images/figures/cognitive-maps-of-flavour/' %}
+<div class="tile__figure" data-fig="cogmaps" data-aspect="1:1">
+  <noscript><img src="{{ fig_dir | append: 'cogmaps-tile-1x1.png' | relative_url }}" width="900" height="900"
+    alt="Schematic of two aligned similarity graphs of 15 wines"></noscript>
+</div>
+{% include load-script.html src="/assets/js/cogmaps-data.js" defer=false %}
+{% include load-script.html src="/assets/js/cogmaps.js" %}
