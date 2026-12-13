@@ -4,6 +4,8 @@
   Uses <details>/<summary>: a built-in HTML element that opens and closes
   on click (or Enter/Space) with no JavaScript, and screen readers
   announce it as expandable. The "+" turns into "−" when open (CSS).
+  A row with no summary and no link is NOT expandable: it is shown as
+  plain text, without the "+".
 
   Parameters (passed in by _layouts/teaching.html):
     when        the date as it should read, e.g. "November 2026"
@@ -15,9 +17,12 @@
     draft       true = not confirmed yet (only reaches the local preview);
                 marked with a yellow "draft" note
 {% endcomment %}
-<li class="event" data-categories="{{ include.categories | join: ' ' }}">
-  <details>
-    <summary class="event__row">
+{%- comment -%} Is there anything to show when the row is opened? If not, the
+    row is plain text: no "+" and nothing to click (13 Dec 2026). {%- endcomment -%}
+{%- assign has_more = false -%}
+{%- if include.summary and include.summary != "" -%}{%- assign has_more = true -%}{%- endif -%}
+{%- if include.link and include.link != "" -%}{%- assign has_more = true -%}{%- endif -%}
+{%- capture row_inside -%}
       <span class="event__when">{{ include.when }}</span>
       <span class="event__what">
         <span class="event__title">{{ include.title }}</span>
@@ -37,6 +42,12 @@
         {%- endif -%}
       </span>
       <span class="event__type">{{ include.type }}</span>
+{%- endcapture -%}
+<li class="event" data-categories="{{ include.categories | join: ' ' }}">
+  {% if has_more %}
+  <details>
+    <summary class="event__row">
+{{ row_inside }}
       <span class="event__toggle" aria-hidden="true"></span>
     </summary>
     <div class="event__more">
@@ -44,4 +55,9 @@
       {% if include.link and include.link != "" %}<p><a href="{{ include.link | relative_url }}">{{ include.link_label }}</a></p>{% endif %}
     </div>
   </details>
+  {% else %}
+  <div class="event__row event__row--static">
+{{ row_inside }}
+  </div>
+  {% endif %}
 </li>

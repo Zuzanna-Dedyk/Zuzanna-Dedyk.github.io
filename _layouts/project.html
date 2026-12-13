@@ -5,13 +5,13 @@ layout: default
   _layouts/project.html: one research project page (every file in
   _projects/ uses it automatically).
   LAYERS: title and years -> one image -> the summary -> who and where
-  (collaborators, institutions, partners) -> "Read more" (the full text,
-  collapsed) -> links (labs, papers, websites).
+  (collaborators, institutions, partners) -> the full text (shown open
+  since 13 Dec 2026: the reader already clicked to get here, so no extra
+  "Read more" click) -> links (labs, papers, websites).
   OPTIONAL extras (used by Olfactory Expertise Framework; a project
   without them looks exactly as before):
     status      small line next to the years ("Opinion article in preparation")
     subtitle    heading above the summary;  question  the guiding question
-    content_open: true   the main text is shown, not hidden in "Read more"
     key_ideas   short list;  visuals  figures with a title and caption
     definition  shown in its own collapsed box
   Note: Latent States spells its field "institutuion"; both spellings are
@@ -59,9 +59,6 @@ layout: default
     {% comment %} Moving figure under the summary (figure_place: "below-summary"). {% endcomment %}
     {% if page.figure and page.figure_place == "below-summary" %}<div class="item__figure">{% include {{ fig_file }} %}</div>{% endif %}
 
-    {% comment %} Main text open on the page (content_open: true) {% endcomment %}
-    {% if page.content_open %}<div class="prose">{{ content }}</div>{% endif %}
-
     {% if page.key_ideas %}
     <h2 class="item__h2">Key ideas</h2>
     <ul class="item__ideas">{% for k in page.key_ideas %}<li>{{ k }}</li>{% endfor %}</ul>
@@ -101,12 +98,8 @@ layout: default
     {% endcapture %}
     {% if facts != "" and facts contains "<dt>" %}<dl class="facts item__facts">{{ facts }}</dl>{% endif %}
 
-    {% unless page.content_open %}
-    <details class="more">
-      <summary class="more__summary">Read more about the project</summary>
-      <div class="prose">{{ content }}</div>
-    </details>
-    {% endunless %}
+    {% comment %} The main text (below the second --- in the project file). {% endcomment %}
+    <div class="prose">{{ content }}</div>
 
     {% if page.links %}
     <ul class="item__links">

@@ -19,7 +19,11 @@
       The address is plain text to select, plus a "Copy address" button
       (it needs JavaScript, so it is hidden when JavaScript is off).
     {% endcomment %}
-    <p class="invite-block__email">{{ site.author.email }}</p>
+    {% comment %} <wbr> = "a line may break here if needed". Placed after the @,
+       so on narrow phones the address wraps as "name@" / "domain" instead
+       of breaking in the middle of a word. It adds no character, so
+       selecting and copying the address still gives the exact email. {% endcomment %}
+    <p class="invite-block__email">{{ site.author.email | replace: "@", "@<wbr>" }}</p>
     <p class="invite-block__copy js-only">
       <button type="button" class="button button--quiet" data-copy="{{ site.author.email }}">Copy address</button>
       <span class="invite-block__copied" aria-live="polite"></span>

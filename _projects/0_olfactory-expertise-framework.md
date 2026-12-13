@@ -29,8 +29,6 @@ collaborators: "Qian Janice Wang MW, Ilja Croijmans, Jane Plailly, Anne-Lise Sai
 institutions: "Institut Lyfe Research and Innovation Center; Champalimaud Foundation; CHArt Laboratory, EPHE–PSL; University of Copenhagen; Radboud University and Donders Institute; Université Lyon 1 (CNRS, Lyon Neuroscience Research Center, SMELL team)"
 question: "What does it mean to be an olfactory expert?"
 summary: "Most of us find smells hard to name and describe. Trained experts, such as perfumers and sommeliers, are often better at naming, imagining and comparing odours, which suggests that training changes how smells are represented in memory."
-# The main text (below the second ---) is shown open, not in "Read more".
-content_open: true
 ---
 This project asks how olfactory expertise could be defined and compared across studies and professions, and how its development could be studied over time. It brings together colleagues from sensory science, psycholinguistics and neuroscience. A fuller description will follow once the work is published.
 
