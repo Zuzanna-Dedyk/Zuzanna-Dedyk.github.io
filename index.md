@@ -29,15 +29,16 @@ portrait: "assets/images/photos/portrait-garden-wine-lapis.jpg"
 
 # --------------------------------------------------------------
 # RESEARCH INTERESTS
-# These become the cards on your homepage. Add, remove, or
-# reorder items freely — just keep the "- title:" / "description:"
-# pattern for each one. Aim for 3-6 for a clean grid.
+# Shown as one plain line of text under your bio (not links), in this
+# order, separated by commas. Also tells search engines what you work
+# on ("knowsAbout"). Keep the "- title:" pattern for each one.
+# Updated 12 Dec 2026.
 # --------------------------------------------------------------
 research_interests:
-  - title: "Flavour Perception"
-  - title: "Cognitive Maps"
-  - title: "Sensory Expertise"
-  - title: "Wine & Coffee Science"
+  - title: "Flavour perception"
+  - title: "Sensory expertise"
+  - title: "Cognitive maps"
+  - title: "Wine and coffee"
 
 # --------------------------------------------------------------
 # FACETS: the four large square tiles under the introduction.
@@ -49,7 +50,7 @@ facets:
   - title: "Research"
     url: "/research/"
     image: "assets/images/photos/research-crossmodal-tasting.jpg"
-    caption: "How the brain turns taste and smell into structured experience."
+    caption: "How people perceive, organise and remember flavour."
   - title: "Teaching"
     url: "/teaching/"
     image: "assets/images/photos/izmir-2026-teaching-smile.jpg"

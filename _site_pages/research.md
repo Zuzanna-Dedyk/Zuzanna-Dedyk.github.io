@@ -14,8 +14,9 @@ redirect_from: /publications/
 intro_lead: "How does a sip of wine or coffee become something we can recognise, describe and remember?"
 intro_body: "Flavour cannot be predicted from chemistry alone. It combines input from several senses (taste, smell and touch), and how we perceive it depends on what we bring to the cup or glass: previous experience, expectations, the words we have for what we taste, and where we direct our attention."
 intro_body_2: "The projects below ask how knowledge of flavour is organised, and how it changes with training and expertise. Drawing on cognitive neuroscience, sensory science and quantitative modelling, they examine how people perceive, organise and remember complex flavours, using wine and coffee as model systems."
-# Intro for the Publications section (moved from the old Publications page)
-publications_intro: "Research is a continuous conversation. Some ideas mature into journal articles, others begin as conference posters, invited talks or essays. Together, they trace an evolving exploration of perception, flavour and the hidden cognitive structures that shape our sensory experience."
+# Intro for the Publications section (updated 12 Dec 2026: says only what
+# the list holds). "Teaching page" and "Writing page" become links.
+publications_intro: "Journal articles and preprints. Talks and workshops are listed on the Teaching page, and essays on the Writing page."
 ---
 
 

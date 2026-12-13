@@ -1,7 +1,7 @@
 ---
 title: "Cognitive Maps of Flavour"
 # Short summary for search engines and link previews (from "summary").
-description: "Cognitive Maps of Flavour explores how expertise shapes the internal representations that guide perception and decision-making."
+description: "Cognitive Maps of Flavour asks how expertise shapes the way people organise wine flavour."
 # Web address of this project page, and its old address (still works).
 permalink: /research/cognitive-maps-of-flavour/
 redirect_from: /projects/1_wine-cog-maps/
@@ -17,32 +17,30 @@ image_position: "50% 84%"
 # The animated square figure in the Research page tile
 # (see _includes/figure-cogmaps-tile.html).
 tile_figure: "cogmaps"
-summary: "Cognitive Maps of Flavour explores how expertise shapes the internal representations that guide perception and decision-making. Using wine tasting as a naturalistic model system, this project combines sensory science, cognitive neuroscience, and computational modelling to investigate how experts and novices organise complex flavour experiences into structured cognitive maps."
-collaborators: "Jeremie Lafraire, Zachary Mainen, Anne-Lise Saive"
+summary: "Cognitive Maps of Flavour asks how expertise shapes the way people organise wine flavour. Using wine tasting as a naturalistic model of expertise, the project combines sensory science, cognitive neuroscience and quantitative modelling to compare how experts and novices group and separate wines, and whether that organisation works like a cognitive map."
+collaborators: "Jérémie Lafraire, Zachary Mainen, Anne-Lise Saive (PI)"
 timeline: "2024 – present"
 # One line under the tile on the Research page (CONTENT.md section 4).
-caption: "How does expertise transform sensory experience into structured knowledge?"
+caption: "How does expertise change the way wine flavour is organised?"
 # Links at the bottom of the project page (label = link text).
 # Institut Lyfe SCOG group: to add once its address is confirmed (O18).
 links:
   - { label: "Mainen lab, Champalimaud Foundation", url: "https://mainenlab.org" }
   - { label: "Institut Lyfe Research and Innovation Center", url: "https://research-innovation.institutlyfe.com/our-activities-science/research" }
-institutions: "Champalimaud Foundation, Lisbon; Institut Lyfe Research Center, Lyon; EPHE–PSL, Paris"
+institutions: "Champalimaud Foundation, Lisbon; Institut Lyfe Research and Innovation Center, Lyon; EPHE–PSL, Paris"
 
 ---
 ## The Art and Analytics of Wine Tasting
-### How does expertise transform sensory experience into structured knowledge?
+### How does expertise change the way wine flavour is organised?
 
-Flavour perception is not a simple readout of sensory input. It emerges from the interaction between taste, smell, memory, language, cultural learning, and prior experience. This project investigates how the human brain organises complex sensory information into meaningful cognitive spaces, using wine tasting as a naturalistic model of expertise.
+Flavour perception is not a simple readout of sensory input. It combines taste, smell and touch, and it is shaped by memory, language, cultural learning and previous experience. This project asks how people organise this complex information, using wine tasting as a naturalistic model of expertise.
 
-The central question is: how do experts and novices construct different internal maps of flavour? While experienced tasters often show remarkable agreement in describing and evaluating wines, beginners tend to rely on fragmented perceptual impressions. The underlying structure of these differences — the geometry of the cognitive spaces that guide perception and decision-making — remains largely unknown.
+Experienced tasters tend to describe wines more consistently than beginners, who rely on more scattered impressions. Much less is known about the structure behind these differences: how wines are arranged relative to one another in experts' and novices' judgements, and how that arrangement differs with training.
 
-Combining sensory science, cognitive neuroscience, and computational modelling, this doctoral project maps how wine knowledge is represented and reorganised through expertise. Participants construct perceptual and semantic maps of wines using projective mapping (Napping) techniques, generating individual representations of flavour similarity. These spatial arrangements are then analysed using representational geometry and graph-based approaches to quantify the structure, organisation, and complexity of flavour spaces.
+Participants arrange wines on a table according to how similar they find them, a method called projective mapping (Napping). They do this both by tasting (perceptual maps) and by what they know about the wines (semantic maps). Each arrangement gives an individual map of flavour similarity. These maps are then analysed with representational similarity analysis and graph-based methods, to describe how they are structured and how complex they are.
 
-By comparing experts and novices, this research aims to reveal how learning reshapes perceptual representations: whether expertise emerges through the refinement, compression, and reorganisation of sensory dimensions into more efficient cognitive maps.
+Comparing experts and novices tests whether expertise goes with a different organisation of flavour: for example, whether experts' maps are more consistent with one another, rely on fewer underlying dimensions, or group wines along different rules. A further question is whether this organisation works like a cognitive map, a structure people can *use*, for example to place an unfamiliar wine or to infer relations between wines they have not compared directly.
 
-Ultimately, this work seeks to develop a mechanistic understanding of how the brain transforms complex sensory experiences into structured knowledge — providing a framework for studying expertise across domains such as wine, coffee, and other multisensory experiences.
+The same approach can be applied to other kinds of sensory expertise, such as coffee.
 
-**Methods:** Projective Mapping (Napping), sensory evaluation, representational similarity analysis, graph theory, computational modelling, expertise research.
-
-**Collaborations:** Champalimaud Foundation — Systems Neuroscience Lab; Institut Lyfe Research Center; CHArt Lab, EPHE–PSL.
+**Methods:** projective mapping (Napping), sensory evaluation, representational similarity analysis, graph theory, quantitative modelling.

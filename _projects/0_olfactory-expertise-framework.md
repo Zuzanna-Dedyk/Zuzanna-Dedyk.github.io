@@ -25,13 +25,13 @@ figure: "olfactory-framework"
 # Its animated square version in the Research tile and the Home
 # "Current project" box (see _includes/figure-olfactory-framework-tile.html).
 tile_figure: "olfactory-framework"
-collaborators: "Qian Janice Wang, Ilja Croijmans, Jane Plailly, PI Anne-Lise Saive"
-institutions: "Institut Lyfe Research and Innovation Center; Champalimaud Foundation; CHArt Laboratory, EPHE-PSL; University of Copenhagen; Radboud University and Donders Institute; Université Lyon 1 (CNRS, Lyon Neuroscience Research Center, SMELL team)"
+collaborators: "Qian Janice Wang MW, Ilja Croijmans, Jane Plailly, Anne-Lise Saive (PI)"
+institutions: "Institut Lyfe Research and Innovation Center; Champalimaud Foundation; CHArt Laboratory, EPHE–PSL; University of Copenhagen; Radboud University and Donders Institute; Université Lyon 1 (CNRS, Lyon Neuroscience Research Center, SMELL team)"
 question: "What does it mean to be an olfactory expert?"
-summary: "Most of us find smells fleeting and hard to name. Trained experts, such as perfumers and sommeliers, appear to build more stable mental representations of odours, which let them remember, compare and describe what they smell."
+summary: "Most of us find smells hard to name and describe. Trained experts, such as perfumers and sommeliers, are often better at naming, imagining and comparing odours, which suggests that training changes how smells are represented in memory."
 # The main text (below the second ---) is shown open, not in "Read more".
 content_open: true
 ---
-This project asks how olfactory expertise could be described and compared across studies and professions, and how it develops over time. It brings together colleagues from sensory science, psychology and neuroscience. A fuller description will follow once the work is published.
+This project asks how olfactory expertise could be defined and compared across studies and professions, and how its development could be studied over time. It brings together colleagues from sensory science, psycholinguistics and neuroscience. A fuller description will follow once the work is published.
 
 **Methods:** theoretical and conceptual work, literature synthesis.

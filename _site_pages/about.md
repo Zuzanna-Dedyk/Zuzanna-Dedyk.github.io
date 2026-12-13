@@ -25,7 +25,7 @@ resource_links: []
 affiliations:
   - name: "Champalimaud Foundation — Systems Neuroscience Lab"
     url: "https://mainenlab.org"
-  - name: "Institut Lyfe — Research and Innovation Centre"
+  - name: "Institut Lyfe Research and Innovation Center"
     url: "https://research-innovation.institutlyfe.com/who-are-us/team/zuzanna-dedyk"
   - name: "Université PSL — École Pratique des Hautes Études, CHArt Laboratoire (Cognitions Humaine et Artificielle)"
     url: "https://www.laboratoire-chart.fr"
@@ -66,6 +66,6 @@ invite_text: "I'm always happy to hear from researchers, educators, and coffee o
 
 Cognitive neuroscientist and PhD researcher studying how people perceive, organise and remember flavour. Her work brings together sensory science, cognitive psychology and quantitative modelling. She combines behavioural experiments with similarity-based and network-based analyses to describe how flavour knowledge is structured, and how that structure changes with expertise. Wine and coffee are her model systems. Both are complex sensory products, and both have communities of highly trained tasters. This makes them ideal for asking how expertise reshapes the way flavour is organised in the mind.
 
-It all started with a cup of coffee and a simple question: what actually happens when we perceive its flavour? Following that question led her from neurobiology at Jagiellonian University to cognitive neuroscience at the Donders Institute, and now to a PhD carried out jointly at the Champalimaud Foundation, the Institut Lyfe Research Center and Université PSL.
+It all started with a cup of coffee and a simple question: what actually happens when we perceive its flavour? Following that question led her from neurobiology at Jagiellonian University to cognitive neuroscience at the Donders Institute, and now to a PhD carried out jointly at the Champalimaud Foundation, the Institut Lyfe Research and Innovation Center and Université PSL.
 
 Beyond academia, she works with the wine and specialty coffee communities as an educator and sensory judge. This work goes both ways. Professional tasting keeps her research questions grounded in real expertise, and research from cognitive science offers new ways to think about how tasters are trained and how sensory evaluation is done. Across both, the aim is to understand how experience shapes what we taste and how we make sense of it.

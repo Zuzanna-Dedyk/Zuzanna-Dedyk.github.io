@@ -30,7 +30,11 @@ layout: default
 
   <section class="section" id="publications" aria-labelledby="publications-heading">
     <h2 class="section__title" id="publications-heading">Publications</h2>
-    {% if page.publications_intro %}<p class="section__intro">{{ page.publications_intro }}</p>{% endif %}
+    {% comment %} "Teaching page" and "Writing page" in the intro become links
+       to those pages (same idea as "Research page" on the Writing page). {% endcomment %}
+    {% capture teaching_link %}<a href="{{ '/teaching/' | relative_url }}">Teaching page</a>{% endcapture %}
+    {% capture writing_link %}<a href="{{ '/writing/' | relative_url }}">Writing page</a>{% endcapture %}
+    {% if page.publications_intro %}<p class="section__intro">{{ page.publications_intro | replace: "Teaching page", teaching_link | replace: "Writing page", writing_link }}</p>{% endif %}
     {% assign pubs = site.publications | sort: "year" | reverse %}
     <ol class="pub-list">
       {% for pub in pubs %}

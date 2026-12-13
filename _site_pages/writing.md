@@ -11,5 +11,5 @@ description: "Articles and essays by Zuzanna Dedyk on coffee, wine, sensory scie
 # publication list. intro_live: false would hide the intro.
 intro_live: true
 intro_lead: "Alongside research, I write about coffee, wine and the science of the senses."
-intro_body: "The essays start from the same question as my research, how we make sense of flavour, and follow it into history, culture and conversation, from Lisbon's wine bars to the vineyards of Hvar. Peer-reviewed publications are listed on the Research page."
+intro_body: "The essays start from the same question as my research, how we make sense of flavour, and follow it into history, culture and conversation, from Lisbon's wine bars to the vineyards of Hvar. Journal articles and preprints are listed on the Research page."
 ---

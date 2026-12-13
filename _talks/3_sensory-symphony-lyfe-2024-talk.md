@@ -5,12 +5,12 @@ description: "An invited interdisciplinary seminar examining the cognitive and l
 # --- Structured event fields (Dec 2026): used for the dated list
 # "Where I have taught and spoken" on the Teaching page. ---
 event_type: "Invited research seminar"
-host: "Institut Lyfe Research & Innovation Center, with Dr Ilja Croijmans"
+host: "Institut Lyfe Research and Innovation Center, with Dr Ilja Croijmans"
 city: "Lyon"
 country: "France"
 categories: [science]
 conference: "Invited Research Seminar"
-location: "Institut Lyfe Research & Innovation Center, Lyon, France"
+location: "Institut Lyfe Research and Innovation Center, Lyon, France"
 date: 2024-04-18
 photo: "assets/images/photos/lyfe-2024-seminar.jpg"
 cover_image: ""
