@@ -1,7 +1,7 @@
 ---
 title: "Cognitive Maps of Flavour"
 # Short summary for search engines and link previews (from "summary").
-description: "Cognitive Maps of Flavour asks how expertise shapes the way people organise wine flavour."
+description: "Cognitive Maps of Flavour asks how expertise shapes the way people mentally organise wine flavours."
 # Web address of this project page, and its old address (still works).
 permalink: /research/cognitive-maps-of-flavour/
 redirect_from: /projects/1_wine-cog-maps/
@@ -17,11 +17,11 @@ image_position: "50% 84%"
 # The animated square figure in the Research page tile
 # (see _includes/figure-cogmaps-tile.html).
 tile_figure: "cogmaps"
-summary: "Cognitive Maps of Flavour asks how expertise shapes the way people organise wine flavour. Using wine tasting as a naturalistic model of expertise, the project combines sensory science, cognitive neuroscience and quantitative modelling to compare how experts and novices group and separate wines, and whether that organisation works like a cognitive map."
+summary: "Cognitive Maps of Flavour asks how expertise shapes the way people mentally organise wine flavours. Using wine tasting as a naturalistic model of expertise, the project combines sensory science, cognitive neuroscience and quantitative modelling to compare how experts and novices group and separate wines, and whether that organisation works like a cognitive map."
 collaborators: "Jérémie Lafraire, Zachary Mainen, Anne-Lise Saive (PI)"
 timeline: "2024 – present"
 # One line under the tile on the Research page (CONTENT.md section 4).
-caption: "How does expertise change the way wine flavour is organised?"
+caption: "How does expertise change the way we mentally organise wine flavour?"
 # Links at the bottom of the project page (label = link text).
 # Institut Lyfe SCOG group: to add once its address is confirmed (O18).
 links:
@@ -31,7 +31,7 @@ institutions: "Champalimaud Foundation, Lisbon; Institut Lyfe Research and Innov
 
 ---
 ## The Art and Analytics of Wine Tasting
-### How does expertise change the way wine flavour is organised?
+### How does expertise change the way we mentally organise wine flavour?
 
 Flavour perception is not a simple readout of sensory input. It combines taste, smell and touch, and it is shaped by memory, language, cultural learning and previous experience. This project asks how people organise this complex information, using wine tasting as a naturalistic model of expertise.
 

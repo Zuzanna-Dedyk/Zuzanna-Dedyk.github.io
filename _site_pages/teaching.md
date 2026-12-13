@@ -16,6 +16,6 @@ description: "Workshops and talks by Zuzanna Dedyk on how the brain builds flavo
 
 # Intro: your final text (12 Dec 2026). First sentence set large
 # (intro_lead), the rest below it.
-intro_lead: "Flavour is easier to understand when you can taste it."
+intro_lead: "Flavour is easier to taste when you understand it, and easier to understand when you taste it."
 intro_body: "The talks, workshops and masterclasses listed here combine research on flavour perception and expertise with guided tastings. They are designed for scientists, educators, and coffee and wine professionals, and each is adapted to its audience, from a short talk to a hands-on workshop."
 ---

@@ -24,7 +24,7 @@ permalink: /teaching/introduction-to-flavour-perception/
 redirect_from: /workshops/1_intro_flavour_workshop/
 order: 1
 categories: [science, coffee]
-headline: "Why doesn't the same cup taste quite the same to two people?"
+headline: "Why can the same cup taste different to two people?"
 lead: "Flavour is not simply read off the tongue. The brain combines taste, smell and touch, and what we expect can change the result. This session shows how, using coffee as an everyday example, and ends with a guided tasting."
 audience: "Anyone curious, including enthusiasts, students and general audiences. No background required."
 length: "Around 2 hours, including a guided tasting (adapted to your event)"
