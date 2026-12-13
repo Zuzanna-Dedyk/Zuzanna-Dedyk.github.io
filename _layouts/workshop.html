@@ -16,7 +16,7 @@ layout: default
     5. Outline (collapsed)
     6. Photo gallery: arrows + swipe, never moves by itself
     7. Where I have taught this
-    8. Invite me for this workshop
+    8. "Ask about this workshop" button (was "Invite me for this workshop" until 13 Dec 2026)
 
   Anything still waiting for your check (listed in "to_confirm") gets a
   small "to confirm" note in LOCAL previews only (jekyll.environment is
@@ -27,7 +27,7 @@ layout: default
 {% assign hero = page.cover_image %}
 {% if hero == nil or hero == "" %}{% assign hero = page.photos[0].src %}{% endif %}
 {% comment %}
-  Where "Invite me for this workshop" leads: the invite section at the
+  Where the "Ask about this workshop" button leads: the invite section at the
   bottom of About (same as every other Invite me button). It used to be a
   "mailto:" link, which pops up an email app (or does nothing with
   webmail). On About the address is written out, with a Copy button.
@@ -45,7 +45,7 @@ layout: default
       <h1 class="workshop__title">{{ page.title }}</h1>
       {% if page.headline %}<p class="workshop__question">{{ page.headline }}</p>{% endif %}
       {% if page.lead %}<p class="workshop__lead">{{ page.lead }}</p>{% endif %}
-      <a class="button" href="{{ invite }}">Invite me for this workshop</a>
+      <a class="button" href="{{ invite }}">Ask about this workshop</a>
     </div>
     <div class="workshop__hero-media">
       {% if hero and hero != "" %}
@@ -200,7 +200,7 @@ layout: default
 
   <!-- 8. INVITE ---------------------------------------------------- -->
   <section class="invite" aria-label="Invite">
-    <a class="button" href="{{ invite }}">Invite me for this workshop</a>
+    <a class="button" href="{{ invite }}">Ask about this workshop</a>
   </section>
 
 </article>

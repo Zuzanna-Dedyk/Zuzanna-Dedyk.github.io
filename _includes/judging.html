@@ -6,13 +6,13 @@
   Layout: heading, one line of intro, then the list by year inside a
   <details> box, so it adds only one line until someone opens it.
   Shown on the live site only once "live: true" is set in
-  _data/judging.yml (competition names still to confirm, Q16).
+  _data/judging.yml (names confirmed 13 Dec 2026; now live).
 {% endcomment %}
 {% assign judging = site.data.judging %}
 {% if judging.live or jekyll.environment == "development" %}
 <section class="section judging" aria-labelledby="judging-heading">
   <h2 class="section__title" id="judging-heading">Coffee judging
-    {% unless judging.live %}<span class="dev-note">preview only until names are confirmed (Q16)</span>{% endunless %}</h2>
+    {% unless judging.live %}<span class="dev-note">preview only: set live: true in _data/judging.yml</span>{% endunless %}</h2>
   {% if judging.intro %}<p class="judging__intro">{{ judging.intro }}</p>{% endif %}
   <details class="more">
     <summary class="more__summary">Competitions by year</summary>

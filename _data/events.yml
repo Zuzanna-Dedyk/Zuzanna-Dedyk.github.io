@@ -10,7 +10,7 @@
 # Talks WITH their own page live in _talks/ and appear in the same
 # list automatically, so never list them twice.
 #
-# Source: _private/CONTENT.md section 8 (updated 11 Dec 2026).
+# Source: _private/CONTENT.md section 8 (updated 13 Dec 2026).
 #
 # FIELDS (one block = one row of "Where I have taught and spoken")
 #   date        "2026-06-10" (exact day), "2026-11" (year-month) or
@@ -136,7 +136,7 @@
   workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
   check: "Photos?"
 
-- date: "2025-02"
+- date: "2025-02-17"
   title: "Sensory neuroscience masterclass for national-level sensory judges"
   type: "Masterclass"
   host: "Irish Brewers Cup"
@@ -145,12 +145,13 @@
   categories: [coffee, science]
   summary: "A three-hour masterclass."
   workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
-  check: "Exact date? Photo?"
+  check: "Photo?"
 
-- date: "2025-02"
+- date: "2025-02-11"
   title: "Unlocking Flavour Perception: A Coffee Sensory Neuroscience Workshop for Wine Experts"
   type: "Workshop"
-  host: "Institut Lyfe Research and Innovation Center"
+  # Venue (13 Dec 2026): Maison de la Dégustation, Studio Café, at Institut Lyfe.
+  host: "Maison de la Dégustation, Studio Café, Institut Lyfe Research and Innovation Center"
   city: "Ecully (Lyon)"
   country: "France"
   categories: [wine, coffee, science]
@@ -159,10 +160,10 @@
   # under Wine Professionals.
   workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
   workshop_note: "For Institut Lyfe graduate wine students."
-  check: "Exact date? Photos?"
+  check: "Photos?"
 
 # ---------------- 2024 ----------------
-- date: "2024-11"
+- date: "2024-11-07"
   title: "Unlocking Flavour Perception"
   type: "Invited speaker"
   host: "SCA Educational Zone, Polish Coffee Championships, ENOEXPO"
@@ -172,7 +173,6 @@
   summary: "An interactive lecture on the fundamentals of sensory neuroscience."
   workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
   workshop_note: ""
-  check: "Exact date? Link (O15)"
 
 - date: "2024-11-21"
   date_label: "21–22 November 2024"
@@ -185,7 +185,7 @@
   summary: "A two-day course with multimedia artist Florian Virly, ahead of the ELIA Biennale Milan. Using flavour for storytelling in design and visual arts: after a deep dive into sensory neuroscience and multisensory arts, fine arts students created their own small projects."
   check: "Later: link or visuals of your own"
 
-- date: "2024-11"
+- date: "2024-11-23"
   title: "Let's Taste: Exploring Coffee and Cocoa at the Iași Coffee Festival"
   type: "Workshop"
   host: "Iași Coffee Festival, invited by SCA Romania"
@@ -194,7 +194,7 @@
   categories: [coffee]
   summary: "A Coffee & Cocoa edition of the comparative workshop, for the general public."
   workshops: ["/teaching/comparative-sensory-analysis-coffee-wine/"]
-  check: "Exact date? Photos?"
+  check: "Photos?"
 
 - date: "2024-09"
   title: "Sensory Neuroscience: An Introduction for Baristas; Sensory Analysis in Coffee and Chocolate"
@@ -206,8 +206,7 @@
   summary: "Two sessions, and the Coffee Talks panel."
   check: "Later: link to the newspaper piece"
 
-- date: "2024"
-  date_label: "Summer 2024"
+- date: "2024-10"
   title: "Smell and Taste"
   type: "Workshop for children"
   host: "Science on the Walls Summer Camp 2024, Moinho da Juventude"
@@ -215,7 +214,6 @@
   country: "Portugal"
   categories: [science]
   summary: "A workshop for the children of Cova da Moura, part of the Science on the Walls Summer Camp."
-  check: "Month and website (optional)"
 
 - date: "2024-05"
   title: "Sensory Analysis in Coffee and Wine Workshop"
@@ -229,15 +227,14 @@
 
 # ---------------- 2023 ----------------
 - date: "2023-11"
-  title: "Coffee sensory workshop"
+  # No exact title known, so it is described, not quoted (13 Dec 2026).
+  title: "Introductory sensory workshop"
   type: "Workshop"
   host: ""
   city: "Oradea"
   country: "Romania"
   categories: [coffee]
-  summary: ""
-  draft: true
-  check: "Title, venue, exact date? (led alone)"
+  summary: "Led alone."
 
 - date: "2023-08-24"
   title: "Exploring Coffee and Sensory Neuroscience: An Immersive Workshop"
@@ -257,8 +254,6 @@
   country: "Poland"
   categories: [science]
   summary: ""
-  draft: true
-  check: "Date? Show 2019 events at all?"
 
 - date: "2019"
   title: "Coffee & Olfaction"
@@ -268,5 +263,3 @@
   country: "Poland"
   categories: [coffee, science]
   summary: ""
-  draft: true
-  check: "Date? Photos?"

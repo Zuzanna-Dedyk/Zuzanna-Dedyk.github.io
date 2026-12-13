@@ -32,7 +32,7 @@ takeaways:
   - "Which attributes become visible once you have to score them."
   - "Where disagreement enters an evaluation, and how a scoresheet can reduce it."
 what_happens_title: "What happened"
-what_happens: "In groups of three, participants built a scoresheet and prepared a short demonstration of it. Qian Janice Wang MW offered a comparative view of how other industries approach sensory judgement, and Daniela Capuano (MOF coffee roasting, 2018) brought the perspective of a roaster. Both morning sessions passed quickly; I would happily run them again with twice the time."
+what_happens: "In groups of three, participants built a scoresheet and prepared a short demonstration of it. Qian Janice Wang MW offered a comparative view of how other industries approach sensory judgement, and Daniela Capuano (MOF Roaster 2018) brought the perspective of a roaster. Both morning sessions passed quickly; I would happily run them again with twice the time."
 quote: "Caffeinated enthusiasm is an underrated research tool."
 credits: "With thanks to Valentina Parma and Federica Genovese (ECRO programme), Ekaterina Rzhevskaia (coffee-brewing volunteer) and SCA France (equipment support)."
 # Photo: the one from your LinkedIn post; more photos to come.
