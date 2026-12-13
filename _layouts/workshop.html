@@ -171,11 +171,15 @@ layout: default
       {%- elsif d.size == 10 -%}{%- assign key = d -%}{%- assign when = d | date: "%-d %B %Y" -%}
       {%- else -%}{%- assign key = d -%}{%- assign when = d | append: "-01" | date: "%B %Y" -%}{%- endif -%}
       {%- if e.date_label -%}{%- assign when = e.date_label -%}{%- endif -%}
+      {%- comment -%} workshop_note (optional) = the line shown HERE, on workshop pages,
+          instead of the event's summary (which the Teaching timeline keeps).
+          workshop_note: "" shows no extra line at all. {%- endcomment -%}
+      {%- assign note = e.summary -%}{%- if e.workshop_note != nil -%}{%- assign note = e.workshop_note -%}{%- endif -%}
       {%- assign parts = "" | split: "" -%}
       {%- if e.host != "" -%}{%- assign parts = parts | push: e.host -%}{%- endif -%}
       {%- if e.city != "" -%}{%- assign parts = parts | push: e.city -%}{%- endif -%}
       {%- if e.country != "" -%}{%- assign parts = parts | push: e.country -%}{%- endif -%}
-      {{- key -}}|<li>{{ parts | join: ", " }} ({{ when }}){% if e.summary != "" %}. {{ e.summary }}{% endif %}{% if dev and e.check %} <span class="dev-note">{{ e.check }}</span>{% endif %}</li>@@ROW@@
+      {{- key -}}|<li>{{ parts | join: ", " }} ({{ when }}){% if note != "" %}. {{ note }}{% endif %}{% if dev and e.check %} <span class="dev-note">{{ e.check }}</span>{% endif %}</li>@@ROW@@
     {%- endfor -%}
     {%- for t in linked_talks -%}
       {{- t.date | date: "%Y-%m-%d" -}}|<li><a href="{{ t.url | relative_url }}">{{ t.host }}, {{ t.city }}, {{ t.country }}</a> ({{ t.date | date: "%B %Y" }}). {{ t.event_type }}.</li>@@ROW@@

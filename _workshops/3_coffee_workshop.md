@@ -19,19 +19,19 @@
 # ============================================================
 title: "Sensory Neuroscience for Coffee Professionals"
 # Short summary for search engines and link previews (from "lead").
-description: "The slurp at a cupping is precise instrumentation, not theatre. This session explains the neuroscience behind professional cupping and ends with guided cupping."
+description: "The slurp at a cupping has a sensory purpose: it helps carry aroma from the back of the mouth to the nose."
 permalink: /teaching/sensory-neuroscience-for-coffee-professionals/
 redirect_from: /workshops/3_coffee_workshop/
 order: 3
 categories: [coffee]
 headline: "Why do trained tasters slurp?"
-lead: "The slurp at a cupping is precise instrumentation, not theatre. This session explains the neuroscience behind professional cupping and ends with guided cupping."
-audience: "Baristas, roasters, sensory judges."
-length: "Around 3 hours, including guided cupping (adapted to your event)"
+lead: "The slurp at a cupping has a sensory purpose: it helps carry aroma from the back of the mouth to the nose. This session explains the science behind professional cupping and ends with a guided cupping."
+audience: "Baristas, roasters and sensory judges."
+length: "Around 3 hours, including a guided cupping (adapted to your event)"
 takeaways:
-  - "Why most \"coffee flavour\" is smell, and how the slurp serves it."
+  - "Why much of what we call coffee flavour comes from smell, and how the slurp helps."
   - "Why two skilled tasters can differ for biological reasons."
-  - "How fatigue changes scores across a flight, and what that means for judging."
+  - "How tasting order and fatigue can affect scores across a flight, and what that means for judging."
 # outline_live: false = the outline shows only in your local preview
 # (still being tested). Change to true to publish it.
 outline_live: false
@@ -58,12 +58,11 @@ photos:
 # _data/events.yml: an event lists this page under "workshops".
 to_confirm: []   # takeaways and outlines approved (Dec 2026)
 ---
+Anyone who has sat in on a professional cupping has heard it: the loud, deliberate slurp that sprays coffee across the tongue and towards the back of the mouth. To an outsider it can look like theatre, but it has a sensory purpose. Spraying the coffee into fine droplets helps release volatile aroma compounds, which travel from the back of the mouth up to the nose. This route, retronasal smell, is different from the orthonasal smelling we do when we sniff a cup or a bag of grounds. It matters because much of what we experience as "coffee flavour" is not taste but retronasal smell, which the brain attributes to the mouth because that is where the sensation seems to come from. Whether or not cupping technique was designed with this in mind, it is well suited to the job.
 
-Anyone who has sat in on a professional cupping has heard it: the loud, deliberate slurp, drawing coffee across the tongue and up into the back of the mouth. To an outsider it can look like theatre. Mechanistically, it is precise instrumentation. The slurp aspirates the liquid into a fine spray and forces volatile aromatic compounds up through the nasopharynx to the olfactory receptors, a route known as retronasal olfaction, distinct from the orthonasal smelling we do when sniffing a cup or a bag of grounds. This distinction matters more than it first appears: the great majority of what we experience as "coffee flavour" is not taste at all, but retronasal smell, misattributed by the brain to the tongue because that is where the sensation seems to originate. Cupping technique, in other words, is not simply tradition. It is a practice quietly built around solving a real problem in sensory neuroscience: how to get volatile compounds efficiently to the olfactory receptors.
+Once this is clear, other features of professional tasting come into focus. The basic tastes detected on the tongue are only one input among several. Body, temperature and astringency are sensed by touch, through the somatosensory and trigeminal systems, even though we usually fold them into "flavour". Individual differences add another layer: people differ genetically in their sensitivity to some bitter compounds (tested with phenylthiocarbamide, PTC, and 6-n-propylthiouracil, PROP), so two calibrated, experienced tasters may register the same cup somewhat differently for reasons that have nothing to do with skill. Judgement also changes over a session. Adaptation, fatigue and the order in which samples are tasted can all shift scores, which raises a practical question for competition judging: how far into a long flight can a score be trusted?
 
-Once this mechanism is visible, other features of professional tasting come into focus. The basic tastes detected on the tongue are only one input among several. The trigeminal system contributes heavily to body, heat, and astringency, sensations often folded into "flavour" despite belonging to touch and chemesthesis rather than taste or smell. Individual variability adds another layer: genetic differences in bitterness sensitivity (measurable through compounds such as phenylthiocarbamide, PTC, and 6-n-propylthiouracil, PROP) mean that two calibrated, experienced tasters can register the same cup differently for biological reasons that have nothing to do with skill. And judgment itself is not static across a session: sensory adaptation and fatigue shift detection thresholds as more samples are cupped, raising a question that haunts judges in competition: how far into a long flight can a given score still be trusted?
-
-For anyone whose profession depends on the reliability of these judgments (cupping panels, Q grading, quality control), this is not an abstract curiosity. Understanding the mechanism behind a protocol changes how it can be taught, calibrated, and trusted, rather than followed as an inherited ritual. The session closes with guided cupping, putting these mechanisms directly into practice in the cup.
+For anyone whose work depends on these judgements (cupping panels, Q grading, quality control), the mechanisms have practical consequences. Knowing why a protocol works helps in teaching it, calibrating it, and deciding how much to trust it. The session closes with a guided cupping that puts these mechanisms into practice.
 
 {% comment %}
 PREVIOUS TEXT (before the Dec 2026 redesign), kept for reference.

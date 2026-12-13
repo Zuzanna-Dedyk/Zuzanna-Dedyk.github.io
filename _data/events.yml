@@ -26,6 +26,8 @@
 #   workshops   optional list of workshop pages this was a delivery
 #               of; the row links there and appears under "Where I
 #               have taught this" on those pages
+#   workshop_note  optional: the line shown on those workshop pages instead
+#               of the summary ("" = no line). The timeline keeps the summary.
 #   check       optional reminder, shown as a yellow note in LOCAL
 #               previews only (never on the live site)
 #   draft       true = details still missing: the WHOLE row shows only
@@ -117,7 +119,7 @@
   city: "Porto"
   country: "Portugal"
   categories: [wine]
-  summary: "An industry seminar on neuroenology, exploring how the brain constructs wine flavour and how sensory neuroscience can inform professional tasting, evaluation, and expertise development."
+  summary: "An industry seminar on neuroenology: how wine flavour is perceived, and how sensory neuroscience can inform professional tasting, evaluation and training."
   workshops: ["/teaching/sensory-neuroscience-for-wine-professionals/"]
   # Was a page of its own (_talks/1_porto-talk.md) until 12 Dec 2026; its essay
   # is now kept in _private/TO-RESOLVE.md (P1) until you decide where it goes.
@@ -130,6 +132,7 @@
   country: "Romania"
   categories: [coffee, science]
   summary: "Hands-on multisensory sessions for coffee professionals."
+  workshop_note: "Hands-on masterclass for coffee professionals."
   workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
   check: "Photos?"
 
@@ -152,18 +155,23 @@
   country: "France"
   categories: [wine, coffee, science]
   summary: "For Institut Lyfe graduate wine students, with a Master Sommelier."
-  workshops: ["/teaching/sensory-neuroscience-for-wine-professionals/"]
+  # Listed under the Coffee Professionals workshop (13 Dec 2026), no longer
+  # under Wine Professionals.
+  workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
+  workshop_note: "For Institut Lyfe graduate wine students."
   check: "Exact date? Photos?"
 
 # ---------------- 2024 ----------------
 - date: "2024-11"
   title: "Unlocking Flavour Perception"
   type: "Invited speaker"
-  host: "SCA Poland Educational Zone, Polish Coffee Championships (Polskie Mistrzostwa Kawy), EnoExpo"
+  host: "SCA Educational Zone, Polish Coffee Championships, ENOEXPO"
   city: "Kraków"
   country: "Poland"
   categories: [coffee, science]
   summary: "An interactive lecture on the fundamentals of sensory neuroscience."
+  workshops: ["/teaching/sensory-neuroscience-for-coffee-professionals/"]
+  workshop_note: ""
   check: "Exact date? Link (O15)"
 
 - date: "2024-11-21"
@@ -180,8 +188,8 @@
 - date: "2024-11"
   title: "Let's Taste: Exploring Coffee and Cocoa at the Iași Coffee Festival"
   type: "Workshop"
-  host: "Iasi Coffee Festival, invited by SCA Romania"
-  city: "Iasi"
+  host: "Iași Coffee Festival, invited by SCA Romania"
+  city: "Iași"
   country: "Romania"
   categories: [coffee]
   summary: "A Coffee & Cocoa edition of the comparative workshop, for the general public."

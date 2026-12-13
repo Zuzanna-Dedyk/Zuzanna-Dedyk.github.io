@@ -47,9 +47,12 @@ layout: default
     <h2 class="section__title" id="workshops-heading">Workshops</h2>
     {% comment %} Hide preview-only items (e.g. drafts) on the live site. {% endcomment %}
     {% assign workshops = site.workshops | sort: "order" %}
-    <ul class="tile-grid tile-grid--three" data-filterable>
+    <ul class="tile-grid tile-grid--two" data-filterable>
       {% for w in workshops %}
         {% if w.preview_only and jekyll.environment != "development" %}{% continue %}{% endif %}
+        {% comment %} in_grid: false = the page exists (and is linked from its row in
+           "Where I have taught and spoken") but gets no tile here. {% endcomment %}
+        {% if w.in_grid == false %}{% continue %}{% endif %}
         {% include tile.html item=w %}
       {% endfor %}
     </ul>

@@ -19,19 +19,19 @@
 # ============================================================
 title: "Sensory Neuroscience for Wine Professionals"
 # Short summary for search engines and link previews (from "lead").
-description: "Tasting wine is not passive detection. It is a physiological process with built-in limits, and a trained taster is one who has learned to build a different…"
+description: "Wine tasting relies on senses with their own limits: smell, taste and touch adapt, tire and respond to context."
 permalink: /teaching/sensory-neuroscience-for-wine-professionals/
 redirect_from: /workshops/2_wine_workshop/
 order: 2
 categories: [wine]
-headline: "Why does the fifth wine never taste like the first?"
-lead: "Tasting wine is not passive detection. It is a physiological process with built-in limits, and a trained taster is one who has learned to build a different experience from it. This session makes those mechanisms visible and ends with a guided tasting."
+headline: "Why might the fifth wine in a flight be judged differently from the first?"
+lead: "Wine tasting relies on senses with their own limits: smell, taste and touch adapt, tire and respond to context. This session shows how these mechanisms work and what research suggests expertise changes, and ends with a guided tasting."
 audience: "Sommeliers, winemakers, wine educators and wine students."
-length: "Around 3 hours, including guided tasting (adapted to your event)"
+length: "Around 3 hours, including a guided tasting (adapted to your event)"
 takeaways:
-  - "How the nose, mouth and nerves each contribute to wine flavour."
-  - "Why judgment shifts across a flight, and what to do about it."
-  - "What research on sommeliers suggests expertise changes."
+  - "How smell, taste and touch each contribute to wine flavour."
+  - "Why judgements can shift across a flight, and how flight design can account for it."
+  - "What research on sommeliers suggests about how expertise works."
 # outline_live: false = the outline shows only in your local preview
 # (still being tested). Change to true to publish it.
 outline_live: false
@@ -52,12 +52,11 @@ photos:
 # _data/events.yml: an event lists this page under "workshops".
 to_confirm: []   # takeaways and outlines approved (Dec 2026)
 ---
+Wine evaluation relies on a body that does some surprising things. Aroma is not simply released from a glass and inhaled: the shape of the glass changes how aroma gathers and reaches the nose, and blind studies have found that the same wine can be rated differently in different glasses, although the size of that effect is still debated. Mouthfeel and astringency, often described as properties of the wine, are perceived through touch rather than taste: astringency arises as tannins interact with saliva and is sensed by touch receptors in the mouth, while the warmth of alcohol is carried by the trigeminal nerve. Judgement is not stable across a tasting either. Adaptation, carry-over from previous wines and a wine's position in the flight can all shift how it is rated, so the fifth wine is not judged under quite the same conditions as the first. None of this is a flaw in professional tasting. It is part of how tasting works.
 
-Wine evaluation rests on a body that does some surprising things. Aroma is not simply "released" from a glass and passively inhaled. The shape of a glass changes how aroma gathers and reaches the nose, and blinded studies have found that the same wine is rated differently in differently shaped glasses, although the size of that effect is still debated. Mouthfeel and astringency, often treated as properties of the wine, are in large part properties of the trigeminal and somatosensory system, the nerve pathways that register touch, pressure, and irritation rather than "taste" in the strict sense. And judgment itself is not stable across a tasting: sensory adaptation and fatigue shift perceptual thresholds as a flight progresses, so the fifth wine is not evaluated by quite the same perceptual system as the first. None of this is a flaw in professional tasting. It is simply what tasting is, mechanistically.
+Expertise raises a further question. Put a novice and a trained sommelier in front of the same glass, and they describe it very differently. The novice reaches for general, evaluative words ("nice", "strong", "a bit much"), while the expert gives a structured account of fruit, acidity, tannin and finish. Is this because experts perceive more, because they have learned to describe what they perceive, or both? Behavioural research suggests that wine experts' advantage is clearest in naming and describing, and a small number of neuroimaging studies have found differences in how sommeliers' brains respond to wine. These studies are small, and how much expertise changes perception itself, rather than memory and language, remains an open question.
 
-That raises a question at the heart of sensory neuroscience. Put a novice and a trained sommelier in front of the same glass, and something curious happens: they do not just describe it differently, they seem to *experience* it differently. The novice reaches for vague, evaluative language ("nice," "strong," "a bit much"), while the expert produces a structured, almost architectural account of the wine: its fruit, its acidity, its tannic grip, the evolution of the finish. Neuroimaging research on sommeliers suggests this is neither purely a perceptual difference nor simply a change in vocabulary. Expertise appears to change how the brain processes the wine itself, recruiting additional regions associated with memory, language, and evaluative judgment, and reorganising how sensory information is represented internally. Is expertise a matter of detecting more, or of constructing a fundamentally different kind of experience from the same physical stimulus?
-
-The interesting question for professionals is what changes once these mechanisms are made visible. In practice, quite a lot: the order and length of a flight, the glass and the pour, the way a panel is calibrated, and the line between describing a wine and judging it can all be designed around how perception actually works rather than around habit. For anyone whose professional judgment rests on the reliability of their own senses, this has real consequences for how tasting panels are calibrated, how training is structured, and how much weight to place on a single evaluation versus a pattern across repeated ones. The session closes by putting these mechanisms into direct contact with the glass: a guided tasting designed to make the invisible architecture of expert perception momentarily visible to the people who rely on it every day.
+For professionals, these mechanisms have practical uses. The order and length of a flight, the glass and the pour, the way a panel is calibrated, and the line between describing a wine and judging it can all be informed by what is known about perception, rather than by habit alone. They also bear on how much weight to give a single evaluation compared with a pattern across repeated ones. The session closes with a guided tasting that puts these mechanisms to work in the glass.
 
 {% comment %}
 PREVIOUS TEXT (before the Dec 2026 redesign), kept for reference.
@@ -68,6 +67,6 @@ Applies the neuroscience of flavour perception to wine, for sommeliers, winemake
 Particular attention is given to how expertise reshapes this process — drawing on neuroimaging research on sommeliers - alongside practical themes such as glassware and aroma release, the neurobiology of mouthfeel, and sensory adaptation over the course of a tasting. The session closes with guided tasting exercises that connect the science directly to professional practice.
 
 Delivered at:
-Lyon, France — Institut Lyfe Research Center, for graduate wine students ("Unlocking Flavour Perception: A Coffee Sensory Neuroscience Workshop for Wine Experts" — using coffee as a controlled sensory model)
+Lyon, France — Institut Lyfe Research and Innovation Center, for graduate wine students ("Unlocking Flavour Perception: A Coffee Sensory Neuroscience Workshop for Wine Experts" — using coffee as a controlled sensory model)
 Porto, Portugal — invited industry seminar for Sogrape Wines, "The Neurophysiology of Wine Tasting"
 {% endcomment %}

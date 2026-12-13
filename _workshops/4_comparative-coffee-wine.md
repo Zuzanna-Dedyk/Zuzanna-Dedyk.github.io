@@ -19,19 +19,19 @@
 # ============================================================
 title: "Comparative Sensory Analysis: Coffee & Wine"
 # Short summary for search engines and link previews (from "lead").
-description: "Coffee and wine each built a rigorous system for judging flavour, and the two systems differ."
+description: "Coffee and wine have each developed rigorous systems for judging flavour, and the two systems differ."
 permalink: /teaching/comparative-sensory-analysis-coffee-wine/
 redirect_from: /workshops/4_comparative-coffee-wine/
 order: 4
 categories: [coffee, wine]
-headline: "Which parts of sensory evaluation are universal, and which are just convention?"
-lead: "Coffee and wine each built a rigorous system for judging flavour, and the two systems differ. Placing them side by side shows which differences reflect how the brain works and which reflect habit."
+headline: "What can coffee and wine learn from each other's way of tasting?"
+lead: "Coffee and wine have each developed rigorous systems for judging flavour, and the two systems differ. Placing them side by side brings out the assumptions built into each, and the question of which choices follow from how perception works, which from the product, and which from tradition."
 audience: "Professionals working in coffee, wine or both."
 length: "Around 3 hours, including a guided comparative tasting (adapted to your event)"
 takeaways:
-  - "A clear view of where SCA cupping and the wine tasting systems converge and diverge."
-  - "Why instruments such as gas chromatography have not replaced human judgment."
-  - "Which of your own tasting instincts are universal and which are specific to your discipline."
+  - "A clear view of where SCA cupping and wine tasting systems converge and differ."
+  - "What instrumental analysis, such as gas chromatography, can and cannot tell you."
+  - "Which of your own tasting habits carry over between coffee and wine, and which are specific to your discipline."
 # outline_live: false = the outline shows only in your local preview
 # (still being tested). Change to true to publish it.
 outline_live: false
@@ -52,12 +52,11 @@ photos:
 # _data/events.yml: an event lists this page under "workshops".
 to_confirm: []   # takeaways and outlines approved (Dec 2026)
 ---
+Specialty coffee and wine have each developed formal systems for sensory evaluation: in coffee, SCA cupping and its recent successor, the Coffee Value Assessment; in wine, approaches such as the WSET Systematic Approach to Tasting and the Court of Master Sommeliers' deductive tasting method. Both face a similar problem: turning a complex, multisensory product into a structured judgement that others can understand and use. The two traditions arrived at different protocols, vocabularies and scoring logics, and neither is obviously more "correct". The more interesting question is why they differ. Some differences may follow from how perception works, some from the products themselves (how they are made, served and traded), and some from the habits of each industry, codified because a structure had to be chosen.
 
-Specialty coffee and wine each developed formal, disciplined systems for the sensory evaluation of samples: SCA cupping on one side, and on the other the WSET Systematic Approach to Tasting and the Court of Master Sommeliers' deductive method. Both industries face a strikingly similar underlying problem: translating a complex mixture of volatile compounds into a structured, communicable judgment. That the two traditions arrived at noticeably different protocols, vocabularies, and scoring logics is not obviously a matter of one being more "correct" than the other. It raises a more interesting question: which parts of sensory evaluation reflect something universal about how the human perceptual system processes flavour, and which are closer to convention, the accumulated habits of a particular industry, codified into a protocol because someone had to choose a structure, not because that structure is the only one that works?
+Comparing the two is a useful way to bring these assumptions to the surface. The two disciplines also share an experience with instrumental analysis: gas chromatography can identify hundreds of volatile compounds in a wine or a coffee, yet it cannot tell us how those compounds will be perceived together, or whether the result is any good. Human tasters remain central in both industries, partly because quality is, in the end, defined by people.
 
-Placing the two methods side by side is one of the few ways to approach that question. Both disciplines converge on the same limitation of instrumental analysis: gas chromatography can resolve a wine or a coffee into hundreds of individually identified volatile compounds, and still cannot do what an experienced taster does automatically, which is to integrate that chemical complexity into a single, weighted, holistic percept, shaped by expectation and context as much as by the compounds themselves. That neither industry has managed to fully replace human judgment with instrumentation, despite decades of analytical chemistry advancing rapidly around them, is itself a finding worth sitting with. Where the two disciplines diverge, in how they structure a tasting, what vocabulary they permit, and how much weight they give to typicity versus preference, is where convention, rather than perception, is doing the work.
-
-For anyone whose practice sits at the edge of one industry looking toward the other, or who works across both, this comparison tends to do something useful: it makes visible the assumptions embedded in a home discipline's protocol, simply by contrast with one that solved a similar problem differently. The session closes with a guided tasting that places coffee and wine side by side, letting participants notice directly where their own trained instincts hold steady across categories, and where they turn out to be more specific to one discipline than expected.
+For anyone whose work sits at the edge of one industry looking towards the other, or across both, the comparison makes visible the assumptions built into a home discipline's protocol, by contrast with one that solved a similar problem differently. The session closes with a guided tasting of coffee and wine side by side, so participants can notice where their trained habits hold across both, and where they turn out to be specific to one.
 
 {% comment %}
 PREVIOUS TEXT (before the Dec 2026 redesign), kept for reference.
