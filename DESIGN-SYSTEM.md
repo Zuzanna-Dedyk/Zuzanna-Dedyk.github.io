@@ -14,7 +14,7 @@ To change a colour or font everywhere, change it there.
 | Ink | `#2A1A22` | body text, headlines | 14.9 |
 | Muted | `#675D62` | captions, secondary text (4.9 on the band) | 5.7 |
 | Line | `#CFCBC6` | hairline dividers | – |
-| **Wine** | `#7A1F3D` | primary accent: buttons, "Invite me" | 9.1 |
+| **Wine** | `#7A1F3D` | primary accent: buttons, "Get in touch" | 9.1 |
 | Wine dark | `#5E1730` | button hover | – |
 | Olive | `#6F7355` | earth tone, large shapes only (never small text) | 4.0 |
 | **Lapis** | `#1A2C6E` | signature detail: links, active nav, tags | 11.6 |

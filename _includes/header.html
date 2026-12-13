@@ -4,7 +4,7 @@
   layouts pull it in with {% include header.html %}, so the header is
   written once and appears everywhere.)
 
-  NEW HEADER: name on the left; four sections plus one "Invite me" button.
+  NEW HEADER: name on the left; four sections plus one "Get in touch" button (was "Invite me").
   - The current section is marked with aria-current="page" so the CSS
     can underline it in lapis and screen readers announce "current page".
   - "section" matching: a workshop page (/teaching/some-workshop/) counts
@@ -39,7 +39,7 @@
           </li>
         {% endfor %}
       </ul>
-      <a class="button button--small" href="{{ site.author.invite_url | relative_url }}">Invite me</a>
+      <a class="button button--small" href="{{ site.author.invite_url | relative_url }}">Get in touch</a>
     </nav>
   </div>
 </header>
