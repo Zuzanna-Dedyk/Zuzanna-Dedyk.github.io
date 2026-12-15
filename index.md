@@ -49,7 +49,9 @@ research_interests:
 facets:
   - title: "Research"
     url: "/research/"
-    image: "assets/images/photos/research-crossmodal-tasting.jpg"
+    # Red cup from the coffee cross-modal experiment (15 Dec 2026; was
+    # research-crossmodal-tasting.jpg, still in the photos folder).
+    image: "assets/images/photos/research-red-cup.jpg"
     caption: "How people perceive, organise and remember flavour."
   - title: "Teaching"
     url: "/teaching/"
